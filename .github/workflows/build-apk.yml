@@ -20,6 +20,10 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Stamp Auto-Incrementing Build Number
+        run: |
+          sed -i "s/__BUILD_NUM__/Build #${{ github.run_number }}/" www/index.html
+
       - name: Install Capacitor & Generate Android Project
         run: |
           npm install
@@ -63,5 +67,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Kogan-Tizen-Remote-APK
+          name: Kogan-Remote-Build-${{ github.run_number }}
           path: android/app/build/outputs/apk/debug/app-debug.apk
