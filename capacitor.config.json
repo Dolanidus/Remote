@@ -1,0 +1,8 @@
+{
+  "appId": "com.custom.koganremote",
+  "appName": "Kogan Remote",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http"
+  }
+}
