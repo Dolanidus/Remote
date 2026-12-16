@@ -84,44 +84,66 @@
 
   <script>
     let ws = null;
+    let scanning = false;
     const APP_NAME = btoa("KoganAndroidRemote");
     const ipInput = document.getElementById("tvIp");
     const statusEl = document.getElementById("status");
+
+    // Common home & Australian ISP router subnets (Telstra, TPG, Belong, Optus, ASUS, Eero, Deco, Google, FritzBox)
+    const COMMON_PREFIXES = [
+      "192.168.1",
+      "192.168.0",
+      "192.168.20",
+      "192.168.50",
+      "192.168.8",
+      "192.168.4",
+      "192.168.68",
+      "192.168.86",
+      "192.168.178",
+      "10.0.0",
+      "10.1.1"
+    ];
 
     function setStatus(msg, cls = "") {
       statusEl.textContent = msg;
       statusEl.className = "status " + cls;
     }
 
-    // 1. Detect phone's local Wi-Fi IP subnet via WebRTC
+    // Attempt to read phone's local Wi-Fi IP via WebRTC
     function getPhoneLocalIP() {
       return new Promise((resolve) => {
-        const pc = new RTCPeerConnection({ iceServers: [] });
-        pc.createDataChannel("");
-        pc.createOffer().then((offer) => pc.setLocalDescription(offer));
-        pc.onicecandidate = (e) => {
-          if (!e || !e.candidate || !e.candidate.candidate) return;
-          const match = e.candidate.candidate.match(/(\d+\.\d+\.\d+\.\d+)/);
-          if (match && !match[1].startsWith("127.")) {
-            pc.close();
-            resolve(match[1]);
-          }
-        };
-        setTimeout(() => { try { pc.close(); } catch (_) {} resolve(null); }, 1500);
+        try {
+          const pc = new RTCPeerConnection({ iceServers: [] });
+          pc.createDataChannel("");
+          pc.createOffer().then((offer) => pc.setLocalDescription(offer));
+          pc.onicecandidate = (e) => {
+            if (!e || !e.candidate || !e.candidate.candidate) return;
+            const match = e.candidate.candidate.match(/(\d+\.\d+\.\d+\.\d+)/);
+            if (match && !match[1].startsWith("127.") && !match[1].startsWith("0.")) {
+              pc.close();
+              resolve(match[1]);
+            }
+          };
+          setTimeout(() => { try { pc.close(); } catch (_) {} resolve(null); }, 1000);
+        } catch (_) {
+          resolve(null);
+        }
       });
     }
 
-    // 2. Probe a single IP for Tizen's port 8001 info endpoint
+    // Probe a single IP for Tizen's port 8001 info endpoint
     async function probeTizenTV(ip) {
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 900);
+      const timeout = setTimeout(() => controller.abort(), 750);
       try {
         const res = await fetch(`http://${ip}:8001/api/v2/`, { signal: controller.signal });
         clearTimeout(timeout);
         if (!res.ok) return null;
         const data = await res.json();
-        if (data && data.device && data.device.OS === "Tizen") {
-          return { ip, name: data.device.name || "Kogan Tizen TV" };
+        const raw = JSON.stringify(data).toLowerCase();
+        if (raw.includes("tizen") || raw.includes("kogan") || raw.includes("samsung") || (data && data.device)) {
+          const name = (data.device && data.device.name) || data.name || "Kogan TV";
+          return { ip, name };
         }
       } catch (_) {
         clearTimeout(timeout);
@@ -129,36 +151,55 @@
       return null;
     }
 
-    // 3. Scan the local Wi-Fi subnet in batches of 32
+    // Sweep all 254 IPs on a given prefix in lightweight parallel batches of 42
+    async function scanPrefix(prefix) {
+      const ips = [];
+      for (let i = 1; i <= 254; i++) ips.push(`${prefix}.${i}`);
+
+      for (let i = 0; i < ips.length; i += 42) {
+        const batch = ips.slice(i, i + 42).map((ip) => probeTizenTV(ip));
+        const results = await Promise.all(batch);
+        const found = results.find((r) => r !== null);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    // Auto-discover across phone subnet first, then all common router prefixes
     async function autoDiscoverTV() {
-      setStatus("Scanning Wi-Fi for Tizen TV...");
-      const phoneIP = await getPhoneLocalIP();
-      // Fall back to common home subnets if WebRTC is restricted on device
-      const prefixes = phoneIP
-        ? [phoneIP.split(".").slice(0, 3).join(".")]
-        : ["192.168.1", "192.168.0", "10.0.0"];
+      if (scanning) return;
+      scanning = true;
 
-      for (const prefix of prefixes) {
-        const ips = [];
-        for (let i = 1; i <= 254; i++) ips.push(`${prefix}.${i}`);
+      try {
+        const phoneIP = await getPhoneLocalIP();
+        let prefixesToScan = [...COMMON_PREFIXES];
 
-        for (let i = 0; i < ips.length; i += 32) {
-          const batch = ips.slice(i, i + 32).map((ip) => probeTizenTV(ip));
-          const results = await Promise.all(batch);
-          const found = results.find((r) => r !== null);
+        if (phoneIP) {
+          const phonePrefix = phoneIP.split(".").slice(0, 3).join(".");
+          // Put phone's exact subnet first, keep others as backup
+          prefixesToScan = [phonePrefix, ...COMMON_PREFIXES.filter((p) => p !== phonePrefix)];
+        }
+
+        for (const prefix of prefixesToScan) {
+          setStatus(`Scanning ${prefix}.1–254...`);
+          const found = await scanPrefix(prefix);
           if (found) {
             ipInput.value = found.ip;
             localStorage.setItem("kogan_tv_ip", found.ip);
             setStatus(`Found ${found.name} (${found.ip}) — Pairing...`);
+            scanning = false;
             connectTV();
             return;
           }
         }
+
+        setStatus("TV not found on Wi-Fi. Ensure TV is ON & tap Scan.", "err");
+      } finally {
+        scanning = false;
       }
-      setStatus("TV not found. Ensure TV is ON and on same Wi-Fi.", "err");
     }
 
-    // 4. Connect WebSocket & handle TV permission prompt
+    // Connect WebSocket & handle TV permission prompt
     function connectTV(useSecure = false) {
       const ip = ipInput.value.trim();
       if (!ip) return autoDiscoverTV();
@@ -227,7 +268,7 @@
       }));
     }
 
-    // Startup logic: verify saved IP first; if missing or router reassigned IP, auto-scan
+    // Startup: check saved IP first; otherwise auto-scan
     (async function init() {
       const savedIp = localStorage.getItem("kogan_tv_ip");
       if (savedIp) {
