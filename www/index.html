@@ -29,6 +29,7 @@
     .status { font-size: 13px; color: #a1a1aa; text-align: center; min-height: 18px; max-width: 350px; }
     .status.ok { color: #4ade80; }
     .status.err { color: #f87171; }
+    .status.warn { color: #fbbf24; }
 
     /* Found Devices Picker */
     .device-list {
@@ -90,7 +91,7 @@
   <div class="bar">
     <input id="tvIp" type="text" placeholder="TV IP (auto-scanning...)" />
     <button class="scan-btn" onclick="autoDiscoverDevices()">Scan</button>
-    <button class="connect-btn" onclick="connectTV(true)">Pair</button>
+    <button class="connect-btn" onclick="connectTV(true, true)">Pair</button>
   </div>
   <div id="status" class="status">Starting scan...</div>
 
@@ -153,6 +154,9 @@
   <script>
     let ws = null;
     let scanning = false;
+    let isAuthorized = false;
+    let isAwaitingApproval = false;
+    let approvalTimer = null;
     let foundDevices = [];
     const APP_NAME = btoa("KoganAndroidRemote");
     const ipInput = document.getElementById("tvIp");
@@ -219,7 +223,7 @@
           if (isFire) {
             setStatus("Fire Stick uses ADB/Amazon protocol, not Tizen remote.", "err");
           } else {
-            connectTV(true);
+            connectTV(true, false);
           }
         };
         deviceItemsEl.appendChild(btn);
@@ -247,7 +251,6 @@
       });
     }
 
-    // Probe a single IP for Tizen TV (8001) or Fire TV / DIAL (8008)
     function probeHost(ip) {
       return new Promise((resolve) => {
         const found = [];
@@ -257,7 +260,6 @@
           if (pending <= 0) resolve(found);
         };
 
-        // 1. Check Tizen / Samsung HTTP API (port 8001)
         const xhr = new XMLHttpRequest();
         xhr.open("GET", `http://${ip}:8001/api/v2/`, true);
         xhr.timeout = 1400;
@@ -270,9 +272,7 @@
               const tokenSupport = (data.device && data.device.TokenAuthSupport) || "unknown";
               log(`HIT [8001] ${ip}: ${name} (OS=${os}, TokenAuth=${tokenSupport})`);
               found.push({ ip, name, type: "tizen", detail: `${os} (Port 8001/8002)` });
-            } catch (e) {
-              log(`HIT [8001] ${ip} non-JSON response (${xhr.status})`);
-            }
+            } catch (e) {}
           }
           done();
         };
@@ -280,7 +280,6 @@
         xhr.ontimeout = done;
         try { xhr.send(); } catch (_) { done(); }
 
-        // 2. Check Fire Stick / DIAL (port 8008) so user can distinguish devices
         const xhr2 = new XMLHttpRequest();
         xhr2.open("GET", `http://${ip}:8008/ssdp/device-desc.xml`, true);
         xhr2.timeout = 1400;
@@ -352,12 +351,24 @@
       }
     }
 
-    function connectTV(useSecure = true) {
+    function connectTV(useSecure = true, forceRestart = false) {
       const ip = ipInput.value.trim();
       if (!ip) return autoDiscoverDevices();
       localStorage.setItem("kogan_tv_ip", ip);
 
-      if (ws) { try { ws.close(); } catch (_) {} }
+      // Guard: do NOT kill an active pairing prompt unless user explicitly pressed Pair
+      if (!forceRestart && (isAwaitingApproval || (ws && ws.readyState === WebSocket.CONNECTING))) {
+        log("Ignoring duplicate connect request — already waiting for TV approval...");
+        return;
+      }
+
+      if (approvalTimer) clearTimeout(approvalTimer);
+      isAuthorized = false;
+      isAwaitingApproval = true;
+
+      if (ws) {
+        try { ws.onclose = null; ws.close(); } catch (_) {}
+      }
 
       const token = localStorage.getItem("kogan_tv_token") || "";
       const protocol = useSecure ? "wss" : "ws";
@@ -365,12 +376,22 @@
       const tokenParam = (useSecure && token) ? `&token=${token}` : "";
       const url = `${protocol}://${ip}:${port}/api/v2/channels/samsung.remote.control?name=${APP_NAME}${tokenParam}`;
 
-      log(`Opening WebSocket -> ${protocol}://${ip}:${port} (token=${token ? "saved" : "none"})`);
-      setStatus(`Connecting to ${ip}:${port}... Check TV for popup`);
+      log(`Opening WebSocket -> ${protocol}://${ip}:${port} (token=${token ? token : "none"})`);
+      setStatus("Select 'Allow' on your TV screen now (waiting 30s)...", "warn");
+
+      // Hold the socket undisturbed for 30s while user clicks Allow on TV
+      approvalTimer = setTimeout(() => {
+        if (isAwaitingApproval && !isAuthorized) {
+          isAwaitingApproval = false;
+          log("Approval wait window (30s) ended without TV confirmation.");
+          setStatus("TV popup timed out — tap Pair and click Allow on TV.", "err");
+        }
+      }, 30000);
+
       ws = new WebSocket(url);
 
       ws.onopen = () => {
-        log(`Socket opened on port ${port}, awaiting TV handshake...`);
+        log(`Socket opened on port ${port} — DO NOT press remote buttons until TV approves!`);
       };
 
       ws.onmessage = (event) => {
@@ -378,50 +399,64 @@
         try {
           const msg = JSON.parse(event.data);
           if (msg.event === "ms.channel.connect") {
+            isAwaitingApproval = false;
+            isAuthorized = true;
+            if (approvalTimer) clearTimeout(approvalTimer);
             if (msg.data && msg.data.token) {
               localStorage.setItem("kogan_tv_token", msg.data.token);
-              log(`Saved pairing token: ${msg.data.token}`);
+              log(`SUCCESS! Saved permanent TV token: ${msg.data.token}`);
             }
-            setStatus(`Connected to Kogan TV (${ip})`, "ok");
+            setStatus(`Paired & Connected to Kogan TV (${ip})`, "ok");
           } else if (msg.event === "ms.channel.unauthorized") {
-            setStatus("TV blocked access! Check TV Device Connection Manager.", "err");
+            isAwaitingApproval = false;
+            isAuthorized = false;
+            if (approvalTimer) clearTimeout(approvalTimer);
+            localStorage.removeItem("kogan_tv_token");
+            setStatus("TV denied access — check TV Device Connection Manager.", "err");
           } else if (msg.event === "ms.channel.timeOut") {
-            setStatus("TV pairing prompt timed out. Tap Pair again.", "err");
+            isAwaitingApproval = false;
+            isAuthorized = false;
+            if (approvalTimer) clearTimeout(approvalTimer);
+            setStatus("TV popup timed out — tap Pair and select Allow quickly.", "err");
+          } else if (msg.event === "ms.error") {
+            log("TV rejected premature command — wait for 'Paired & Connected' status first.");
           }
         } catch (e) {}
       };
 
       ws.onerror = () => {
+        isAwaitingApproval = false;
+        if (approvalTimer) clearTimeout(approvalTimer);
         log(`Socket ERROR on port ${port}`);
         if (useSecure) {
           log("Falling back to unencrypted port 8001...");
-          connectTV(false);
+          connectTV(false, true);
         } else {
           setStatus("Connection failed. Expand log below for details.", "err");
         }
       };
 
       ws.onclose = (ev) => {
+        isAwaitingApproval = false;
+        isAuthorized = false;
+        if (approvalTimer) clearTimeout(approvalTimer);
         log(`Socket CLOSED on port ${port} (code=${ev.code}, reason=${ev.reason || "none"})`);
-        if (statusEl.classList.contains("ok")) {
-          setStatus("Disconnected — tap Pair to reconnect");
-        }
+        setStatus("Disconnected — tap Pair to reconnect");
       };
     }
 
     function sendKey(key) {
       if (navigator.vibrate) navigator.vibrate(25);
-      if (!ws || ws.readyState !== WebSocket.OPEN) {
-        log(`Key ${key} queued — reconnecting first...`);
-        connectTV(true);
-        setTimeout(() => dispatchKey(key), 500);
+      if (isAwaitingApproval) {
+        setStatus("Click 'Allow' on your TV screen first before pressing buttons!", "warn");
+        log(`Blocked ${key} while waiting for TV approval popup.`);
         return;
       }
-      dispatchKey(key);
-    }
-
-    function dispatchKey(key) {
-      if (!ws || ws.readyState !== WebSocket.OPEN) return;
+      if (!ws || ws.readyState !== WebSocket.OPEN || !isAuthorized) {
+        log(`Not paired yet — starting connection before sending ${key}...`);
+        connectTV(true, false);
+        return;
+      }
       log(`SEND KEY: ${key}`);
       ws.send(JSON.stringify({
         method: "ms.remote.control",
@@ -437,14 +472,20 @@
     (async function init() {
       log(`App initialized (${document.querySelector(".footer").textContent})`);
       const savedIp = localStorage.getItem("kogan_tv_ip");
+      const savedToken = localStorage.getItem("kogan_tv_token");
       if (savedIp) {
         ipInput.value = savedIp;
-        log(`Checking saved IP: ${savedIp}`);
+        log(`Checking saved IP: ${savedIp} (token=${savedToken || "none"})`);
         const hits = await probeHost(savedIp);
         if (hits.some((h) => h.type === "tizen")) {
           foundDevices = hits;
           renderDevices();
-          connectTV(true);
+          // Only auto-connect if we already have a saved token; otherwise let user tap device cleanly
+          if (savedToken) {
+            connectTV(true, false);
+          } else {
+            setStatus("TV found! Tap Tizen OS TV above, then click Allow on TV.", "ok");
+          }
           return;
         }
       }
