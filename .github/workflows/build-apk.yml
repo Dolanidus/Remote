@@ -27,6 +27,33 @@ jobs:
           sed -i 's/<application/<application android:usesCleartextTraffic="true"/' android/app/src/main/AndroidManifest.xml
           npx cap sync android
 
+      - name: Allow Local Self-Signed TV Certificates (Port 8002)
+        run: |
+          MAIN_ACT=$(find android/app/src/main/java -name "MainActivity.java")
+          cat << 'EOF' > "$MAIN_ACT"
+          package com.custom.koganremote;
+
+          import android.os.Bundle;
+          import android.net.http.SslError;
+          import android.webkit.SslErrorHandler;
+          import android.webkit.WebView;
+          import com.getcapacitor.BridgeActivity;
+          import com.getcapacitor.BridgeWebViewClient;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  this.bridge.getWebView().setWebViewClient(new BridgeWebViewClient(this.bridge) {
+                      @Override
+                      public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
+                          handler.proceed();
+                      }
+                  });
+              }
+          }
+          EOF
+
       - name: Build Debug APK
         run: |
           cd android
