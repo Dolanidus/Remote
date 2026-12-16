@@ -9,10 +9,10 @@
     body {
       margin: 0; padding: 16px; background: #121214; color: #f4f4f6;
       font-family: system-ui, -apple-system, sans-serif;
-      display: flex; flex-direction: column; align-items: center; gap: 16px;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
       min-height: 100vh;
     }
-    .bar { display: flex; gap: 8px; width: 100%; max-width: 340px; }
+    .bar { display: flex; gap: 8px; width: 100%; max-width: 350px; }
     input {
       flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid #333;
       background: #1e1e22; color: #fff; font-size: 15px;
@@ -20,26 +20,68 @@
     button {
       background: #242429; color: #fff; border: 1px solid #34343b;
       border-radius: 14px; font-size: 15px; font-weight: 600;
-      padding: 14px; cursor: pointer; transition: transform 0.06s, background 0.12s;
+      padding: 13px; cursor: pointer; transition: transform 0.06s, background 0.12s;
     }
     button:active { transform: scale(0.94); background: #3a3a44; }
     .scan-btn { background: #3f3f46; border-color: #52525b; padding: 10px 14px; }
     .connect-btn { background: #2563eb; border-color: #3b82f6; padding: 10px 16px; }
     .power-btn { background: #dc2626; border-color: #ef4444; }
-    .status { font-size: 13px; color: #a1a1aa; text-align: center; min-height: 18px; }
+    .status { font-size: 13px; color: #a1a1aa; text-align: center; min-height: 18px; max-width: 350px; }
     .status.ok { color: #4ade80; }
     .status.err { color: #f87171; }
-    .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 340px; }
+
+    /* Found Devices Picker */
+    .device-list {
+      display: none; flex-direction: column; gap: 6px;
+      width: 100%; max-width: 350px; background: #1a1a1f;
+      border: 1px solid #2e2e36; border-radius: 12px; padding: 10px;
+    }
+    .device-list.visible { display: flex; }
+    .device-list-title { font-size: 12px; color: #a1a1aa; font-weight: 600; text-transform: uppercase; }
+    .device-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #25252c; border: 1px solid #383842; border-radius: 10px;
+      padding: 10px 12px; text-align: left;
+    }
+    .device-item strong { display: block; font-size: 14px; color: #fff; }
+    .device-item span { font-size: 12px; color: #a1a1aa; }
+    .device-badge {
+      font-size: 11px; padding: 3px 8px; border-radius: 6px;
+      background: #2563eb; color: #fff; font-weight: 600;
+    }
+    .device-badge.fire { background: #52525b; }
+
+    .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 350px; }
     .dpad {
       display: grid; grid-template-columns: repeat(3, 84px); grid-template-rows: repeat(3, 84px);
-      gap: 10px; margin: 6px 0;
+      gap: 10px; margin: 4px 0;
     }
     .dpad button { border-radius: 22px; font-size: 18px; }
     .ok-btn { background: #2563eb; border-color: #3b82f6; border-radius: 50% !important; }
     .rocker { display: flex; flex-direction: column; gap: 10px; }
+
+    /* Expandable Diagnostic Log */
+    .diag-wrap { width: 100%; max-width: 350px; margin-top: 4px; }
+    .diag-toggle {
+      width: 100%; padding: 8px 12px; font-size: 12px; border-radius: 10px;
+      background: #1c1c21; border: 1px solid #2e2e36; color: #d4d4d8;
+    }
+    .diag-panel {
+      display: none; flex-direction: column; gap: 6px; margin-top: 6px;
+      background: #0d0d0f; border: 1px solid #2e2e36; border-radius: 10px; padding: 8px;
+    }
+    .diag-panel.open { display: flex; }
+    .diag-actions { display: flex; justify-content: space-between; align-items: center; }
+    .diag-actions button { padding: 4px 10px; font-size: 11px; border-radius: 6px; }
+    #logBox {
+      margin: 0; font-family: monospace; font-size: 11px; color: #a1a1aa;
+      max-height: 150px; overflow-y: auto; white-space: pre-wrap; word-break: break-all;
+      user-select: text;
+    }
+
     .footer {
-      margin-top: auto; padding-top: 12px;
-      font-size: 12px; color: #71717a; text-align: center;
+      margin-top: auto; padding-top: 10px;
+      font-size: 13px; font-weight: 600; color: #ffffff; text-align: center;
     }
   </style>
 </head>
@@ -47,10 +89,15 @@
 
   <div class="bar">
     <input id="tvIp" type="text" placeholder="TV IP (auto-scanning...)" />
-    <button class="scan-btn" onclick="autoDiscoverTV()">Scan</button>
-    <button class="connect-btn" onclick="connectTV()">Pair</button>
+    <button class="scan-btn" onclick="autoDiscoverDevices()">Scan</button>
+    <button class="connect-btn" onclick="connectTV(true)">Pair</button>
   </div>
-  <div id="status" class="status">Searching Wi-Fi for Kogan TV...</div>
+  <div id="status" class="status">Starting scan...</div>
+
+  <div id="deviceList" class="device-list">
+    <div class="device-list-title">Found Devices (Tap to Connect)</div>
+    <div id="deviceItems" style="display:flex; flex-direction:column; gap:6px;"></div>
+  </div>
 
   <div class="row">
     <button class="power-btn" onclick="sendKey('KEY_POWER')">Power</button>
@@ -87,33 +134,96 @@
     </div>
   </div>
 
-  <div class="footer">App Version: v1.3 (Dual-Port 8001/8002 + SSL)</div>
+  <div class="diag-wrap">
+    <button class="diag-toggle" onclick="toggleLog()">▼ Show Diagnostic Log</button>
+    <div id="diagPanel" class="diag-panel">
+      <div class="diag-actions">
+        <span style="font-size:11px; color:#71717a;">Connection & Scan Trace</span>
+        <div style="display:flex; gap:6px;">
+          <button onclick="copyLog()">Copy</button>
+          <button onclick="clearLog()">Clear</button>
+        </div>
+      </div>
+      <pre id="logBox"></pre>
+    </div>
+  </div>
+
+  <div class="footer">Version: __BUILD_NUM__</div>
 
   <script>
-    const APP_VERSION = "v1.3";
     let ws = null;
     let scanning = false;
+    let foundDevices = [];
     const APP_NAME = btoa("KoganAndroidRemote");
     const ipInput = document.getElementById("tvIp");
     const statusEl = document.getElementById("status");
+    const logBox = document.getElementById("logBox");
+    const deviceListEl = document.getElementById("deviceList");
+    const deviceItemsEl = document.getElementById("deviceItems");
 
     const COMMON_PREFIXES = [
-      "192.168.1",
-      "192.168.0",
-      "192.168.20",
-      "192.168.50",
-      "192.168.8",
-      "192.168.4",
-      "192.168.68",
-      "192.168.86",
-      "192.168.178",
-      "10.0.0",
-      "10.1.1"
+      "192.168.1", "192.168.0", "192.168.20", "192.168.50",
+      "192.168.8", "192.168.4", "192.168.68", "192.168.86",
+      "192.168.178", "10.0.0", "10.1.1"
     ];
+
+    function log(msg) {
+      const ts = new Date().toTimeString().split(" ")[0];
+      logBox.textContent += `[${ts}] ${msg}\n`;
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function toggleLog() {
+      const panel = document.getElementById("diagPanel");
+      const btn = document.querySelector(".diag-toggle");
+      const open = panel.classList.toggle("open");
+      btn.textContent = open ? "▲ Hide Diagnostic Log" : "▼ Show Diagnostic Log";
+    }
+
+    function copyLog() {
+      navigator.clipboard?.writeText(logBox.textContent);
+      setStatus("Diagnostic log copied", "ok");
+    }
+
+    function clearLog() {
+      logBox.textContent = "";
+    }
 
     function setStatus(msg, cls = "") {
       statusEl.textContent = msg;
       statusEl.className = "status " + cls;
+    }
+
+    function renderDevices() {
+      if (foundDevices.length === 0) {
+        deviceListEl.classList.remove("visible");
+        return;
+      }
+      deviceListEl.classList.add("visible");
+      deviceItemsEl.innerHTML = "";
+      foundDevices.forEach((dev) => {
+        const btn = document.createElement("button");
+        btn.className = "device-item";
+        const isFire = dev.type === "fire";
+        btn.innerHTML = `
+          <div>
+            <strong>${dev.name}</strong>
+            <span>${dev.ip} • ${dev.detail}</span>
+          </div>
+          <span class="device-badge ${isFire ? "fire" : ""}">${isFire ? "Fire TV" : "Tizen TV"}</span>
+        `;
+        btn.onclick = () => {
+          ipInput.value = dev.ip;
+          localStorage.setItem("kogan_tv_ip", dev.ip);
+          log(`User selected device: ${dev.name} (${dev.ip})`);
+          if (isFire) {
+            setStatus("Fire Stick uses ADB/Amazon protocol, not Tizen remote.", "err");
+          } else {
+            connectTV(true);
+          }
+        };
+        deviceItemsEl.appendChild(btn);
+      });
     }
 
     function getPhoneLocalIP() {
@@ -137,9 +247,17 @@
       });
     }
 
-    // Probe port 8001 HTTP metadata (fast & does not trigger TV popup during scan)
-    function probeHttp8001(ip) {
+    // Probe a single IP for Tizen TV (8001) or Fire TV / DIAL (8008)
+    function probeHost(ip) {
       return new Promise((resolve) => {
+        const found = [];
+        let pending = 2;
+        const done = () => {
+          pending--;
+          if (pending <= 0) resolve(found);
+        };
+
+        // 1. Check Tizen / Samsung HTTP API (port 8001)
         const xhr = new XMLHttpRequest();
         xhr.open("GET", `http://${ip}:8001/api/v2/`, true);
         xhr.timeout = 1400;
@@ -147,44 +265,71 @@
           if (xhr.status >= 200 && xhr.status < 300) {
             try {
               const data = JSON.parse(xhr.responseText);
-              const raw = xhr.responseText.toLowerCase();
-              if (raw.includes("tizen") || raw.includes("kogan") || raw.includes("samsung") || data.device) {
-                const name = (data.device && data.device.name) || data.name || "Kogan TV";
-                resolve({ ip, name });
-                return;
-              }
-            } catch (_) {}
+              const name = (data.device && data.device.name) || data.name || "Kogan / Tizen TV";
+              const os = (data.device && data.device.OS) || "Tizen";
+              const tokenSupport = (data.device && data.device.TokenAuthSupport) || "unknown";
+              log(`HIT [8001] ${ip}: ${name} (OS=${os}, TokenAuth=${tokenSupport})`);
+              found.push({ ip, name, type: "tizen", detail: `${os} (Port 8001/8002)` });
+            } catch (e) {
+              log(`HIT [8001] ${ip} non-JSON response (${xhr.status})`);
+            }
           }
-          resolve(null);
+          done();
         };
-        xhr.onerror = () => resolve(null);
-        xhr.ontimeout = () => resolve(null);
-        try { xhr.send(); } catch (_) { resolve(null); }
+        xhr.onerror = done;
+        xhr.ontimeout = done;
+        try { xhr.send(); } catch (_) { done(); }
+
+        // 2. Check Fire Stick / DIAL (port 8008) so user can distinguish devices
+        const xhr2 = new XMLHttpRequest();
+        xhr2.open("GET", `http://${ip}:8008/ssdp/device-desc.xml`, true);
+        xhr2.timeout = 1400;
+        xhr2.onload = () => {
+          if (xhr2.status >= 200 && xhr2.status < 300) {
+            const txt = xhr2.responseText || "";
+            const match = txt.match(/<friendlyName>(.*?)<\/friendlyName>/i);
+            const name = match ? match[1] : "Streaming Device / Fire TV";
+            log(`HIT [8008] ${ip}: ${name}`);
+            found.push({ ip, name, type: "fire", detail: "DIAL / Streaming Stick" });
+          }
+          done();
+        };
+        xhr2.onerror = done;
+        xhr2.ontimeout = done;
+        try { xhr2.send(); } catch (_) { done(); }
       });
     }
 
-    // Sweep 15 IPs at a time so Android WebView does not drop local packets
     async function scanPrefix(prefix) {
       const ips = [];
       for (let i = 1; i <= 254; i++) ips.push(`${prefix}.${i}`);
 
+      let hitOnThisSubnet = false;
       for (let i = 0; i < ips.length; i += 15) {
-        const batch = ips.slice(i, i + 15).map((ip) => probeHttp8001(ip));
+        const batch = ips.slice(i, i + 15).map((ip) => probeHost(ip));
         const results = await Promise.all(batch);
-        const found = results.find((r) => r !== null);
-        if (found) return found;
+        results.flat().forEach((dev) => {
+          if (!foundDevices.some((d) => d.ip === dev.ip && d.type === dev.type)) {
+            foundDevices.push(dev);
+            renderDevices();
+            hitOnThisSubnet = true;
+          }
+        });
       }
-      return null;
+      return hitOnThisSubnet;
     }
 
-    async function autoDiscoverTV() {
+    async function autoDiscoverDevices() {
       if (scanning) return;
       scanning = true;
+      foundDevices = [];
+      renderDevices();
 
       try {
         const phoneIP = await getPhoneLocalIP();
-        let prefixesToScan = [...COMMON_PREFIXES];
+        log(`Phone local IP via WebRTC: ${phoneIP || "masked by Android"}`);
 
+        let prefixesToScan = [...COMMON_PREFIXES];
         if (phoneIP) {
           const phonePrefix = phoneIP.split(".").slice(0, 3).join(".");
           prefixesToScan = [phonePrefix, ...COMMON_PREFIXES.filter((p) => p !== phonePrefix)];
@@ -192,27 +337,24 @@
 
         for (const prefix of prefixesToScan) {
           setStatus(`Scanning ${prefix}.1–254...`);
-          const found = await scanPrefix(prefix);
-          if (found) {
-            ipInput.value = found.ip;
-            localStorage.setItem("kogan_tv_ip", found.ip);
-            setStatus(`Found ${found.name} (${found.ip}) — Pairing...`);
-            scanning = false;
-            connectTV(true); // Prefer secure port 8002 first
+          log(`Scanning subnet ${prefix}.0/24...`);
+          const foundAny = await scanPrefix(prefix);
+          if (foundAny) {
+            setStatus(`Found ${foundDevices.length} device(s) — tap one above to connect`, "ok");
             return;
           }
         }
 
-        setStatus("TV not found. Check Wi-Fi or type IP & tap Pair.", "err");
+        log("Scan finished across all subnets with 0 devices found.");
+        setStatus("No devices found. Check Wi-Fi or expand log below.", "err");
       } finally {
         scanning = false;
       }
     }
 
-    // Try port 8002 (wss) first for modern Tizen TVs, falling back to port 8001 (ws)
     function connectTV(useSecure = true) {
       const ip = ipInput.value.trim();
-      if (!ip) return autoDiscoverTV();
+      if (!ip) return autoDiscoverDevices();
       localStorage.setItem("kogan_tv_ip", ip);
 
       if (ws) { try { ws.close(); } catch (_) {} }
@@ -223,33 +365,44 @@
       const tokenParam = (useSecure && token) ? `&token=${token}` : "";
       const url = `${protocol}://${ip}:${port}/api/v2/channels/samsung.remote.control?name=${APP_NAME}${tokenParam}`;
 
-      setStatus(`Connecting (${port})... Click 'Allow' on TV screen`);
+      log(`Opening WebSocket -> ${protocol}://${ip}:${port} (token=${token ? "saved" : "none"})`);
+      setStatus(`Connecting to ${ip}:${port}... Check TV for popup`);
       ws = new WebSocket(url);
 
+      ws.onopen = () => {
+        log(`Socket opened on port ${port}, awaiting TV handshake...`);
+      };
+
       ws.onmessage = (event) => {
+        log(`TV MSG [${port}]: ${event.data}`);
         try {
           const msg = JSON.parse(event.data);
           if (msg.event === "ms.channel.connect") {
             if (msg.data && msg.data.token) {
               localStorage.setItem("kogan_tv_token", msg.data.token);
+              log(`Saved pairing token: ${msg.data.token}`);
             }
             setStatus(`Connected to Kogan TV (${ip})`, "ok");
           } else if (msg.event === "ms.channel.unauthorized") {
-            setStatus("Permission denied on TV. Tap Pair and select Allow.", "err");
+            setStatus("TV blocked access! Check TV Device Connection Manager.", "err");
+          } else if (msg.event === "ms.channel.timeOut") {
+            setStatus("TV pairing prompt timed out. Tap Pair again.", "err");
           }
         } catch (e) {}
       };
 
       ws.onerror = () => {
+        log(`Socket ERROR on port ${port}`);
         if (useSecure) {
-          // Fall back to unencrypted port 8001 if TV does not use 8002
+          log("Falling back to unencrypted port 8001...");
           connectTV(false);
         } else {
-          setStatus("Connection failed. Ensure phone & TV are on same Wi-Fi.", "err");
+          setStatus("Connection failed. Expand log below for details.", "err");
         }
       };
 
-      ws.onclose = () => {
+      ws.onclose = (ev) => {
+        log(`Socket CLOSED on port ${port} (code=${ev.code}, reason=${ev.reason || "none"})`);
         if (statusEl.classList.contains("ok")) {
           setStatus("Disconnected — tap Pair to reconnect");
         }
@@ -259,6 +412,7 @@
     function sendKey(key) {
       if (navigator.vibrate) navigator.vibrate(25);
       if (!ws || ws.readyState !== WebSocket.OPEN) {
+        log(`Key ${key} queued — reconnecting first...`);
         connectTV(true);
         setTimeout(() => dispatchKey(key), 500);
         return;
@@ -268,6 +422,7 @@
 
     function dispatchKey(key) {
       if (!ws || ws.readyState !== WebSocket.OPEN) return;
+      log(`SEND KEY: ${key}`);
       ws.send(JSON.stringify({
         method: "ms.remote.control",
         params: {
@@ -280,16 +435,20 @@
     }
 
     (async function init() {
+      log(`App initialized (${document.querySelector(".footer").textContent})`);
       const savedIp = localStorage.getItem("kogan_tv_ip");
       if (savedIp) {
         ipInput.value = savedIp;
-        const stillAlive = await probeHttp8001(savedIp);
-        if (stillAlive) {
+        log(`Checking saved IP: ${savedIp}`);
+        const hits = await probeHost(savedIp);
+        if (hits.some((h) => h.type === "tizen")) {
+          foundDevices = hits;
+          renderDevices();
           connectTV(true);
           return;
         }
       }
-      autoDiscoverTV();
+      autoDiscoverDevices();
     })();
   </script>
 </body>
