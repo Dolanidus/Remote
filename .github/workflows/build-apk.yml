@@ -24,8 +24,7 @@ jobs:
         run: |
           npm install
           npx cap add android
-          # Allow local cleartext HTTP/WS connections on Android 9+
-          sed -i 's/<application/<application android:usesCleartextTrustPermitted="true" android:usesCleartextTraffic="true"/' android/app/src/main/AndroidManifest.xml
+          sed -i 's/<application/<application android:usesCleartextTraffic="true"/' android/app/src/main/AndroidManifest.xml
           npx cap sync android
 
       - name: Build Debug APK
