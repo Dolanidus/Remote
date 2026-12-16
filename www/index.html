@@ -7,26 +7,50 @@
   <style>
     * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0; padding: 16px; background: #121214; color: #f4f4f6;
+      margin: 0; padding: 18px 16px;
+      background: radial-gradient(circle at 50% 0%, #1a2234 0%, #0d0f14 55%, #090a0d 100%);
+      color: #f4f4f6;
       font-family: system-ui, -apple-system, sans-serif;
-      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
       min-height: 100vh;
     }
-    .bar { display: flex; gap: 8px; width: 100%; max-width: 350px; }
+
+    /* Top Connection Card */
+    .top-card {
+      width: 100%; max-width: 360px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 8px;
+      backdrop-filter: blur(12px);
+    }
+    .bar { display: flex; gap: 8px; width: 100%; }
     input {
-      flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid #333;
-      background: #1e1e22; color: #fff; font-size: 15px;
+      flex: 1; min-width: 0; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(0, 0, 0, 0.35); color: #fff; font-size: 14px;
     }
     button {
-      background: #242429; color: #fff; border: 1px solid #34343b;
-      border-radius: 14px; font-size: 15px; font-weight: 600;
-      padding: 13px; cursor: pointer; transition: transform 0.06s, background 0.12s;
+      background: rgba(255, 255, 255, 0.06);
+      color: #f4f4f6;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 16px; font-size: 14px; font-weight: 600;
+      padding: 13px; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 0.06s, background 0.12s, border-color 0.12s;
     }
-    button:active { transform: scale(0.94); background: #3a3a44; }
-    .scan-btn { background: #3f3f46; border-color: #52525b; padding: 10px 14px; }
-    .connect-btn { background: #2563eb; border-color: #3b82f6; padding: 10px 16px; }
-    .power-btn { background: #dc2626; border-color: #ef4444; }
-    .status { font-size: 13px; color: #a1a1aa; text-align: center; min-height: 18px; max-width: 350px; }
+    button:active {
+      transform: scale(0.94);
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+    .scan-btn { background: rgba(255, 255, 255, 0.08); padding: 9px 13px; border-radius: 10px; }
+    .connect-btn {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      border-color: rgba(96, 165, 250, 0.5);
+      padding: 9px 15px; border-radius: 10px;
+    }
+    .status { font-size: 12px; color: #94a3b8; text-align: center; min-height: 16px; }
     .status.ok { color: #4ade80; }
     .status.err { color: #f87171; }
     .status.warn { color: #fbbf24; }
@@ -34,70 +58,141 @@
     /* Found Devices Picker */
     .device-list {
       display: none; flex-direction: column; gap: 6px;
-      width: 100%; max-width: 350px; background: #1a1a1f;
-      border: 1px solid #2e2e36; border-radius: 12px; padding: 10px;
+      width: 100%; max-width: 360px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px; padding: 10px;
     }
     .device-list.visible { display: flex; }
-    .device-list-title { font-size: 12px; color: #a1a1aa; font-weight: 600; text-transform: uppercase; }
+    .device-list-title { font-size: 11px; color: #94a3b8; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
     .device-item {
       display: flex; justify-content: space-between; align-items: center;
-      background: #25252c; border: 1px solid #383842; border-radius: 10px;
-      padding: 10px 12px; text-align: left;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 11px; padding: 10px 12px; text-align: left;
     }
     .device-item strong { display: block; font-size: 14px; color: #fff; }
-    .device-item span { font-size: 12px; color: #a1a1aa; }
+    .device-item span { font-size: 12px; color: #94a3b8; }
     .device-badge {
       font-size: 11px; padding: 3px 8px; border-radius: 6px;
       background: #2563eb; color: #fff; font-weight: 600;
     }
-    .device-badge.fire { background: #52525b; }
+    .device-badge.fire { background: #475569; }
 
-    .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 350px; }
-    .dpad {
-      display: grid; grid-template-columns: repeat(3, 84px); grid-template-rows: repeat(3, 84px);
-      gap: 10px; margin: 4px 0;
+    /* Streaming & Channel Quick-Launch Pills */
+    .apps-row {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      width: 100%; max-width: 360px;
     }
-    .dpad button { border-radius: 22px; font-size: 18px; }
-    .ok-btn { background: #2563eb; border-color: #3b82f6; border-radius: 50% !important; }
-    .rocker { display: flex; flex-direction: column; gap: 10px; }
+    .app-pill {
+      padding: 10px 6px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      letter-spacing: 0.01em;
+    }
+    .app-netflix { border-color: rgba(229, 9, 20, 0.45); color: #ff4d57; }
+    .app-iview { border-color: rgba(255, 255, 255, 0.25); color: #f8fafc; }
+    .app-9now { border-color: rgba(56, 189, 248, 0.45); color: #38bdf8; }
+    .app-ch9 { border-color: rgba(148, 163, 184, 0.3); color: #cbd5e1; }
+
+    /* Power / Source / Mute */
+    .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 360px; }
+    .power-btn {
+      background: rgba(220, 38, 38, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    /* Circular Glassmorphic D-Pad */
+    .dpad-ring {
+      width: 248px; height: 248px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.07) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow: 0 0 28px rgba(14, 165, 233, 0.12), inset 0 0 18px rgba(0, 0, 0, 0.4);
+      display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+      padding: 12px; gap: 6px; margin: 2px 0;
+    }
+    .dpad-ring button {
+      background: transparent; border: none; box-shadow: none;
+      border-radius: 50%; font-size: 18px; color: #e2e8f0;
+    }
+    .dpad-ring button:active { background: rgba(56, 189, 248, 0.2); }
+    .ok-btn {
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.45), rgba(14, 165, 233, 0.2)) !important;
+      border: 2px solid #38bdf8 !important;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35) !important;
+      color: #ffffff !important; font-size: 16px !important; font-weight: 700;
+    }
+
+    /* Pill Rockers */
+    .rocker-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      width: 100%; max-width: 360px;
+    }
+    .rocker {
+      display: flex; flex-direction: column;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px; overflow: hidden;
+    }
+    .rocker button {
+      border: none; border-radius: 0; box-shadow: none;
+      background: transparent; padding: 14px; font-size: 15px;
+    }
+    .rocker-label {
+      text-align: center; font-size: 10px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #64748b; padding: 2px 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
 
     /* Expandable Diagnostic Log */
-    .diag-wrap { width: 100%; max-width: 350px; margin-top: 4px; }
+    .diag-wrap { width: 100%; max-width: 360px; margin-top: 2px; }
     .diag-toggle {
-      width: 100%; padding: 8px 12px; font-size: 12px; border-radius: 10px;
-      background: #1c1c21; border: 1px solid #2e2e36; color: #d4d4d8;
+      width: 100%; padding: 8px 12px; font-size: 12px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #94a3b8; box-shadow: none;
     }
     .diag-panel {
       display: none; flex-direction: column; gap: 6px; margin-top: 6px;
-      background: #0d0d0f; border: 1px solid #2e2e36; border-radius: 10px; padding: 8px;
+      background: #090a0d; border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px; padding: 8px;
     }
     .diag-panel.open { display: flex; }
     .diag-actions { display: flex; justify-content: space-between; align-items: center; }
-    .diag-actions button { padding: 4px 10px; font-size: 11px; border-radius: 6px; }
+    .diag-actions button { padding: 4px 10px; font-size: 11px; border-radius: 6px; box-shadow: none; }
     #logBox {
-      margin: 0; font-family: monospace; font-size: 11px; color: #a1a1aa;
+      margin: 0; font-family: monospace; font-size: 11px; color: #94a3b8;
       max-height: 150px; overflow-y: auto; white-space: pre-wrap; word-break: break-all;
       user-select: text;
     }
 
     .footer {
-      margin-top: auto; padding-top: 10px;
+      margin-top: auto; padding-top: 8px;
       font-size: 13px; font-weight: 600; color: #ffffff; text-align: center;
     }
   </style>
 </head>
 <body>
 
-  <div class="bar">
-    <input id="tvIp" type="text" placeholder="TV IP (auto-scanning...)" />
-    <button class="scan-btn" onclick="autoDiscoverDevices()">Scan</button>
-    <button class="connect-btn" onclick="connectTV(true, true)">Pair</button>
+  <div class="top-card">
+    <div class="bar">
+      <input id="tvIp" type="text" placeholder="TV IP (auto-scanning...)" />
+      <button class="scan-btn" onclick="autoDiscoverDevices()">Scan</button>
+      <button class="connect-btn" onclick="connectTV(true, true)">Pair</button>
+    </div>
+    <div id="status" class="status">Starting scan...</div>
   </div>
-  <div id="status" class="status">Starting scan...</div>
 
   <div id="deviceList" class="device-list">
     <div class="device-list-title">Found Devices (Tap to Connect)</div>
     <div id="deviceItems" style="display:flex; flex-direction:column; gap:6px;"></div>
+  </div>
+
+  <!-- Streaming App & Channel 9 Shortcuts -->
+  <div class="apps-row">
+    <button class="app-pill app-netflix" onclick="launchApp('Netflix', ['3201907018807', '11101200001'])">Netflix</button>
+    <button class="app-pill app-iview" onclick="launchApp('ABC iview', ['3201812017479'])">ABC iview</button>
+    <button class="app-pill app-9now" onclick="launchApp('9Now', ['3201607010031'])">9Now</button>
+    <button class="app-pill app-ch9" onclick="sendKey('KEY_9')">CH 9</button>
   </div>
 
   <div class="row">
@@ -106,7 +201,7 @@
     <button onclick="sendKey('KEY_MUTE')">Mute</button>
   </div>
 
-  <div class="dpad">
+  <div class="dpad-ring">
     <div></div>
     <button onclick="sendKey('KEY_UP')">▲</button>
     <div></div>
@@ -118,28 +213,30 @@
     <div></div>
   </div>
 
+  <div class="rocker-grid">
+    <div class="rocker">
+      <button onclick="sendKey('KEY_VOLUP')">+</button>
+      <div class="rocker-label">Volume</div>
+      <button onclick="sendKey('KEY_VOLDOWN')">−</button>
+    </div>
+    <div class="rocker">
+      <button onclick="sendKey('KEY_CHUP')">▲</button>
+      <div class="rocker-label">Channel</div>
+      <button onclick="sendKey('KEY_CHDOWN')">▼</button>
+    </div>
+  </div>
+
   <div class="row">
     <button onclick="sendKey('KEY_RETURN')">Back</button>
     <button onclick="sendKey('KEY_HOME')">Home</button>
     <button onclick="sendKey('KEY_TOOLS')">Menu</button>
   </div>
 
-  <div class="row" style="grid-template-columns: 1fr 1fr;">
-    <div class="rocker">
-      <button onclick="sendKey('KEY_VOLUP')">Vol +</button>
-      <button onclick="sendKey('KEY_VOLDOWN')">Vol −</button>
-    </div>
-    <div class="rocker">
-      <button onclick="sendKey('KEY_CHUP')">CH ▲</button>
-      <button onclick="sendKey('KEY_CHDOWN')">CH ▼</button>
-    </div>
-  </div>
-
   <div class="diag-wrap">
-    <button class="diag-toggle" onclick="toggleLog()">▼ Show Diagnostic Log</button>
+    <button class="diag-toggle" onclick="toggleLog()">▼ Diagnostic Log</button>
     <div id="diagPanel" class="diag-panel">
       <div class="diag-actions">
-        <span style="font-size:11px; color:#71717a;">Connection & Scan Trace</span>
+        <span style="font-size:11px; color:#64748b;">Connection & App Trace</span>
         <div style="display:flex; gap:6px;">
           <button onclick="copyLog()">Copy</button>
           <button onclick="clearLog()">Clear</button>
@@ -181,7 +278,7 @@
       const panel = document.getElementById("diagPanel");
       const btn = document.querySelector(".diag-toggle");
       const open = panel.classList.toggle("open");
-      btn.textContent = open ? "▲ Hide Diagnostic Log" : "▼ Show Diagnostic Log";
+      btn.textContent = open ? "▲ Hide Diagnostic Log" : "▼ Diagnostic Log";
     }
 
     function copyLog() {
@@ -339,7 +436,7 @@
           log(`Scanning subnet ${prefix}.0/24...`);
           const foundAny = await scanPrefix(prefix);
           if (foundAny) {
-            setStatus(`Found ${foundDevices.length} device(s) — tap one above to connect`, "ok");
+            setStatus(`Found ${foundDevices.length} device(s) — tap one below to connect`, "ok");
             return;
           }
         }
@@ -356,7 +453,6 @@
       if (!ip) return autoDiscoverDevices();
       localStorage.setItem("kogan_tv_ip", ip);
 
-      // Guard: do NOT kill an active pairing prompt unless user explicitly pressed Pair
       if (!forceRestart && (isAwaitingApproval || (ws && ws.readyState === WebSocket.CONNECTING))) {
         log("Ignoring duplicate connect request — already waiting for TV approval...");
         return;
@@ -379,7 +475,6 @@
       log(`Opening WebSocket -> ${protocol}://${ip}:${port} (token=${token ? token : "none"})`);
       setStatus("Select 'Allow' on your TV screen now (waiting 30s)...", "warn");
 
-      // Hold the socket undisturbed for 30s while user clicks Allow on TV
       approvalTimer = setTimeout(() => {
         if (isAwaitingApproval && !isAuthorized) {
           isAwaitingApproval = false;
@@ -406,7 +501,7 @@
               localStorage.setItem("kogan_tv_token", msg.data.token);
               log(`SUCCESS! Saved permanent TV token: ${msg.data.token}`);
             }
-            setStatus(`Paired & Connected to Kogan TV (${ip})`, "ok");
+            setStatus(`Connected • ${ip}`, "ok");
           } else if (msg.event === "ms.channel.unauthorized") {
             isAwaitingApproval = false;
             isAuthorized = false;
@@ -419,7 +514,7 @@
             if (approvalTimer) clearTimeout(approvalTimer);
             setStatus("TV popup timed out — tap Pair and select Allow quickly.", "err");
           } else if (msg.event === "ms.error") {
-            log("TV rejected premature command — wait for 'Paired & Connected' status first.");
+            log("TV rejected premature command — wait for Connected status first.");
           }
         } catch (e) {}
       };
@@ -469,6 +564,39 @@
       }));
     }
 
+    // Launch Tizen Smart TV App by App ID(s) over WebSocket
+    function launchApp(label, appIds) {
+      if (navigator.vibrate) navigator.vibrate(30);
+      if (isAwaitingApproval) {
+        setStatus("Click 'Allow' on your TV screen first!", "warn");
+        return;
+      }
+      if (!ws || ws.readyState !== WebSocket.OPEN || !isAuthorized) {
+        log(`Not paired yet — connect to TV first before launching ${label}.`);
+        connectTV(true, false);
+        return;
+      }
+
+      appIds.forEach((appId, idx) => {
+        setTimeout(() => {
+          if (!ws || ws.readyState !== WebSocket.OPEN) return;
+          log(`LAUNCH APP: ${label} (appId=${appId})`);
+          ws.send(JSON.stringify({
+            method: "ms.channel.emit",
+            params: {
+              event: "ed.apps.launch",
+              to: "host",
+              data: {
+                appId: appId,
+                action_type: "DEEP_LINK"
+              }
+            }
+          }));
+        }, idx * 250);
+      });
+      setStatus(`Launching ${label}...`, "ok");
+    }
+
     (async function init() {
       log(`App initialized (${document.querySelector(".footer").textContent})`);
       const savedIp = localStorage.getItem("kogan_tv_ip");
@@ -480,11 +608,10 @@
         if (hits.some((h) => h.type === "tizen")) {
           foundDevices = hits;
           renderDevices();
-          // Only auto-connect if we already have a saved token; otherwise let user tap device cleanly
           if (savedToken) {
             connectTV(true, false);
           } else {
-            setStatus("TV found! Tap Tizen OS TV above, then click Allow on TV.", "ok");
+            setStatus("TV found! Tap Tizen OS TV below, then click Allow on TV.", "ok");
           }
           return;
         }
