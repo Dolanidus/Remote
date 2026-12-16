@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Kogan Tizen Remote</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; padding: 16px; background: #121214; color: #f4f4f6;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+    }
+    .bar { display: flex; gap: 8px; width: 100%; max-width: 340px; }
+    input {
+      flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid #333;
+      background: #1e1e22; color: #fff; font-size: 15px;
+    }
+    button {
+      background: #242429; color: #fff; border: 1px solid #34343b;
+      border-radius: 14px; font-size: 15px; font-weight: 600;
+      padding: 14px; cursor: pointer; transition: transform 0.06s, background 0.12s;
+    }
+    button:active { transform: scale(0.94); background: #3a3a44; }
+    .scan-btn { background: #3f3f46; border-color: #52525b; padding: 10px 14px; }
+    .connect-btn { background: #2563eb; border-color: #3b82f6; padding: 10px 16px; }
+    .power-btn { background: #dc2626; border-color: #ef4444; }
+    .status { font-size: 13px; color: #a1a1aa; text-align: center; min-height: 18px; }
+    .status.ok { color: #4ade80; }
+    .status.err { color: #f87171; }
+    .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 340px; }
+    .dpad {
+      display: grid; grid-template-columns: repeat(3, 84px); grid-template-rows: repeat(3, 84px);
+      gap: 10px; margin: 6px 0;
+    }
+    .dpad button { border-radius: 22px; font-size: 18px; }
+    .ok-btn { background: #2563eb; border-color: #3b82f6; border-radius: 50% !important; }
+    .rocker { display: flex; flex-direction: column; gap: 10px; }
+  </style>
+</head>
+<body>
+
+  <div class="bar">
+    <input id="tvIp" type="text" placeholder="TV IP (auto-scanning...)" />
+    <button class="scan-btn" onclick="autoDiscoverTV()">Scan</button>
+    <button class="connect-btn" onclick="connectTV()">Pair</button>
+  </div>
+  <div id="status" class="status">Searching Wi-Fi for Kogan TV...</div>
+
+  <div class="row">
+    <button class="power-btn" onclick="sendKey('KEY_POWER')">Power</button>
+    <button onclick="sendKey('KEY_SOURCE')">Source</button>
+    <button onclick="sendKey('KEY_MUTE')">Mute</button>
+  </div>
+
+  <div class="dpad">
+    <div></div>
+    <button onclick="sendKey('KEY_UP')">▲</button>
+    <div></div>
+    <button onclick="sendKey('KEY_LEFT')">◀</button>
+    <button class="ok-btn" onclick="sendKey('KEY_ENTER')">OK</button>
+    <button onclick="sendKey('KEY_RIGHT')">▶</button>
+    <div></div>
+    <button onclick="sendKey('KEY_DOWN')">▼</button>
+    <div></div>
+  </div>
+
+  <div class="row">
+    <button onclick="sendKey('KEY_RETURN')">Back</button>
+    <button onclick="sendKey('KEY_HOME')">Home</button>
+    <button onclick="sendKey('KEY_TOOLS')">Menu</button>
+  </div>
+
+  <div class="row" style="grid-template-columns: 1fr 1fr;">
+    <div class="rocker">
+      <button onclick="sendKey('KEY_VOLUP')">Vol +</button>
+      <button onclick="sendKey('KEY_VOLDOWN')">Vol −</button>
+    </div>
+    <div class="rocker">
+      <button onclick="sendKey('KEY_CHUP')">CH ▲</button>
+      <button onclick="sendKey('KEY_CHDOWN')">CH ▼</button>
+    </div>
+  </div>
+
+  <script>
+    let ws = null;
+    const APP_NAME = btoa("KoganAndroidRemote");
+    const ipInput = document.getElementById("tvIp");
+    const statusEl = document.getElementById("status");
+
+    function setStatus(msg, cls = "") {
+      statusEl.textContent = msg;
+      statusEl.className = "status " + cls;
+    }
+
+    // 1. Detect phone's local Wi-Fi IP subnet via WebRTC
+    function getPhoneLocalIP() {
+      return new Promise((resolve) => {
+        const pc = new RTCPeerConnection({ iceServers: [] });
+        pc.createDataChannel("");
+        pc.createOffer().then((offer) => pc.setLocalDescription(offer));
+        pc.onicecandidate = (e) => {
+          if (!e || !e.candidate || !e.candidate.candidate) return;
+          const match = e.candidate.candidate.match(/(\d+\.\d+\.\d+\.\d+)/);
+          if (match && !match[1].startsWith("127.")) {
+            pc.close();
+            resolve(match[1]);
+          }
+        };
+        setTimeout(() => { try { pc.close(); } catch (_) {} resolve(null); }, 1500);
+      });
+    }
+
+    // 2. Probe a single IP for Tizen's port 8001 info endpoint
+    async function probeTizenTV(ip) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 900);
+      try {
+        const res = await fetch(`http://${ip}:8001/api/v2/`, { signal: controller.signal });
+        clearTimeout(timeout);
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (data && data.device && data.device.OS === "Tizen") {
+          return { ip, name: data.device.name || "Kogan Tizen TV" };
+        }
+      } catch (_) {
+        clearTimeout(timeout);
+      }
+      return null;
+    }
+
+    // 3. Scan the local Wi-Fi subnet in batches of 32
+    async function autoDiscoverTV() {
+      setStatus("Scanning Wi-Fi for Tizen TV...");
+      const phoneIP = await getPhoneLocalIP();
+      // Fall back to common home subnets if WebRTC is restricted on device
+      const prefixes = phoneIP
+        ? [phoneIP.split(".").slice(0, 3).join(".")]
+        : ["192.168.1", "192.168.0", "10.0.0"];
+
+      for (const prefix of prefixes) {
+        const ips = [];
+        for (let i = 1; i <= 254; i++) ips.push(`${prefix}.${i}`);
+
+        for (let i = 0; i < ips.length; i += 32) {
+          const batch = ips.slice(i, i + 32).map((ip) => probeTizenTV(ip));
+          const results = await Promise.all(batch);
+          const found = results.find((r) => r !== null);
+          if (found) {
+            ipInput.value = found.ip;
+            localStorage.setItem("kogan_tv_ip", found.ip);
+            setStatus(`Found ${found.name} (${found.ip}) — Pairing...`);
+            connectTV();
+            return;
+          }
+        }
+      }
+      setStatus("TV not found. Ensure TV is ON and on same Wi-Fi.", "err");
+    }
+
+    // 4. Connect WebSocket & handle TV permission prompt
+    function connectTV(useSecure = false) {
+      const ip = ipInput.value.trim();
+      if (!ip) return autoDiscoverTV();
+      localStorage.setItem("kogan_tv_ip", ip);
+
+      if (ws) { try { ws.close(); } catch (_) {} }
+
+      const token = localStorage.getItem("kogan_tv_token") || "";
+      const protocol = useSecure ? "wss" : "ws";
+      const port = useSecure ? 8002 : 8001;
+      const tokenParam = (useSecure && token) ? `&token=${token}` : "";
+      const url = `${protocol}://${ip}:${port}/api/v2/channels/samsung.remote.control?name=${APP_NAME}${tokenParam}`;
+
+      setStatus("Connecting... Check TV screen for 'Allow' popup");
+      ws = new WebSocket(url);
+
+      ws.onmessage = (event) => {
+        try {
+          const msg = JSON.parse(event.data);
+          if (msg.event === "ms.channel.connect") {
+            if (msg.data && msg.data.token) {
+              localStorage.setItem("kogan_tv_token", msg.data.token);
+            }
+            setStatus(`Connected to Kogan TV (${ip})`, "ok");
+          } else if (msg.event === "ms.channel.unauthorized") {
+            setStatus("Permission denied on TV. Tap Pair and select Allow.", "err");
+          }
+        } catch (e) {}
+      };
+
+      ws.onerror = () => {
+        if (!useSecure) {
+          connectTV(true);
+        } else {
+          setStatus("Connection failed. Tap Scan to refresh IP.", "err");
+        }
+      };
+
+      ws.onclose = () => {
+        if (statusEl.classList.contains("ok")) {
+          setStatus("Disconnected — tap Pair to reconnect");
+        }
+      };
+    }
+
+    function sendKey(key) {
+      if (navigator.vibrate) navigator.vibrate(25);
+      if (!ws || ws.readyState !== WebSocket.OPEN) {
+        connectTV();
+        setTimeout(() => dispatchKey(key), 450);
+        return;
+      }
+      dispatchKey(key);
+    }
+
+    function dispatchKey(key) {
+      if (!ws || ws.readyState !== WebSocket.OPEN) return;
+      ws.send(JSON.stringify({
+        method: "ms.remote.control",
+        params: {
+          Cmd: "Click",
+          DataOfCmd: key,
+          Option: "false",
+          TypeOfRemote: "SendRemoteKey"
+        }
+      }));
+    }
+
+    // Startup logic: verify saved IP first; if missing or router reassigned IP, auto-scan
+    (async function init() {
+      const savedIp = localStorage.getItem("kogan_tv_ip");
+      if (savedIp) {
+        ipInput.value = savedIp;
+        const stillAlive = await probeTizenTV(savedIp);
+        if (stillAlive) {
+          connectTV();
+          return;
+        }
+      }
+      autoDiscoverTV();
+    })();
+  </script>
+</body>
+</html>
