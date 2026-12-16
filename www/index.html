@@ -7,153 +7,231 @@
   <style>
     * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0; padding: 18px 16px;
-      background: radial-gradient(circle at 50% 0%, #1a2234 0%, #0d0f14 55%, #090a0d 100%);
+      margin: 0; padding: 16px;
+      background:
+        radial-gradient(circle at 20% 48%, rgba(59, 130, 246, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 80% 54%, rgba(34, 211, 238, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 50% 0%, #1b2232 0%, #0e1015 52%, #090a0e 100%);
       color: #f4f4f6;
       font-family: system-ui, -apple-system, sans-serif;
       display: flex; flex-direction: column; align-items: center; gap: 14px;
       min-height: 100vh;
     }
 
-    /* Top Connection Card */
+    /* Top TV Header Card (Matches Mockup) */
     .top-card {
       width: 100%; max-width: 360px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 18px; padding: 10px 12px;
-      display: flex; flex-direction: column; gap: 8px;
-      backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.03) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px; padding: 12px 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      display: flex; flex-direction: column; gap: 10px;
     }
+    .header-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .tv-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .tv-icon {
+      width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+      color: #cbd5e1; flex-shrink: 0;
+    }
+    .tv-title {
+      font-size: 16px; font-weight: 700; color: #ffffff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .status-line {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; color: #94a3b8; margin-top: 2px;
+    }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #64748b; flex-shrink: 0;
+    }
+    .dot.ok { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+    .dot.warn { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+    .dot.err { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+
+    .toggle-setup-btn {
+      width: 38px; height: 38px; padding: 0; border-radius: 11px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; box-shadow: none;
+    }
+    .toggle-setup-btn.active {
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+    }
+
+    /* Collapsible Scan / Pair Drawer */
+    .setup-drawer {
+      display: none; flex-direction: column; gap: 8px;
+      padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .setup-drawer.open { display: flex; }
     .bar { display: flex; gap: 8px; width: 100%; }
     input {
-      flex: 1; min-width: 0; padding: 9px 12px; border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(0, 0, 0, 0.35); color: #fff; font-size: 14px;
+      flex: 1; min-width: 0; padding: 9px 11px; border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.4); color: #fff; font-size: 13px;
     }
     button {
-      background: rgba(255, 255, 255, 0.06);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
       color: #f4f4f6;
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      border-radius: 16px; font-size: 14px; font-weight: 600;
-      padding: 13px; cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      transition: transform 0.06s, background 0.12s, border-color 0.12s;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 15px; font-size: 13px; font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.06s, border-color 0.12s, background 0.12s;
     }
     button:active {
       transform: scale(0.94);
-      background: rgba(56, 189, 248, 0.18);
-      border-color: rgba(56, 189, 248, 0.5);
+      border-color: rgba(56, 189, 248, 0.6);
+      background: rgba(56, 189, 248, 0.16);
     }
-    .scan-btn { background: rgba(255, 255, 255, 0.08); padding: 9px 13px; border-radius: 10px; }
+    .scan-btn { padding: 8px 12px; border-radius: 10px; font-size: 12px; }
     .connect-btn {
       background: linear-gradient(135deg, #2563eb, #0284c7);
       border-color: rgba(96, 165, 250, 0.5);
-      padding: 9px 15px; border-radius: 10px;
+      padding: 8px 14px; border-radius: 10px; font-size: 12px;
     }
-    .status { font-size: 12px; color: #94a3b8; text-align: center; min-height: 16px; }
-    .status.ok { color: #4ade80; }
-    .status.err { color: #f87171; }
-    .status.warn { color: #fbbf24; }
 
-    /* Found Devices Picker */
-    .device-list {
-      display: none; flex-direction: column; gap: 6px;
-      width: 100%; max-width: 360px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px; padding: 10px;
-    }
+    /* Found Devices inside Drawer */
+    .device-list { display: none; flex-direction: column; gap: 6px; }
     .device-list.visible { display: flex; }
-    .device-list-title { font-size: 11px; color: #94a3b8; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
     .device-item {
       display: flex; justify-content: space-between; align-items: center;
-      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 11px; padding: 10px 12px; text-align: left;
+      background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px; padding: 8px 10px; text-align: left; box-shadow: none;
     }
-    .device-item strong { display: block; font-size: 14px; color: #fff; }
-    .device-item span { font-size: 12px; color: #94a3b8; }
+    .device-item strong { display: block; font-size: 13px; color: #fff; }
+    .device-item span { font-size: 11px; color: #94a3b8; }
     .device-badge {
-      font-size: 11px; padding: 3px 8px; border-radius: 6px;
-      background: #2563eb; color: #fff; font-weight: 600;
+      font-size: 10px; padding: 3px 7px; border-radius: 6px;
+      background: #2563eb; color: #fff; font-weight: 700;
     }
     .device-badge.fire { background: #475569; }
 
-    /* Streaming & Channel Quick-Launch Pills */
-    .apps-row {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-      width: 100%; max-width: 360px;
+    /* App Shortcut Pills (Horizontal Scroll / Grid with Brand Logos) */
+    .apps-strip {
+      display: flex; gap: 8px; width: 100%; max-width: 360px;
+      overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
     }
+    .apps-strip::-webkit-scrollbar { display: none; }
     .app-pill {
-      padding: 10px 6px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center; gap: 5px;
-      letter-spacing: 0.01em;
-    }
-    .app-netflix { border-color: rgba(229, 9, 20, 0.45); color: #ff4d57; }
-    .app-iview { border-color: rgba(255, 255, 255, 0.25); color: #f8fafc; }
-    .app-9now { border-color: rgba(56, 189, 248, 0.45); color: #38bdf8; }
-    .app-ch9 { border-color: rgba(148, 163, 184, 0.3); color: #cbd5e1; }
-
-    /* Power / Source / Mute */
-    .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 360px; }
-    .power-btn {
-      background: rgba(220, 38, 38, 0.16);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
+      flex: 1 0 auto;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 13px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; color: #f1f5f9;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    /* Circular Glassmorphic D-Pad */
-    .dpad-ring {
-      width: 248px; height: 248px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.07) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      box-shadow: 0 0 28px rgba(14, 165, 233, 0.12), inset 0 0 18px rgba(0, 0, 0, 0.4);
-      display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
-      padding: 12px; gap: 6px; margin: 2px 0;
-    }
-    .dpad-ring button {
-      background: transparent; border: none; box-shadow: none;
-      border-radius: 50%; font-size: 18px; color: #e2e8f0;
-    }
-    .dpad-ring button:active { background: rgba(56, 189, 248, 0.2); }
-    .ok-btn {
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.45), rgba(14, 165, 233, 0.2)) !important;
-      border: 2px solid #38bdf8 !important;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.35) !important;
-      color: #ffffff !important; font-size: 16px !important; font-weight: 700;
-    }
-
-    /* Pill Rockers */
-    .rocker-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    /* Power / Source / Mute Row with Labels Underneath */
+    .action-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
       width: 100%; max-width: 360px;
     }
-    .rocker {
-      display: flex; flex-direction: column;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 24px; overflow: hidden;
+    .labeled-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .labeled-btn button {
+      width: 100%; height: 48px; display: flex; align-items: center; justify-content: center;
+      border-radius: 14px;
     }
-    .rocker button {
-      border: none; border-radius: 0; box-shadow: none;
-      background: transparent; padding: 14px; font-size: 15px;
+    .labeled-btn span {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
+      color: #cbd5e1; text-transform: uppercase;
     }
-    .rocker-label {
-      text-align: center; font-size: 10px; letter-spacing: 0.08em;
-      text-transform: uppercase; color: #64748b; padding: 2px 0;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+    .power-icon { color: #ef4444; }
+
+    /* Circular Segmented D-Pad with Blue/Cyan Halo */
+    .dpad-wrap {
+      position: relative; width: 256px; height: 256px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 2px 0;
+    }
+    .dpad-halo {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: conic-gradient(from 210deg, #3b82f6, #22d3ee, rgba(56,189,248,0.15), #3b82f6);
+      padding: 2px;
+      box-shadow: -8px -6px 26px rgba(59, 130, 246, 0.28), 8px 8px 26px rgba(34, 211, 238, 0.26);
+    }
+    .dpad-disk {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, #1c222d 0%, #12151c 100%);
+      position: relative; overflow: hidden;
+    }
+    /* Diagonal Segment Divider Lines */
+    .dpad-disk::before, .dpad-disk::after {
+      content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .dpad-disk::before { transform: rotate(45deg); }
+    .dpad-disk::after { transform: rotate(-45deg); }
+
+    .dir-btn {
+      position: absolute; background: transparent; border: none; box-shadow: none;
+      color: #e2e8f0; font-size: 16px; display: flex; align-items: center; justify-content: center;
+      z-index: 2;
+    }
+    .dir-btn:active { background: rgba(56, 189, 248, 0.18); }
+    .dir-up { top: 6px; left: 56px; right: 56px; height: 64px; border-radius: 50% 50% 0 0; }
+    .dir-down { bottom: 6px; left: 56px; right: 56px; height: 64px; border-radius: 0 0 50% 50%; }
+    .dir-left { left: 6px; top: 56px; bottom: 56px; width: 64px; border-radius: 50% 0 0 50%; }
+    .dir-right { right: 6px; top: 56px; bottom: 56px; width: 64px; border-radius: 0 50% 50% 0; }
+
+    .ok-center {
+      position: absolute; width: 92px; height: 92px; border-radius: 50%;
+      background: radial-gradient(circle, #243447 0%, #161d27 100%);
+      border: 2.5px solid #38bdf8;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.45), inset 0 0 12px rgba(56, 189, 248, 0.25);
+      color: #ffffff; font-size: 17px; font-weight: 700; letter-spacing: 0.04em;
+      z-index: 3; display: flex; align-items: center; justify-content: center;
+    }
+    .ok-center:active { transform: scale(0.93); background: #0284c7; }
+
+    /* Side-Glowing Vertical Pill Rockers (Matches Mockup) */
+    .rockers-row {
+      display: flex; justify-content: space-between; align-items: center;
+      width: 100%; max-width: 310px; margin-top: -12px;
+    }
+    .pill-rocker {
+      position: relative; width: 68px; height: 142px; border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 6px;
+    }
+    .pill-rocker.vol-glow {
+      box-shadow: -6px 0 20px rgba(59, 130, 246, 0.32), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    .pill-rocker.ch-glow {
+      box-shadow: 6px 0 20px rgba(34, 211, 238, 0.32), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    .pill-rocker button {
+      width: 100%; height: 54px; border: none; background: transparent; box-shadow: none;
+      border-radius: 28px; font-size: 22px; font-weight: 400; color: #e2e8f0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pill-rocker button:active { background: rgba(56, 189, 248, 0.2); }
+    .rocker-divider {
+      width: 2px; height: 16px; background: rgba(255, 255, 255, 0.18); border-radius: 2px;
+    }
+    .rocker-caption {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.08em;
+      color: #64748b; text-transform: uppercase;
     }
 
     /* Expandable Diagnostic Log */
     .diag-wrap { width: 100%; max-width: 360px; margin-top: 2px; }
     .diag-toggle {
-      width: 100%; padding: 8px 12px; font-size: 12px; border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
+      width: 100%; padding: 8px 14px; font-size: 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
       color: #94a3b8; box-shadow: none;
     }
     .diag-panel {
       display: none; flex-direction: column; gap: 6px; margin-top: 6px;
-      background: #090a0d; border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #08090c; border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 12px; padding: 8px;
     }
     .diag-panel.open { display: flex; }
@@ -166,72 +244,183 @@
     }
 
     .footer {
-      margin-top: auto; padding-top: 8px;
-      font-size: 13px; font-weight: 600; color: #ffffff; text-align: center;
+      margin-top: auto; padding-top: 6px;
+      font-size: 12px; font-weight: 600; color: #ffffff; text-align: center;
     }
   </style>
 </head>
 <body>
 
+  <!-- Top Card with Hideable Scan/Pair Drawer -->
   <div class="top-card">
-    <div class="bar">
-      <input id="tvIp" type="text" placeholder="TV IP (auto-scanning...)" />
-      <button class="scan-btn" onclick="autoDiscoverDevices()">Scan</button>
-      <button class="connect-btn" onclick="connectTV(true, true)">Pair</button>
+    <div class="header-row">
+      <div class="tv-info">
+        <div class="tv-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="13" rx="2"/>
+            <path d="M8 21h8M12 17v4"/>
+          </svg>
+        </div>
+        <div style="min-width:0;">
+          <div id="tvNameTitle" class="tv-title">Kogan Tizen TV</div>
+          <div class="status-line">
+            <span id="statusDot" class="dot"></span>
+            <span id="status">Scanning Wi-Fi...</span>
+          </div>
+        </div>
+      </div>
+      <button id="toggleSetupBtn" class="toggle-setup-btn" onclick="toggleSetupDrawer()" title="Show/Hide Connection Setup">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+          <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+          <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+          <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+        </svg>
+      </button>
     </div>
-    <div id="status" class="status">Starting scan...</div>
+
+    <div id="setupDrawer" class="setup-drawer">
+      <div class="bar">
+        <input id="tvIp" type="text" placeholder="TV IP (e.g. 192.168.1.9)" />
+        <button class="scan-btn" onclick="autoDiscoverDevices()">Scan</button>
+        <button class="connect-btn" onclick="connectTV(true, true)">Pair</button>
+      </div>
+      <div id="deviceList" class="device-list">
+        <div id="deviceItems" style="display:flex; flex-direction:column; gap:6px;"></div>
+      </div>
+    </div>
   </div>
 
-  <div id="deviceList" class="device-list">
-    <div class="device-list-title">Found Devices (Tap to Connect)</div>
-    <div id="deviceItems" style="display:flex; flex-direction:column; gap:6px;"></div>
+  <!-- Brand Logo App Shortcut Pills -->
+  <div class="apps-strip">
+    <button class="app-pill" onclick="launchApp('Netflix', ['3201907018807', '11101200001', '3201504001965'], 'KEY_NETFLIX')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#E50914">
+        <path d="M5 2h3.8l6.4 13.5V2H19v20h-3.7L8.8 8.3V22H5V2z"/>
+      </svg>
+      <span>Netflix</span>
+    </button>
+
+    <button class="app-pill" onclick="launchApp('ABC iview', ['3201812017479', '3201607010032', '111299001912'])">
+      <svg width="18" height="12" viewBox="0 0 36 18" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round">
+        <path d="M2 9c0-4 4-6 7-2s5 6 8 2 5-6 8-2 5 6 9 2"/>
+        <path d="M2 9c0 4 4 6 7 2s5-6 8-2 5 6 8 2 5-6 9-2" opacity="0.7"/>
+      </svg>
+      <span>ABC iview</span>
+    </button>
+
+    <button class="app-pill" onclick="launchApp('9Now', ['3201607010031', '3201806016390'])">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="#38bdf8">
+        <circle cx="5" cy="6" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/>
+        <circle cx="5" cy="12" r="1.8"/><circle cx="10" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/>
+        <circle cx="15" cy="18" r="1.8"/><circle cx="10" cy="18" r="1.8"/>
+        <path d="M19 5h2v14h-2z"/>
+      </svg>
+      <span>9Now</span>
+    </button>
+
+    <button class="app-pill" onclick="sendKey('KEY_9')">
+      <span style="background:#0284c7; color:#fff; font-size:10px; font-weight:800; padding:1px 5px; border-radius:4px;">9</span>
+      <span>Live</span>
+    </button>
   </div>
 
-  <!-- Streaming App & Channel 9 Shortcuts -->
-  <div class="apps-row">
-    <button class="app-pill app-netflix" onclick="launchApp('Netflix', ['3201907018807', '11101200001'])">Netflix</button>
-    <button class="app-pill app-iview" onclick="launchApp('ABC iview', ['3201812017479'])">ABC iview</button>
-    <button class="app-pill app-9now" onclick="launchApp('9Now', ['3201607010031'])">9Now</button>
-    <button class="app-pill app-ch9" onclick="sendKey('KEY_9')">CH 9</button>
+  <!-- Power / Source / Mute with Icons & Captions -->
+  <div class="action-grid">
+    <div class="labeled-btn">
+      <button onclick="sendKey('KEY_POWER')">
+        <svg class="power-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>
+        </svg>
+      </button>
+      <span>Power</span>
+    </div>
+    <div class="labeled-btn">
+      <button onclick="sendKey('KEY_SOURCE')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+          <polyline points="10 17 15 12 10 7"/>
+          <line x1="15" y1="12" x2="3" y2="12"/>
+        </svg>
+      </button>
+      <span>Source</span>
+    </div>
+    <div class="labeled-btn">
+      <button onclick="sendKey('KEY_MUTE')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+      </button>
+      <span>Mute</span>
+    </div>
   </div>
 
-  <div class="row">
-    <button class="power-btn" onclick="sendKey('KEY_POWER')">Power</button>
-    <button onclick="sendKey('KEY_SOURCE')">Source</button>
-    <button onclick="sendKey('KEY_MUTE')">Mute</button>
+  <!-- Circular Segmented D-Pad with Blue/Cyan Halo -->
+  <div class="dpad-wrap">
+    <div class="dpad-halo">
+      <div class="dpad-disk">
+        <button class="dir-btn dir-up" onclick="sendKey('KEY_UP')">▲</button>
+        <button class="dir-btn dir-left" onclick="sendKey('KEY_LEFT')">◀</button>
+        <button class="dir-btn dir-right" onclick="sendKey('KEY_RIGHT')">▶</button>
+        <button class="dir-btn dir-down" onclick="sendKey('KEY_DOWN')">▼</button>
+      </div>
+    </div>
+    <button class="ok-center" onclick="sendKey('KEY_ENTER')">OK</button>
   </div>
 
-  <div class="dpad-ring">
-    <div></div>
-    <button onclick="sendKey('KEY_UP')">▲</button>
-    <div></div>
-    <button onclick="sendKey('KEY_LEFT')">◀</button>
-    <button class="ok-btn" onclick="sendKey('KEY_ENTER')">OK</button>
-    <button onclick="sendKey('KEY_RIGHT')">▶</button>
-    <div></div>
-    <button onclick="sendKey('KEY_DOWN')">▼</button>
-    <div></div>
-  </div>
-
-  <div class="rocker-grid">
-    <div class="rocker">
+  <!-- Side-Glowing Pill Rockers -->
+  <div class="rockers-row">
+    <div class="pill-rocker vol-glow">
       <button onclick="sendKey('KEY_VOLUP')">+</button>
-      <div class="rocker-label">Volume</div>
+      <div class="rocker-divider"></div>
+      <span class="rocker-caption">VOL</span>
+      <div class="rocker-divider"></div>
       <button onclick="sendKey('KEY_VOLDOWN')">−</button>
     </div>
-    <div class="rocker">
-      <button onclick="sendKey('KEY_CHUP')">▲</button>
-      <div class="rocker-label">Channel</div>
-      <button onclick="sendKey('KEY_CHDOWN')">▼</button>
+
+    <div class="pill-rocker ch-glow">
+      <button onclick="sendKey('KEY_CHUP')">+</button>
+      <div class="rocker-divider"></div>
+      <span class="rocker-caption">CH</span>
+      <div class="rocker-divider"></div>
+      <button onclick="sendKey('KEY_CHDOWN')">−</button>
     </div>
   </div>
 
-  <div class="row">
-    <button onclick="sendKey('KEY_RETURN')">Back</button>
-    <button onclick="sendKey('KEY_HOME')">Home</button>
-    <button onclick="sendKey('KEY_TOOLS')">Menu</button>
+  <!-- Back / Home / Menu Row with Icons & Captions -->
+  <div class="action-grid">
+    <div class="labeled-btn">
+      <button onclick="sendKey('KEY_RETURN')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>
+        </svg>
+      </button>
+      <span>Back</span>
+    </div>
+    <div class="labeled-btn">
+      <button onclick="sendKey('KEY_HOME')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </button>
+      <span>Home</span>
+    </div>
+    <div class="labeled-btn">
+      <button onclick="sendKey('KEY_TOOLS')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+          <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+        </svg>
+      </button>
+      <span>Menu / Tools</span>
+    </div>
   </div>
 
+  <div class="footer">Version: __BUILD_NUM__</div>
+
+  <!-- Expandable Diagnostic Log -->
   <div class="diag-wrap">
     <button class="diag-toggle" onclick="toggleLog()">▼ Diagnostic Log</button>
     <div id="diagPanel" class="diag-panel">
@@ -246,8 +435,6 @@
     </div>
   </div>
 
-  <div class="footer">Version: __BUILD_NUM__</div>
-
   <script>
     let ws = null;
     let scanning = false;
@@ -258,15 +445,26 @@
     const APP_NAME = btoa("KoganAndroidRemote");
     const ipInput = document.getElementById("tvIp");
     const statusEl = document.getElementById("status");
+    const statusDot = document.getElementById("statusDot");
+    const tvNameTitle = document.getElementById("tvNameTitle");
     const logBox = document.getElementById("logBox");
     const deviceListEl = document.getElementById("deviceList");
     const deviceItemsEl = document.getElementById("deviceItems");
+    const setupDrawer = document.getElementById("setupDrawer");
+    const toggleSetupBtn = document.getElementById("toggleSetupBtn");
 
     const COMMON_PREFIXES = [
       "192.168.1", "192.168.0", "192.168.20", "192.168.50",
       "192.168.8", "192.168.4", "192.168.68", "192.168.86",
       "192.168.178", "10.0.0", "10.1.1"
     ];
+
+    function toggleSetupDrawer(forceState) {
+      const open = typeof forceState === "boolean"
+        ? setupDrawer.classList.toggle("open", forceState)
+        : setupDrawer.classList.toggle("open");
+      toggleSetupBtn.classList.toggle("active", open);
+    }
 
     function log(msg) {
       const ts = new Date().toTimeString().split(" ")[0];
@@ -278,7 +476,7 @@
       const panel = document.getElementById("diagPanel");
       const btn = document.querySelector(".diag-toggle");
       const open = panel.classList.toggle("open");
-      btn.textContent = open ? "▲ Hide Diagnostic Log" : "▼ Diagnostic Log";
+      btn.textContent = open ? "▲ Diagnostic Log" : "▼ Diagnostic Log";
     }
 
     function copyLog() {
@@ -290,9 +488,9 @@
       logBox.textContent = "";
     }
 
-    function setStatus(msg, cls = "") {
+    function setStatus(msg, state = "") {
       statusEl.textContent = msg;
-      statusEl.className = "status " + cls;
+      statusDot.className = "dot" + (state ? " " + state : "");
     }
 
     function renderDevices() {
@@ -318,8 +516,9 @@
           localStorage.setItem("kogan_tv_ip", dev.ip);
           log(`User selected device: ${dev.name} (${dev.ip})`);
           if (isFire) {
-            setStatus("Fire Stick uses ADB/Amazon protocol, not Tizen remote.", "err");
+            setStatus("Fire Stick uses Amazon protocol", "err");
           } else {
+            tvNameTitle.textContent = dev.name;
             connectTV(true, false);
           }
         };
@@ -364,11 +563,11 @@
           if (xhr.status >= 200 && xhr.status < 300) {
             try {
               const data = JSON.parse(xhr.responseText);
-              const name = (data.device && data.device.name) || data.name || "Kogan / Tizen TV";
+              const name = (data.device && data.device.name) || data.name || "Kogan Tizen TV";
               const os = (data.device && data.device.OS) || "Tizen";
               const tokenSupport = (data.device && data.device.TokenAuthSupport) || "unknown";
               log(`HIT [8001] ${ip}: ${name} (OS=${os}, TokenAuth=${tokenSupport})`);
-              found.push({ ip, name, type: "tizen", detail: `${os} (Port 8001/8002)` });
+              found.push({ ip, name, type: "tizen", detail: `${os} (8001/8002)` });
             } catch (e) {}
           }
           done();
@@ -384,9 +583,9 @@
           if (xhr2.status >= 200 && xhr2.status < 300) {
             const txt = xhr2.responseText || "";
             const match = txt.match(/<friendlyName>(.*?)<\/friendlyName>/i);
-            const name = match ? match[1] : "Streaming Device / Fire TV";
+            const name = match ? match[1] : "Fire TV / Streaming Stick";
             log(`HIT [8008] ${ip}: ${name}`);
-            found.push({ ip, name, type: "fire", detail: "DIAL / Streaming Stick" });
+            found.push({ ip, name, type: "fire", detail: "DIAL / Streaming" });
           }
           done();
         };
@@ -420,6 +619,7 @@
       scanning = true;
       foundDevices = [];
       renderDevices();
+      toggleSetupDrawer(true);
 
       try {
         const phoneIP = await getPhoneLocalIP();
@@ -436,13 +636,13 @@
           log(`Scanning subnet ${prefix}.0/24...`);
           const foundAny = await scanPrefix(prefix);
           if (foundAny) {
-            setStatus(`Found ${foundDevices.length} device(s) — tap one below to connect`, "ok");
+            setStatus(`Found ${foundDevices.length} device(s) — tap below`, "ok");
             return;
           }
         }
 
         log("Scan finished across all subnets with 0 devices found.");
-        setStatus("No devices found. Check Wi-Fi or expand log below.", "err");
+        setStatus("No devices found", "err");
       } finally {
         scanning = false;
       }
@@ -473,20 +673,21 @@
       const url = `${protocol}://${ip}:${port}/api/v2/channels/samsung.remote.control?name=${APP_NAME}${tokenParam}`;
 
       log(`Opening WebSocket -> ${protocol}://${ip}:${port} (token=${token ? token : "none"})`);
-      setStatus("Select 'Allow' on your TV screen now (waiting 30s)...", "warn");
+      setStatus("Approve on TV screen...", "warn");
 
       approvalTimer = setTimeout(() => {
         if (isAwaitingApproval && !isAuthorized) {
           isAwaitingApproval = false;
           log("Approval wait window (30s) ended without TV confirmation.");
-          setStatus("TV popup timed out — tap Pair and click Allow on TV.", "err");
+          setStatus("Timed out — tap Pair", "err");
+          toggleSetupDrawer(true);
         }
       }, 30000);
 
       ws = new WebSocket(url);
 
       ws.onopen = () => {
-        log(`Socket opened on port ${port} — DO NOT press remote buttons until TV approves!`);
+        log(`Socket opened on port ${port}, awaiting handshake...`);
       };
 
       ws.onmessage = (event) => {
@@ -499,22 +700,26 @@
             if (approvalTimer) clearTimeout(approvalTimer);
             if (msg.data && msg.data.token) {
               localStorage.setItem("kogan_tv_token", msg.data.token);
-              log(`SUCCESS! Saved permanent TV token: ${msg.data.token}`);
+              log(`Saved permanent TV token: ${msg.data.token}`);
             }
             setStatus(`Connected • ${ip}`, "ok");
+            // Automatically collapse the Scan/Pair drawer once connected
+            toggleSetupDrawer(false);
           } else if (msg.event === "ms.channel.unauthorized") {
             isAwaitingApproval = false;
             isAuthorized = false;
             if (approvalTimer) clearTimeout(approvalTimer);
             localStorage.removeItem("kogan_tv_token");
-            setStatus("TV denied access — check TV Device Connection Manager.", "err");
+            setStatus("Access denied on TV", "err");
+            toggleSetupDrawer(true);
           } else if (msg.event === "ms.channel.timeOut") {
             isAwaitingApproval = false;
             isAuthorized = false;
             if (approvalTimer) clearTimeout(approvalTimer);
-            setStatus("TV popup timed out — tap Pair and select Allow quickly.", "err");
+            setStatus("TV popup timed out", "err");
+            toggleSetupDrawer(true);
           } else if (msg.event === "ms.error") {
-            log("TV rejected premature command — wait for Connected status first.");
+            log("TV rejected command before pairing completed.");
           }
         } catch (e) {}
       };
@@ -524,10 +729,11 @@
         if (approvalTimer) clearTimeout(approvalTimer);
         log(`Socket ERROR on port ${port}`);
         if (useSecure) {
-          log("Falling back to unencrypted port 8001...");
+          log("Falling back to port 8001...");
           connectTV(false, true);
         } else {
-          setStatus("Connection failed. Expand log below for details.", "err");
+          setStatus("Connection failed", "err");
+          toggleSetupDrawer(true);
         }
       };
 
@@ -536,19 +742,18 @@
         isAuthorized = false;
         if (approvalTimer) clearTimeout(approvalTimer);
         log(`Socket CLOSED on port ${port} (code=${ev.code}, reason=${ev.reason || "none"})`);
-        setStatus("Disconnected — tap Pair to reconnect");
+        setStatus("Disconnected — tap icon to reconnect");
       };
     }
 
     function sendKey(key) {
       if (navigator.vibrate) navigator.vibrate(25);
       if (isAwaitingApproval) {
-        setStatus("Click 'Allow' on your TV screen first before pressing buttons!", "warn");
-        log(`Blocked ${key} while waiting for TV approval popup.`);
+        setStatus("Click 'Allow' on TV first", "warn");
         return;
       }
       if (!ws || ws.readyState !== WebSocket.OPEN || !isAuthorized) {
-        log(`Not paired yet — starting connection before sending ${key}...`);
+        log(`Reconnecting before sending ${key}...`);
         connectTV(true, false);
         return;
       }
@@ -564,23 +769,48 @@
       }));
     }
 
-    // Launch Tizen Smart TV App by App ID(s) over WebSocket
-    function launchApp(label, appIds) {
+    // Dual-method Tizen App Launcher (REST POST + WebSocket + Hardware Key fallback)
+    async function launchApp(label, appIds, fallbackKey = null) {
       if (navigator.vibrate) navigator.vibrate(30);
+      const ip = ipInput.value.trim();
+      if (!ip) return;
+
       if (isAwaitingApproval) {
-        setStatus("Click 'Allow' on your TV screen first!", "warn");
+        setStatus("Click 'Allow' on TV first", "warn");
         return;
       }
       if (!ws || ws.readyState !== WebSocket.OPEN || !isAuthorized) {
-        log(`Not paired yet — connect to TV first before launching ${label}.`);
         connectTV(true, false);
-        return;
       }
 
-      appIds.forEach((appId, idx) => {
-        setTimeout(() => {
-          if (!ws || ws.readyState !== WebSocket.OPEN) return;
-          log(`LAUNCH APP: ${label} (appId=${appId})`);
+      setStatus(`Launching ${label}...`, "ok");
+
+      // 1. If a dedicated hardware remote key exists (e.g., KEY_NETFLIX), send it first
+      if (fallbackKey && ws && ws.readyState === WebSocket.OPEN && isAuthorized) {
+        log(`SEND DEDICATED KEY: ${fallbackKey}`);
+        ws.send(JSON.stringify({
+          method: "ms.remote.control",
+          params: {
+            Cmd: "Click",
+            DataOfCmd: fallbackKey,
+            Option: "false",
+            TypeOfRemote: "SendRemoteKey"
+          }
+        }));
+      }
+
+      // 2. Try Tizen REST API POST (required by Kogan / Partner Tizen TVs) + WebSocket launch
+      for (const appId of appIds) {
+        try {
+          const res = await fetch(`http://${ip}:8001/api/v2/applications/${appId}`, { method: "POST" });
+          log(`REST LAUNCH [${label}] id=${appId} -> HTTP ${res.status}`);
+          if (res.ok) return; // Stop trying alternate IDs if TV accepted this one
+        } catch (err) {
+          log(`REST LAUNCH [${label}] id=${appId} -> err: ${err.message}`);
+        }
+
+        if (ws && ws.readyState === WebSocket.OPEN) {
+          log(`WS LAUNCH [${label}] id=${appId}`);
           ws.send(JSON.stringify({
             method: "ms.channel.emit",
             params: {
@@ -588,13 +818,12 @@
               to: "host",
               data: {
                 appId: appId,
-                action_type: "DEEP_LINK"
+                action_type: "NATIVE_LAUNCH"
               }
             }
           }));
-        }, idx * 250);
-      });
-      setStatus(`Launching ${label}...`, "ok");
+        }
+      }
     }
 
     (async function init() {
@@ -605,13 +834,18 @@
         ipInput.value = savedIp;
         log(`Checking saved IP: ${savedIp} (token=${savedToken || "none"})`);
         const hits = await probeHost(savedIp);
-        if (hits.some((h) => h.type === "tizen")) {
+        const tvHit = hits.find((h) => h.type === "tizen");
+        if (tvHit) {
+          tvNameTitle.textContent = tvHit.name;
           foundDevices = hits;
           renderDevices();
           if (savedToken) {
+            // Keep setup drawer hidden on startup when already paired
+            toggleSetupDrawer(false);
             connectTV(true, false);
           } else {
-            setStatus("TV found! Tap Tizen OS TV below, then click Allow on TV.", "ok");
+            toggleSetupDrawer(true);
+            setStatus("TV found — tap below to pair", "ok");
           }
           return;
         }
