@@ -10,6 +10,7 @@
       margin: 0; padding: 16px; background: #121214; color: #f4f4f6;
       font-family: system-ui, -apple-system, sans-serif;
       display: flex; flex-direction: column; align-items: center; gap: 16px;
+      min-height: 100vh;
     }
     .bar { display: flex; gap: 8px; width: 100%; max-width: 340px; }
     input {
@@ -36,6 +37,10 @@
     .dpad button { border-radius: 22px; font-size: 18px; }
     .ok-btn { background: #2563eb; border-color: #3b82f6; border-radius: 50% !important; }
     .rocker { display: flex; flex-direction: column; gap: 10px; }
+    .footer {
+      margin-top: auto; padding-top: 12px;
+      font-size: 12px; color: #71717a; text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -82,14 +87,16 @@
     </div>
   </div>
 
+  <div class="footer">App Version: v1.3 (Dual-Port 8001/8002 + SSL)</div>
+
   <script>
+    const APP_VERSION = "v1.3";
     let ws = null;
     let scanning = false;
     const APP_NAME = btoa("KoganAndroidRemote");
     const ipInput = document.getElementById("tvIp");
     const statusEl = document.getElementById("status");
 
-    // Common home & Australian ISP router subnets (Telstra, TPG, Belong, Optus, ASUS, Eero, Deco, Google, FritzBox)
     const COMMON_PREFIXES = [
       "192.168.1",
       "192.168.0",
@@ -109,7 +116,6 @@
       statusEl.className = "status " + cls;
     }
 
-    // Attempt to read phone's local Wi-Fi IP via WebRTC
     function getPhoneLocalIP() {
       return new Promise((resolve) => {
         try {
@@ -131,33 +137,39 @@
       });
     }
 
-    // Probe a single IP for Tizen's port 8001 info endpoint
-    async function probeTizenTV(ip) {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 750);
-      try {
-        const res = await fetch(`http://${ip}:8001/api/v2/`, { signal: controller.signal });
-        clearTimeout(timeout);
-        if (!res.ok) return null;
-        const data = await res.json();
-        const raw = JSON.stringify(data).toLowerCase();
-        if (raw.includes("tizen") || raw.includes("kogan") || raw.includes("samsung") || (data && data.device)) {
-          const name = (data.device && data.device.name) || data.name || "Kogan TV";
-          return { ip, name };
-        }
-      } catch (_) {
-        clearTimeout(timeout);
-      }
-      return null;
+    // Probe port 8001 HTTP metadata (fast & does not trigger TV popup during scan)
+    function probeHttp8001(ip) {
+      return new Promise((resolve) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", `http://${ip}:8001/api/v2/`, true);
+        xhr.timeout = 1400;
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            try {
+              const data = JSON.parse(xhr.responseText);
+              const raw = xhr.responseText.toLowerCase();
+              if (raw.includes("tizen") || raw.includes("kogan") || raw.includes("samsung") || data.device) {
+                const name = (data.device && data.device.name) || data.name || "Kogan TV";
+                resolve({ ip, name });
+                return;
+              }
+            } catch (_) {}
+          }
+          resolve(null);
+        };
+        xhr.onerror = () => resolve(null);
+        xhr.ontimeout = () => resolve(null);
+        try { xhr.send(); } catch (_) { resolve(null); }
+      });
     }
 
-    // Sweep all 254 IPs on a given prefix in lightweight parallel batches of 42
+    // Sweep 15 IPs at a time so Android WebView does not drop local packets
     async function scanPrefix(prefix) {
       const ips = [];
       for (let i = 1; i <= 254; i++) ips.push(`${prefix}.${i}`);
 
-      for (let i = 0; i < ips.length; i += 42) {
-        const batch = ips.slice(i, i + 42).map((ip) => probeTizenTV(ip));
+      for (let i = 0; i < ips.length; i += 15) {
+        const batch = ips.slice(i, i + 15).map((ip) => probeHttp8001(ip));
         const results = await Promise.all(batch);
         const found = results.find((r) => r !== null);
         if (found) return found;
@@ -165,7 +177,6 @@
       return null;
     }
 
-    // Auto-discover across phone subnet first, then all common router prefixes
     async function autoDiscoverTV() {
       if (scanning) return;
       scanning = true;
@@ -176,7 +187,6 @@
 
         if (phoneIP) {
           const phonePrefix = phoneIP.split(".").slice(0, 3).join(".");
-          // Put phone's exact subnet first, keep others as backup
           prefixesToScan = [phonePrefix, ...COMMON_PREFIXES.filter((p) => p !== phonePrefix)];
         }
 
@@ -188,19 +198,19 @@
             localStorage.setItem("kogan_tv_ip", found.ip);
             setStatus(`Found ${found.name} (${found.ip}) — Pairing...`);
             scanning = false;
-            connectTV();
+            connectTV(true); // Prefer secure port 8002 first
             return;
           }
         }
 
-        setStatus("TV not found on Wi-Fi. Ensure TV is ON & tap Scan.", "err");
+        setStatus("TV not found. Check Wi-Fi or type IP & tap Pair.", "err");
       } finally {
         scanning = false;
       }
     }
 
-    // Connect WebSocket & handle TV permission prompt
-    function connectTV(useSecure = false) {
+    // Try port 8002 (wss) first for modern Tizen TVs, falling back to port 8001 (ws)
+    function connectTV(useSecure = true) {
       const ip = ipInput.value.trim();
       if (!ip) return autoDiscoverTV();
       localStorage.setItem("kogan_tv_ip", ip);
@@ -213,7 +223,7 @@
       const tokenParam = (useSecure && token) ? `&token=${token}` : "";
       const url = `${protocol}://${ip}:${port}/api/v2/channels/samsung.remote.control?name=${APP_NAME}${tokenParam}`;
 
-      setStatus("Connecting... Check TV screen for 'Allow' popup");
+      setStatus(`Connecting (${port})... Click 'Allow' on TV screen`);
       ws = new WebSocket(url);
 
       ws.onmessage = (event) => {
@@ -231,10 +241,11 @@
       };
 
       ws.onerror = () => {
-        if (!useSecure) {
-          connectTV(true);
+        if (useSecure) {
+          // Fall back to unencrypted port 8001 if TV does not use 8002
+          connectTV(false);
         } else {
-          setStatus("Connection failed. Tap Scan to refresh IP.", "err");
+          setStatus("Connection failed. Ensure phone & TV are on same Wi-Fi.", "err");
         }
       };
 
@@ -248,8 +259,8 @@
     function sendKey(key) {
       if (navigator.vibrate) navigator.vibrate(25);
       if (!ws || ws.readyState !== WebSocket.OPEN) {
-        connectTV();
-        setTimeout(() => dispatchKey(key), 450);
+        connectTV(true);
+        setTimeout(() => dispatchKey(key), 500);
         return;
       }
       dispatchKey(key);
@@ -268,14 +279,13 @@
       }));
     }
 
-    // Startup: check saved IP first; otherwise auto-scan
     (async function init() {
       const savedIp = localStorage.getItem("kogan_tv_ip");
       if (savedIp) {
         ipInput.value = savedIp;
-        const stillAlive = await probeTizenTV(savedIp);
+        const stillAlive = await probeHttp8001(savedIp);
         if (stillAlive) {
-          connectTV();
+          connectTV(true);
           return;
         }
       }
