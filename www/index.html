@@ -8,1440 +8,1102 @@
     :root {
       --bg-base: #0d0f14;
       --card-bg: #161a23;
-      --glow-color: #38bdf8;
+      --glow-color: hsl(199, 95%, 60%);
       --glow-rgb: 56, 189, 248;
+      --glow-fg: #090a0e;
       --glow-strength: 1;
       --fg-primary: #f4f4f6;
       --fg-secondary: #94a3b8;
       --surface-tint: rgba(255, 255, 255, 0.06);
       --surface-border: rgba(255, 255, 255, 0.12);
-      --shadow-elevation: 0 3px 10px rgba(0, 0, 0, 0.22);
+      --shadow-elevation: 0 3px 10px rgba(0, 0, 0, 0.24);
       --abc-stroke: #ffffff;
+      --btn-radius: 14px;
     }
 
-    /* Automatic High-Contrast Light Theme Overrides when Body Color is Bright */
     body.light-mode {
+      --bg-base: #f1f5f9;
+      --card-bg: #ffffff;
       --fg-primary: #0f172a;
       --fg-secondary: #475569;
-      --surface-tint: rgba(15, 23, 42, 0.06);
-      --surface-border: rgba(15, 23, 42, 0.14);
-      --shadow-elevation: 0 2px 6px rgba(15, 23, 42, 0.08);
+      --surface-tint: rgba(15, 23, 42, 0.05);
+      --surface-border: rgba(15, 23, 42, 0.15);
+      --shadow-elevation: 0 2px 6px rgba(15, 23, 42, 0.07);
       --abc-stroke: #0f172a;
     }
 
+    /* ===== STYLE: RETRO ===== */
+    body.style-retro { --btn-radius: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    body.style-retro :is(.remote-btn, .top-card, .pill-rocker, .mode-tabs, .trackpad-surface, .kb-card, .guide-card) {
+      border-radius: 4px; border: 2px solid var(--fg-secondary); box-shadow: 3px 3px 0 rgba(0,0,0,0.55);
+    }
+    body.style-retro :is(.dpad-halo, .dpad-disk, .ok-center) { border-radius: 14px; box-shadow: 3px 3px 0 rgba(0,0,0,0.55); }
+    body.style-retro .app-pill { border-radius: 4px; text-transform: uppercase; font-size: 11px; }
+    body.style-retro .mode-tab.active { border-radius: 3px; background: var(--glow-color); color: var(--glow-fg); }
+
+    /* ===== STYLE: LARGE ===== */
+    body.style-large { --btn-radius: 18px; gap: 14px; }
+    body.style-large :is(.top-card, .apps-strip, .action-grid, .mode-tabs, .mode-view, .rockers-row, .bottom-pair, .remote-section) { max-width: 400px; }
+    body.style-large .labeled-btn button { height: 58px; font-size: 16px; }
+    body.style-large .dpad-wrap { width: 268px; height: 268px; }
+    body.style-large .ok-center { width: 96px; height: 96px; font-size: 19px; }
+    body.style-large .pill-rocker { width: 78px; height: 158px; }
+    body.style-large .pill-rocker button { height: 60px; font-size: 26px; }
+    body.style-large .bottom-pair button { height: 54px; font-size: 15px; }
+
+    /* ===== HARDWARE SKINS ===== */
+    body:is(.style-korigan, .style-samuel, .style-fire) .remote-btn { border-radius: 999px; }
+    body:is(.style-korigan, .style-samuel, .style-fire) .action-grid .labeled-btn button {
+      width: 54px; height: 54px; border-radius: 50%; margin: 0 auto;
+    }
+
+    body.style-korigan {
+      --bg-base: #1b1c1f; --card-bg: #26272b; --fg-primary: #e8e9ec;
+      --fg-secondary: #989ba2; --surface-border: #3a3c42;
+      --shadow-elevation: inset 0 1px 0 rgba(255,255,255,0.08), 0 4px 10px rgba(0,0,0,0.45);
+    }
+    body.style-korigan .remote-btn { background: #2d2f34; }
+    body.style-korigan .dpad-halo { background: #34363c; box-shadow: 0 6px 18px rgba(0,0,0,0.55); padding: 6px; }
+    body.style-korigan .dpad-disk { background: #222327; }
+    body.style-korigan .ok-center { background: #2a2c31; border: 2px solid #484b54; box-shadow: inset 0 2px 5px rgba(0,0,0,0.45); }
+    body.style-korigan [data-section-id="navRow"] { margin-bottom: 12px; }
+    body.style-korigan [data-section-id="navRow"] .labeled-btn:nth-child(2) { transform: translateY(14px); }
+    body.style-korigan .rockers-row { gap: 14px; }
+    body.style-korigan .pill-rocker { width: 70px; height: 114px; background: #222327; border-color: #3c3e45; border-radius: 999px; }
+    body.style-korigan .app-pill { background: #e8e9ec; color: #111317; border: none; font-weight: 800; }
+
+    body.style-samuel {
+      --bg-base: #17191d; --card-bg: #22252b; --fg-primary: #eef0f3;
+      --fg-secondary: #8c919b; --surface-border: #32363f;
+      --shadow-elevation: 0 3px 8px rgba(0,0,0,0.38);
+    }
+    body.style-samuel :is(.top-card, #remoteSectionsContainer) { border-radius: 28px; }
+    body.style-samuel .remote-btn { background: #2a2e35; border-color: #3a3f49; }
+    body.style-samuel .dpad-halo { background: #2d3138; padding: 8px; box-shadow: inset 0 2px 6px rgba(0,0,0,0.35), 0 4px 12px rgba(0,0,0,0.35); }
+    body.style-samuel .dpad-disk { background: #24272d; }
+    body.style-samuel .ok-center { background: #1e2126; border: 1px solid #3a3f49; box-shadow: none; }
+    body.style-samuel [data-section-id="navRow"] { margin-bottom: 14px; }
+    body.style-samuel [data-section-id="navRow"] .labeled-btn:nth-child(2) { transform: translateY(16px); }
+    body.style-samuel [data-section-id="powerRow"] .labeled-btn:nth-child(2) { transform: translateY(-5px); }
+    body.style-samuel .pill-rocker { border-radius: 999px; background: #2d3138; box-shadow: none; border-color: #3d424c; }
+    body.style-samuel .app-pill { background: #1d2025; border-color: #3a3f49; }
+
+    body.style-fire {
+      --bg-base: #111214; --card-bg: #1e2024; --fg-primary: #f5f7fa;
+      --fg-secondary: #9aa0a8; --surface-border: #2f3238;
+      --shadow-elevation: 0 4px 12px rgba(0,0,0,0.55);
+    }
+    body.style-fire .remote-btn { background: #24262b; border-color: #353840; }
+    body.style-fire .dpad-halo {
+      background: linear-gradient(145deg, #000, #2a2d33, #000);
+      border: 2px solid #090a0c; padding: 10px;
+      box-shadow: 0 0 0 2px rgba(0,168,225,0.5), 0 10px 22px rgba(0,0,0,0.75);
+    }
+    body.style-fire .dpad-disk { background: #0c0d10; }
+    body.style-fire .ok-center { background: #1b1d22; border: 2px solid #00a8e1; box-shadow: 0 0 14px rgba(0,168,225,0.45); }
+    body.style-fire .media-col { flex-direction: row; width: auto; gap: 10px; }
+    body.style-fire .media-btn { width: 50px; height: 50px; border-radius: 50%; }
+    body.style-fire .rockers-row { flex-direction: column; gap: 10px; }
+    body.style-fire .pill-rocker { flex-direction: row; width: 170px; height: 50px; border-radius: 999px; background: #24262b; border-color: #353840; box-shadow: none; }
+    body.style-fire .rocker-divider { width: 1px; height: 18px; }
+    body.style-fire .app-pill { background: linear-gradient(180deg, #00a8e1, #0073b1); color: #fff; border: none; font-weight: 700; }
+
+    /* ===== CORE LAYOUT ===== */
     * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0; padding: 16px;
+      margin: 0; padding: 12px 14px;
       background:
         radial-gradient(circle at 22% 46%, rgba(var(--glow-rgb), calc(0.14 * var(--glow-strength))) 0%, transparent 45%),
         radial-gradient(circle at 78% 55%, rgba(var(--glow-rgb), calc(0.14 * var(--glow-strength))) 0%, transparent 45%),
         var(--bg-base);
       color: var(--fg-primary);
       font-family: system-ui, -apple-system, sans-serif;
-      display: flex; flex-direction: column; align-items: center; gap: 14px;
-      min-height: 100vh;
-      overflow-x: hidden;
-      transition: background 0.2s, color 0.2s;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      min-height: 100dvh; overflow-x: hidden;
     }
 
-    /* Slide-Out Side Toolbar & Backdrop (Always Dark Slate for Readability) */
-    .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(3px);
-      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
-      z-index: 40;
+    /* Overlays */
+    .splash-overlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: radial-gradient(circle at 50% 25%, rgba(var(--glow-rgb), 0.14) 0%, transparent 55%), var(--bg-base);
+      color: var(--fg-primary);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; gap: 18px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
+    .splash-overlay.hidden { opacity: 0; pointer-events: none; }
+    .splash-overlay.slide-out-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+
+    .guide-card { width: 100%; max-width: 340px; background: var(--card-bg); border: 1px solid var(--surface-border); border-radius: 22px; padding: 20px; box-shadow: var(--shadow-elevation); display: flex; flex-direction: column; gap: 14px; }
+    .guide-step { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; color: var(--fg-secondary); line-height: 1.4; }
+    .guide-num { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; background: rgba(var(--glow-rgb), 0.18); border: 1.5px solid var(--glow-color); color: var(--fg-primary); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .guide-step strong { color: var(--fg-primary); display: block; margin-bottom: 2px; font-size: 13px; }
+    .scan-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--surface-tint); border: 1px solid var(--surface-border); font-size: 11px; font-weight: 600; color: var(--fg-secondary); }
+    .mini-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--glow-color); box-shadow: 0 0 8px var(--glow-color); animation: pulse 1.2s infinite ease-in-out; }
+    @keyframes pulse { 0%, 100% { opacity: 0.35; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.08); } }
+    .page-dots { display: flex; gap: 6px; margin-top: 2px; }
+    .page-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--surface-border); }
+    .page-dot.active { width: 22px; border-radius: 999px; background: var(--glow-color); }
+
+    .splash-ring { width: 68px; height: 68px; border-radius: 50%; border: 3px solid var(--surface-border); border-top-color: var(--glow-color); animation: spin 0.9s linear infinite; }
+    .splash-ring.done { animation: none; border-color: #22c55e; display: flex; align-items: center; justify-content: center; font-size: 28px; color: #22c55e; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .splash-title { font-size: 20px; font-weight: 700; text-align: center; }
+    .splash-sub { font-size: 13px; color: var(--fg-secondary); text-align: center; max-width: 290px; }
+    .splash-devices { display: none; flex-direction: column; gap: 8px; width: 100%; max-width: 300px; }
+    .splash-devices.visible { display: flex; }
+    .splash-actions { display: flex; gap: 10px; margin-top: 4px; width: 100%; max-width: 340px; justify-content: center; }
+
+    /* Error Recovery Card */
+    .recovery-card { display: none; flex-direction: column; gap: 8px; width: 100%; max-width: 360px; background: rgba(220,38,38,0.12); border: 1px solid rgba(239,68,68,0.45); border-radius: 14px; padding: 11px 13px; font-size: 12px; }
+    .recovery-card.visible { display: flex; }
+    .recovery-card strong { color: #f87171; font-size: 13px; }
+    .recovery-card p { margin: 0; color: var(--fg-secondary); line-height: 1.4; }
+    .recovery-actions { display: flex; gap: 8px; }
+
+    /* Side Toolbar */
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 40; }
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
-
     .side-toolbar {
-      position: fixed; top: 0; left: 0; bottom: 0;
-      width: 300px; max-width: 85vw;
-      background: #141821;
-      color: #f4f4f6;
-      border-right: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 8px 0 24px rgba(0, 0, 0, 0.45);
-      transform: translateX(-102%);
+      position: fixed; top: 0; left: 0; bottom: 0; width: 308px; max-width: 86vw; height: 100dvh;
+      background: #141821; color: #f4f4f6; border-right: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 8px 0 24px rgba(0,0,0,0.45); transform: translateX(-102%);
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 50;
-      display: flex; flex-direction: column;
-      padding: 18px 14px; gap: 10px;
-      overflow-y: auto;
+      z-index: 50; display: flex; flex-direction: column; padding: 18px 14px 48px; gap: 10px;
+      overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
     }
     .side-toolbar.open { transform: translateX(0); }
-
-    .sidebar-header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
+    .sidebar-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); flex-shrink: 0; }
     .sidebar-title { font-size: 16px; font-weight: 700; color: #fff; }
-    .close-sidebar-btn {
-      width: 34px; height: 34px; border-radius: 10px; padding: 0;
-      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #e2e8f0; display: flex; align-items: center; justify-content: center;
-      box-shadow: none; font-size: 16px;
-    }
+    .close-sidebar-btn { width: 34px; height: 34px; border-radius: 10px; padding: 0; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: #e2e8f0; display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; }
 
-    /* Sub-Menus inside Side Toolbar */
-    .submenu {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 14px; overflow: hidden;
-    }
-    .submenu-header {
-      width: 100%; padding: 11px 12px; border: none; border-radius: 0;
-      background: transparent; box-shadow: none;
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: 13px; font-weight: 700; color: #f1f5f9;
-    }
-    .submenu-header:active { background: rgba(255, 255, 255, 0.06); transform: none; }
-    .submenu-title-left { display: flex; align-items: center; gap: 9px; }
+    .submenu { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; overflow: hidden; flex-shrink: 0; }
+    .submenu.dev-hidden { display: none; }
+    .submenu-header { width: 100%; padding: 11px 12px; border: none; background: transparent; display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; color: #f1f5f9; cursor: pointer; }
     .submenu-chevron { font-size: 11px; color: #94a3b8; transition: transform 0.18s; }
     .submenu.expanded .submenu-chevron { transform: rotate(180deg); }
-
-    .submenu-body {
-      display: none; flex-direction: column; gap: 10px;
-      padding: 10px 12px 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-    }
+    .submenu-body { display: none; flex-direction: column; gap: 10px; padding: 10px 12px 12px; border-top: 1px solid rgba(255,255,255,0.07); }
     .submenu.expanded .submenu-body { display: flex; }
 
-    /* Top TV Header Card */
-    .top-card {
-      width: 100%; max-width: 360px;
-      background: var(--card-bg);
-      border: 1px solid var(--surface-border);
-      border-radius: 18px; padding: 11px 14px;
-      box-shadow: var(--shadow-elevation);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .burger-btn, .quick-mute-sound-btn {
-      width: 38px; height: 38px; padding: 0; border-radius: 11px;
-      background: var(--surface-tint);
-      border: 1px solid var(--surface-border);
-      color: var(--fg-primary); display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; box-shadow: none;
-    }
-    .quick-mute-sound-btn.muted { color: var(--fg-secondary); opacity: 0.65; }
+    .profile-list { display: flex; flex-direction: column; gap: 6px; }
+    .profile-card { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(0,0,0,0.32); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 8px 10px; }
+    .profile-card.active { border-color: var(--glow-color); background: rgba(var(--glow-rgb), 0.12); }
+    .profile-info { min-width: 0; flex: 1; cursor: pointer; }
+    .profile-info strong { display: block; font-size: 12px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .profile-info span { font-size: 10px; color: #94a3b8; }
+    .profile-actions { display: flex; gap: 4px; flex-shrink: 0; }
+    .profile-mini-btn { padding: 4px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: #e2e8f0; cursor: pointer; }
+    .profile-mini-btn.del { color: #f87171; border-color: rgba(239,68,68,0.35); }
 
+    .bw-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: rgba(0,0,0,0.35); padding: 4px; border-radius: 10px; }
+    .style-toggle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; background: rgba(0,0,0,0.35); padding: 4px; border-radius: 10px; }
+    .bw-btn { padding: 8px 4px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: #94a3b8; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .bw-btn.active { background: var(--glow-color); color: var(--glow-fg); }
+
+    .hsb-group { display: flex; flex-direction: column; gap: 4px; }
+    .hsb-label { display: flex; justify-content: space-between; font-size: 11px; color: #cbd5e1; }
+    input[type="range"].hue-slider { -webkit-appearance: none; appearance: none; height: 10px; border-radius: 999px; background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); outline: none; }
+    input[type="range"] { width: 100%; accent-color: var(--glow-color); }
+    .neon-preview { height: 10px; border-radius: 999px; background: var(--glow-color); box-shadow: 0 0 12px var(--glow-color); }
+
+    /* Top Card */
+    .top-card { width: 100%; max-width: 360px; background: var(--card-bg); border: 1px solid var(--surface-border); border-radius: 18px; padding: 9px 11px; box-shadow: var(--shadow-elevation); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .burger-btn, .quick-mute-sound-btn { width: 38px; height: 38px; padding: 0; border-radius: 11px; background: var(--surface-tint); border: 1px solid var(--surface-border); color: var(--fg-primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; transition: transform 0.08s; }
+    .burger-btn:active, .quick-mute-sound-btn:active { transform: scale(0.92); }
+    .quick-mute-sound-btn.muted { color: var(--fg-secondary); opacity: 0.6; }
     .tv-info { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-    .tv-title {
-      font-size: 15px; font-weight: 700; color: var(--fg-primary);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .status-line {
-      display: flex; align-items: center; gap: 6px;
-      font-size: 12px; color: var(--fg-secondary); margin-top: 2px;
-    }
-    .dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: #64748b; flex-shrink: 0;
-    }
+    .tv-title { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .status-line { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--fg-secondary); margin-top: 1px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #64748b; flex-shrink: 0; }
+    .dot.init { background: #f59e0b; animation: pulse 1.2s infinite ease-in-out; }
     .dot.ok { background: #16a34a; box-shadow: 0 0 6px #22c55e; }
-    .dot.warn { background: #d97706; box-shadow: 0 0 6px #f59e0b; }
+    .dot.warn { background: #d97706; box-shadow: 0 0 6px #f59e0b; animation: pulse 1.1s infinite ease-in-out; }
     .dot.err { background: #dc2626; box-shadow: 0 0 6px #ef4444; }
 
-    /* Remote Surface Buttons */
+    /* Layout Customizer */
+    #remoteSectionsContainer { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .remote-section { width: 100%; max-width: 360px; display: flex; flex-direction: column; align-items: center; position: relative; transition: opacity 0.18s; }
+    .remote-section.is-hidden { display: none; }
+    body.editing-layout .remote-section { padding: 6px; border: 1.5px dashed rgba(var(--glow-rgb), 0.55); border-radius: 16px; background: rgba(var(--glow-rgb), 0.04); }
+    body.editing-layout .remote-section.is-hidden { display: flex; opacity: 0.42; border-color: var(--fg-secondary); }
+    .section-controls { display: none; width: 100%; justify-content: space-between; align-items: center; margin-bottom: 6px; padding: 4px 6px; background: rgba(15,23,42,0.85); color: #f8fafc; border-radius: 9px; font-size: 11px; font-weight: 700; }
+    body.editing-layout .section-controls { display: flex; }
+    .sec-btn-group { display: flex; gap: 4px; }
+    .sec-ctrl-btn { padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.1); color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .sec-ctrl-btn.hide-active { background: #ef4444; border-color: #f87171; }
+
+    .edit-banner { display: none; align-items: center; justify-content: space-between; gap: 8px; width: 100%; max-width: 360px; background: rgba(var(--glow-rgb), 0.15); border: 1px solid var(--glow-color); border-radius: 12px; padding: 7px 12px; font-size: 12px; font-weight: 600; }
+    .edit-banner.visible { display: flex; }
+    .done-edit-btn { padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; background: var(--glow-color); color: var(--glow-fg); border: none; cursor: pointer; }
+
+    /* Buttons */
     .remote-btn {
-      background: var(--card-bg);
-      color: var(--fg-primary);
-      border: 1px solid var(--surface-border);
-      border-radius: 15px; font-size: 13px; font-weight: 600;
-      cursor: pointer;
+      background: var(--card-bg); color: var(--fg-primary);
+      border: 1px solid var(--surface-border); border-radius: var(--btn-radius);
+      font-size: 13px; font-weight: 600; cursor: pointer;
       box-shadow: var(--shadow-elevation);
-      transition: transform 0.06s, border-color 0.12s, background 0.12s;
+      transition: transform 0.06s, border-color 0.1s, background 0.1s, box-shadow 0.1s;
     }
     .remote-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.95);
       border-color: var(--glow-color);
       background: rgba(var(--glow-rgb), 0.16);
+      box-shadow: 0 0 12px rgba(var(--glow-rgb), 0.25);
     }
 
-    /* Sidebar Controls */
     .bar { display: flex; gap: 6px; width: 100%; }
-    input[type="text"] {
-      flex: 1; min-width: 0; padding: 8px 10px; border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(0, 0, 0, 0.45); color: #fff; font-size: 12px;
-    }
-    .sm-btn {
-      padding: 7px 11px; border-radius: 9px; font-size: 12px; font-weight: 600;
-      background: rgba(255, 255, 255, 0.08); color: #f1f5f9;
-      border: 1px solid rgba(255, 255, 255, 0.14); cursor: pointer;
-    }
-    .sm-btn:active { transform: scale(0.95); }
-    .primary-btn {
-      background: #2563eb; border-color: #3b82f6; color: #fff;
-    }
+    input[type="text"] { flex: 1; min-width: 0; padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.16); background: rgba(0,0,0,0.45); color: #fff; font-size: 12px; }
+    .sm-btn { padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; background: var(--surface-tint); color: var(--fg-primary); border: 1px solid var(--surface-border); cursor: pointer; }
+    .sidebar-btn { background: rgba(255,255,255,0.08); color: #f1f5f9; border: 1px solid rgba(255,255,255,0.14); }
+    .danger-btn { background: rgba(220,38,38,0.2); border: 1px solid rgba(239,68,68,0.5); color: #fca5a5; }
+    .primary-btn { background: var(--glow-color); border-color: var(--glow-color); color: var(--glow-fg); font-weight: 700; }
 
-    .setting-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      font-size: 12px; color: #e2e8f0;
-    }
-    .switch {
-      position: relative; display: inline-block; width: 42px; height: 24px; flex-shrink: 0;
-    }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: #e2e8f0; }
+    .switch { position: relative; display: inline-block; width: 42px; height: 24px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
-    .slider-pill {
-      position: absolute; cursor: pointer; inset: 0;
-      background: rgba(255, 255, 255, 0.16); border-radius: 24px; transition: 0.2s;
-    }
-    .slider-pill::before {
-      content: ""; position: absolute; height: 18px; width: 18px;
-      left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s;
-    }
-    .switch input:checked + .slider-pill { background: #38bdf8; }
+    .slider-pill { position: absolute; cursor: pointer; inset: 0; background: rgba(255,255,255,0.16); border-radius: 24px; transition: 0.2s; }
+    .slider-pill::before { content: ""; position: absolute; height: 18px; width: 18px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s; }
+    .switch input:checked + .slider-pill { background: var(--glow-color); }
     .switch input:checked + .slider-pill::before { transform: translateX(18px); }
 
-    input[type="range"] { width: 100%; accent-color: #38bdf8; }
-    input[type="color"] {
-      -webkit-appearance: none; appearance: none;
-      width: 28px; height: 28px; border: none; background: transparent;
-      cursor: pointer; padding: 0;
-    }
-    input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
-    input[type="color"]::-webkit-color-swatch {
-      border: 2px solid rgba(255, 255, 255, 0.4); border-radius: 50%;
-    }
-    .preset-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .preset-dot {
-      width: 22px; height: 22px; border-radius: 50%; padding: 0;
-      border: 2px solid rgba(255,255,255,0.35); cursor: pointer;
-    }
-
-    /* Found Devices inside Sidebar */
     .device-list { display: none; flex-direction: column; gap: 6px; }
     .device-list.visible { display: flex; }
-    .device-item {
-      display: flex; justify-content: space-between; align-items: center;
-      background: rgba(0, 0, 0, 0.38); border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 9px; padding: 8px 9px; text-align: left; color: #fff; cursor: pointer;
-    }
-    .device-item strong { display: block; font-size: 12px; color: #fff; }
-    .device-item span { font-size: 10px; color: #94a3b8; }
-    .device-badge {
-      font-size: 10px; padding: 2px 6px; border-radius: 5px;
-      background: #38bdf8; color: #090a0e; font-weight: 800;
-    }
+    .device-item { display: flex; justify-content: space-between; align-items: center; background: var(--card-bg); border: 1px solid var(--surface-border); border-radius: 11px; padding: 9px 11px; text-align: left; color: var(--fg-primary); cursor: pointer; box-shadow: var(--shadow-elevation); }
+    .device-item strong { display: block; font-size: 13px; }
+    .device-item span { font-size: 11px; color: var(--fg-secondary); }
+    .device-badge { font-size: 10px; padding: 2px 6px; border-radius: 5px; background: var(--glow-color); color: var(--glow-fg); font-weight: 800; }
     .device-badge.fire { background: #475569; color: #fff; }
 
-    #logBox {
-      margin: 0; font-family: monospace; font-size: 10px; color: #94a3b8;
-      background: #07080b; border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 8px; padding: 7px;
-      max-height: 150px; overflow-y: auto; white-space: pre-wrap; word-break: break-all;
-      user-select: text;
-    }
+    #logBox { margin: 0; font-family: monospace; font-size: 10px; color: #94a3b8; background: #07080b; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 7px; max-height: 140px; overflow-y: auto; white-space: pre-wrap; word-break: break-all; user-select: text; }
 
-    /* Shortcut Customization Banner */
-    .edit-shortcuts-banner {
-      display: none; align-items: center; justify-content: space-between; gap: 8px;
-      width: 100%; max-width: 360px;
-      background: rgba(var(--glow-rgb), 0.15);
-      border: 1px solid var(--glow-color);
-      border-radius: 12px; padding: 8px 12px;
-      font-size: 12px; font-weight: 600; color: var(--fg-primary);
-    }
-    .edit-shortcuts-banner.visible { display: flex; }
-    .done-edit-btn {
-      padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
-      background: var(--glow-color); color: #090a0e; border: none; cursor: pointer;
-    }
-
-    /* App Shortcut Pills (Wraps cleanly when editing or showing multiple) */
+    /* Single-Row Scrollable Shortcuts Strip */
     .apps-strip {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
-      width: 100%; max-width: 360px;
+      display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 7px;
+      width: 100%; max-width: 360px; padding: 2px 0;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
-    .app-pill {
-      display: flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 9px 13px; border-radius: 999px;
-      font-size: 12px; font-weight: 600;
-    }
-    .app-pill.editing {
-      border-style: dashed;
-      opacity: 0.45;
-    }
-    .app-pill.editing.selected {
-      border-style: solid;
-      border-color: var(--glow-color);
-      opacity: 1;
-      box-shadow: 0 0 10px rgba(var(--glow-rgb), 0.25);
-    }
-    .check-badge {
-      font-size: 10px; font-weight: 800;
-      padding: 1px 5px; border-radius: 999px;
-      background: var(--glow-color); color: #090a0e;
-    }
+    .apps-strip::-webkit-scrollbar { display: none; }
+    .apps-strip.editing-wrap { flex-wrap: wrap; justify-content: center; overflow-x: visible; }
+    .app-pill { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .app-pill.editing { border-style: dashed; opacity: 0.45; }
+    .app-pill.editing.selected { border-style: solid; border-color: var(--glow-color); opacity: 1; }
+    .check-badge { font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 999px; background: var(--glow-color); color: var(--glow-fg); }
 
-    /* Power / Source / Mute Row */
-    .action-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-      width: 100%; max-width: 360px;
-    }
-    .labeled-btn { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .labeled-btn button {
-      width: 100%; height: 48px; display: flex; align-items: center; justify-content: center;
-      border-radius: 14px;
-    }
-    .labeled-btn span {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
-      color: var(--fg-secondary); text-transform: uppercase;
-    }
+    .mode-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; width: 100%; max-width: 360px; background: var(--surface-tint); border: 1px solid var(--surface-border); padding: 4px; border-radius: 12px; }
+    .mode-tab { padding: 6px 4px; border: none; border-radius: 8px; font-size: 11px; font-weight: 700; background: transparent; color: var(--fg-secondary); cursor: pointer; }
+    .mode-tab.active { background: var(--card-bg); color: var(--fg-primary); border: 1px solid var(--glow-color); box-shadow: 0 0 8px rgba(var(--glow-rgb), 0.25); }
+
+    .mode-view { display: none; width: 100%; max-width: 360px; align-items: center; justify-content: center; flex-direction: column; }
+    .mode-view.active { display: flex; }
+
+    .action-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 360px; }
+    .labeled-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; transition: transform 0.2s ease; }
+    .labeled-btn button { width: 100%; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: var(--btn-radius); }
+    .labeled-btn span { font-size: 10px; font-weight: 700; letter-spacing: 0.05em; color: var(--fg-secondary); text-transform: uppercase; }
     .power-icon { color: #dc2626; }
 
-    /* Circular Segmented D-Pad with Dynamic Glow Halo */
-    .dpad-wrap {
-      position: relative; width: 252px; height: 252px;
-      display: flex; align-items: center; justify-content: center;
-      margin: 2px 0;
-    }
-    .dpad-halo {
-      position: absolute; inset: 0; border-radius: 50%;
-      background: conic-gradient(
-        from 210deg,
-        var(--glow-color),
-        color-mix(in srgb, var(--glow-color) 65%, #ffffff 35%),
-        rgba(var(--glow-rgb), 0.2),
-        var(--glow-color)
-      );
-      padding: 2.5px;
-      box-shadow:
-        -4px -4px 18px rgba(var(--glow-rgb), calc(0.26 * var(--glow-strength))),
-        4px 4px 18px rgba(var(--glow-rgb), calc(0.26 * var(--glow-strength)));
-    }
-    .dpad-disk {
-      width: 100%; height: 100%; border-radius: 50%;
-      background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--card-bg) 88%, var(--fg-primary) 12%) 0%, var(--card-bg) 100%);
-      position: relative; overflow: hidden;
-    }
-    .dpad-disk::before, .dpad-disk::after {
-      content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px;
-      background: var(--surface-border);
-    }
+    .bottom-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 360px; }
+    .bottom-pair button { height: 40px; font-size: 13px; font-weight: 700; letter-spacing: 0.03em; }
+
+    .dpad-wrap { position: relative; width: 222px; height: 222px; display: flex; align-items: center; justify-content: center; margin: 2px 0; }
+    .dpad-halo { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 210deg, var(--glow-color), color-mix(in srgb, var(--glow-color) 65%, #fff 35%), rgba(var(--glow-rgb), 0.2), var(--glow-color)); padding: 2.5px; box-shadow: -4px -4px 16px rgba(var(--glow-rgb), 0.26), 4px 4px 16px rgba(var(--glow-rgb), 0.26); }
+    .dpad-disk { width: 100%; height: 100%; border-radius: 50%; background: var(--card-bg); position: relative; overflow: hidden; }
+    .dpad-disk::before, .dpad-disk::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--surface-border); }
     .dpad-disk::before { transform: rotate(45deg); }
     .dpad-disk::after { transform: rotate(-45deg); }
-
-    .dir-btn {
-      position: absolute; background: transparent; border: none; box-shadow: none;
-      color: var(--fg-primary); font-size: 16px; display: flex; align-items: center; justify-content: center;
-      z-index: 2; cursor: pointer;
-    }
+    .dir-btn { position: absolute; background: transparent; border: none; color: var(--fg-primary); font-size: 14px; display: flex; align-items: center; justify-content: center; z-index: 2; cursor: pointer; touch-action: none; }
     .dir-btn:active { background: rgba(var(--glow-rgb), 0.22); }
-    .dir-up { top: 6px; left: 56px; right: 56px; height: 64px; border-radius: 50% 50% 0 0; }
-    .dir-down { bottom: 6px; left: 56px; right: 56px; height: 64px; border-radius: 0 0 50% 50%; }
-    .dir-left { left: 6px; top: 56px; bottom: 56px; width: 64px; border-radius: 50% 0 0 50%; }
-    .dir-right { right: 6px; top: 56px; bottom: 56px; width: 64px; border-radius: 0 50% 50% 0; }
+    .dir-up { top: 4px; left: 50px; right: 50px; height: 56px; border-radius: 50% 50% 0 0; }
+    .dir-down { bottom: 4px; left: 50px; right: 50px; height: 56px; border-radius: 0 0 50% 50%; }
+    .dir-left { left: 4px; top: 50px; bottom: 50px; width: 56px; border-radius: 50% 0 0 50%; }
+    .dir-right { right: 4px; top: 50px; bottom: 50px; width: 56px; border-radius: 0 50% 50% 0; }
+    .ok-center { position: absolute; width: 78px; height: 78px; border-radius: 50%; background: var(--card-bg); border: 2.5px solid var(--glow-color); box-shadow: 0 0 14px rgba(var(--glow-rgb), 0.4); color: var(--fg-primary); font-size: 16px; font-weight: 700; z-index: 3; cursor: pointer; transition: transform 0.06s; }
+    .ok-center:active { transform: scale(0.93); }
 
-    .ok-center {
-      position: absolute; width: 90px; height: 90px; border-radius: 50%;
-      background: var(--card-bg);
-      border: 2.5px solid var(--glow-color);
-      box-shadow:
-        0 0 16px rgba(var(--glow-rgb), calc(0.42 * var(--glow-strength))),
-        inset 0 0 10px rgba(var(--glow-rgb), calc(0.18 * var(--glow-strength)));
-      color: var(--fg-primary); font-size: 17px; font-weight: 700; letter-spacing: 0.04em;
-      z-index: 3; display: flex; align-items: center; justify-content: center; cursor: pointer;
-    }
-    .ok-center:active { transform: scale(0.93); background: var(--glow-color); color: #090a0e; }
+    .trackpad-surface { width: 100%; height: 210px; border-radius: 22px; background: var(--card-bg); border: 2px solid var(--glow-color); box-shadow: 0 0 18px rgba(var(--glow-rgb), 0.22); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--fg-secondary); font-size: 13px; font-weight: 600; touch-action: none; }
+    .numpad-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+    .numpad-grid button { height: 46px; font-size: 18px; font-weight: 700; }
+    .kb-card { width: 100%; background: var(--card-bg); border: 1px solid var(--surface-border); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .kb-input { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--glow-color); background: var(--surface-tint); color: var(--fg-primary); font-size: 15px; user-select: text; }
 
-    /* Side-Glowing Vertical Pill Rockers */
-    .rockers-row {
-      display: flex; justify-content: space-between; align-items: center;
-      width: 100%; max-width: 310px; margin-top: -10px;
-    }
-    .pill-rocker {
-      position: relative; width: 68px; height: 140px; border-radius: 34px;
-      background: var(--card-bg);
-      border: 1px solid var(--surface-border);
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      padding: 6px;
-    }
-    .pill-rocker.vol-glow {
-      box-shadow: -4px 0 16px rgba(var(--glow-rgb), calc(0.30 * var(--glow-strength))), var(--shadow-elevation);
-    }
-    .pill-rocker.ch-glow {
-      box-shadow: 4px 0 16px rgba(var(--glow-rgb), calc(0.30 * var(--glow-strength))), var(--shadow-elevation);
-    }
-    .pill-rocker button {
-      width: 100%; height: 52px; border: none; background: transparent; box-shadow: none;
-      border-radius: 28px; font-size: 22px; font-weight: 400; color: var(--fg-primary);
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-    }
-    .pill-rocker button:active { background: rgba(var(--glow-rgb), 0.22); }
-    .rocker-divider {
-      width: 2px; height: 14px; background: var(--surface-border); border-radius: 2px;
-    }
-    .rocker-caption {
-      font-size: 9px; font-weight: 700; letter-spacing: 0.08em;
-      color: var(--fg-secondary); text-transform: uppercase;
-    }
+    .rockers-row { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 310px; }
+    .pill-rocker { width: 64px; height: 126px; border-radius: 32px; background: var(--card-bg); border: 1px solid var(--surface-border); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5px; }
+    .pill-rocker.vol-glow { box-shadow: -4px 0 16px rgba(var(--glow-rgb), 0.30), var(--shadow-elevation); }
+    .pill-rocker.ch-glow { box-shadow: 4px 0 16px rgba(var(--glow-rgb), 0.30), var(--shadow-elevation); }
+    .pill-rocker button { width: 100%; height: 46px; border: none; background: transparent; border-radius: 23px; font-size: 21px; color: var(--fg-primary); cursor: pointer; touch-action: none; }
+    .rocker-divider { width: 2px; height: 10px; background: var(--surface-border); border-radius: 2px; }
+    .rocker-caption { font-size: 9px; font-weight: 700; letter-spacing: 0.08em; color: var(--fg-secondary); }
+    .media-col { display: flex; flex-direction: column; gap: 7px; width: 126px; }
+    .media-btn { height: 37px; display: flex; align-items: center; justify-content: center; color: var(--fg-primary); }
 
-    .footer {
-      margin-top: auto; padding-top: 6px;
-      font-size: 12px; font-weight: 600; color: var(--fg-primary); text-align: center;
-    }
+    .footer { margin-top: auto; padding-top: 2px; font-size: 11px; font-weight: 600; color: var(--fg-secondary); text-align: center; }
+    .version-tap { cursor: pointer; padding: 6px; font-size: 11px; color: #94a3b8; text-align: center; }
   </style>
 </head>
 <body>
 
-  <!-- Side Toolbar Backdrop -->
+  <!-- Screen 1: Instructions -->
+  <div id="instructionsOverlay" class="splash-overlay" style="z-index: 110;">
+    <div class="scan-pill"><span class="mini-dot"></span><span id="bgScanLabel">Scanning Wi-Fi for your TV...</span></div>
+    <div class="splash-title">Quick Setup Guide</div>
+    <div class="splash-sub">Swipe left or tap Next while we search for your TV.</div>
+    <div class="guide-card">
+      <div class="guide-step"><div class="guide-num">1</div><div><strong>Same Wi-Fi Network</strong>Ensure your phone and TV are on the same home Wi-Fi (not Guest Wi-Fi or VPN).</div></div>
+      <div class="guide-step"><div class="guide-num">2</div><div><strong>Allow on TV Screen</strong>When prompted on your TV the first time, select <em>Allow</em> with your physical remote.</div></div>
+      <div class="guide-step"><div class="guide-num">3</div><div><strong>Hold &amp; Customise</strong>Hold Volume, Channel, or D-Pad buttons to repeat. Tap ☰ to save multiple TVs, pick skins, or edit shortcuts.</div></div>
+    </div>
+    <div class="page-dots"><div class="page-dot active"></div><div class="page-dot"></div></div>
+    <div class="splash-actions">
+      <button class="sm-btn primary-btn" style="flex:1; max-width:220px; padding:11px 18px;" onclick="goToConnectScreen()">Next →</button>
+    </div>
+  </div>
+
+  <!-- Screen 2: Connection -->
+  <div id="splashOverlay" class="splash-overlay">
+    <div id="splashRing" class="splash-ring"></div>
+    <div id="splashTitle" class="splash-title">Connecting to TV...</div>
+    <div id="splashSub" class="splash-sub">Please wait while we link over Wi-Fi so button presses don't interrupt pairing.</div>
+    <div id="splashDevices" class="splash-devices"></div>
+    <div class="page-dots"><div class="page-dot"></div><div class="page-dot active"></div></div>
+    <div class="splash-actions">
+      <button class="sm-btn" onclick="autoDiscoverDevices()">Rescan Wi-Fi</button>
+      <button class="sm-btn primary-btn" onclick="hideSplash()">Skip to Remote</button>
+    </div>
+  </div>
+
   <div id="drawerBackdrop" class="drawer-backdrop" onclick="toggleSidebar(false)"></div>
 
-  <!-- Slide-Out Settings Side Toolbar -->
+  <!-- Side Toolbar -->
   <aside id="sideToolbar" class="side-toolbar">
     <div class="sidebar-header">
       <span class="sidebar-title">Remote Settings</span>
-      <button class="close-sidebar-btn" onclick="toggleSidebar(false)">✕</button>
+      <button class="close-sidebar-btn" onclick="toggleSidebar(false)" aria-label="Close settings menu">✕</button>
     </div>
 
-    <!-- Sub-Menu 1: TV Connection & Discovery -->
     <div id="subConn" class="submenu expanded">
-      <button class="submenu-header" onclick="toggleSubmenu('subConn')">
-        <span class="submenu-title-left">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-          <span>TV Connection</span>
-        </span>
-        <span class="submenu-chevron">▼</span>
-      </button>
+      <button class="submenu-header" onclick="toggleSubmenu('subConn')"><span>TV Profiles &amp; Connection</span><span class="submenu-chevron">▼</span></button>
       <div class="submenu-body">
+        <div id="savedProfilesList" class="profile-list"></div>
         <div class="bar">
-          <input id="tvIp" type="text" placeholder="TV IP (e.g. 192.168.1.9)" />
-          <button class="sm-btn" onclick="autoDiscoverDevices()">Scan</button>
+          <input id="tvIp" type="text" placeholder="TV IP (e.g. 192.168.1.9)" aria-label="TV IP address" />
+          <button class="sm-btn sidebar-btn" onclick="autoDiscoverDevices()">Scan</button>
           <button class="sm-btn primary-btn" onclick="connectTV(true, true)">Pair</button>
         </div>
-        <div id="deviceList" class="device-list">
-          <div id="deviceItems" style="display:flex; flex-direction:column; gap:6px;"></div>
-        </div>
+        <div id="deviceList" class="device-list"><div id="deviceItems" style="display:flex; flex-direction:column; gap:6px;"></div></div>
       </div>
     </div>
 
-    <!-- Sub-Menu 2: Shortcuts Customizer (Shows all shortcuts on screen to toggle) -->
-    <div id="subShortcuts" class="submenu">
-      <button class="submenu-header" onclick="openShortcutEditor()">
-        <span class="submenu-title-left">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          <span>Shortcuts</span>
-        </span>
-        <span style="font-size:11px; color:#38bdf8;">Edit on Screen →</span>
-      </button>
-    </div>
+    <div class="submenu"><button class="submenu-header" onclick="openLayoutEditor()"><span>Customise Remote</span><span style="font-size:11px; color:var(--glow-color);">Move / Hide →</span></button></div>
+    <div class="submenu"><button class="submenu-header" onclick="openShortcutEditor()"><span>Shortcuts</span><span style="font-size:11px; color:var(--glow-color);">Edit on Screen →</span></button></div>
 
-    <!-- Sub-Menu 3: Colors & Customization -->
     <div id="subColors" class="submenu">
-      <button class="submenu-header" onclick="toggleSubmenu('subColors')">
-        <span class="submenu-title-left">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-          <span>Colours &amp; Customisation</span>
-        </span>
-        <span class="submenu-chevron">▼</span>
-      </button>
+      <button class="submenu-header" onclick="toggleSubmenu('subColors')"><span>Colours, Style &amp; Skins</span><span class="submenu-chevron">▼</span></button>
       <div class="submenu-body">
-        <div class="setting-row">
-          <span>Remote Body Colour</span>
-          <input id="bodyColorWheel" type="color" value="#161a23" oninput="updateThemeColors()" />
+        <div class="setting-row"><span>Style &amp; Skins</span></div>
+        <div class="style-toggle">
+          <button id="btnStyleModern" class="bw-btn active" onclick="setRemoteStyle('modern')">Stock</button>
+          <button id="btnStyleRetro" class="bw-btn" onclick="setRemoteStyle('retro')">Retro</button>
+          <button id="btnStyleLarge" class="bw-btn" onclick="setRemoteStyle('large')">Large</button>
+          <button id="btnStyleKorigan" class="bw-btn" onclick="setRemoteStyle('korigan')">Korigan</button>
+          <button id="btnStyleSamuel" class="bw-btn" onclick="setRemoteStyle('samuel')">Samuel</button>
+          <button id="btnStyleFire" class="bw-btn" onclick="setRemoteStyle('fire')">Fire</button>
         </div>
-        <div class="setting-row">
-          <span>Glow Accent Colour</span>
-          <input id="glowColorWheel" type="color" value="#38bdf8" oninput="updateThemeColors()" />
+
+        <div class="setting-row"><span>Remote Body (Stock / Retro / Large)</span></div>
+        <div class="bw-toggle">
+          <button id="btnBodyBlack" class="bw-btn active" onclick="setRemoteMode('black')">Black</button>
+          <button id="btnBodyWhite" class="bw-btn" onclick="setRemoteMode('white')">White</button>
         </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <div class="setting-row">
-            <span>Glow Brightness</span>
-            <span id="glowStrengthLabel" style="color:#94a3b8;">100%</span>
-          </div>
-          <input id="glowStrengthRange" type="range" min="0" max="150" value="100" oninput="updateThemeColors()" />
-        </div>
-        <div class="preset-row">
-          <div style="display:flex; gap:7px; align-items:center;">
-            <button class="preset-dot" style="background:#161a23;" onclick="applyPreset('#161a23', '#38bdf8')" title="Dark Slate"></button>
-            <button class="preset-dot" style="background:#f8fafc;" onclick="applyPreset('#ffffff', '#0284c7')" title="Pure White"></button>
-            <button class="preset-dot" style="background:#a855f7;" onclick="applyPreset('#181326', '#a855f7')" title="Neon Purple"></button>
-            <button class="preset-dot" style="background:#10b981;" onclick="applyPreset('#111f1b', '#10b981')" title="Emerald"></button>
-            <button class="preset-dot" style="background:#f43f5e;" onclick="applyPreset('#221318', '#f43f5e')" title="Crimson"></button>
-          </div>
-          <button class="sm-btn" onclick="applyPreset('#161a23', '#38bdf8')">Reset</button>
-        </div>
+
+        <div class="neon-preview"></div>
+        <div class="hsb-group"><div class="hsb-label"><span>Neon Hue</span><span id="hueVal">199°</span></div><input id="hueRange" class="hue-slider" type="range" min="0" max="360" value="199" oninput="updateNeonHSB(true)" aria-label="Neon hue" /></div>
+        <div class="hsb-group"><div class="hsb-label"><span>Saturation</span><span id="satVal">95%</span></div><input id="satRange" type="range" min="0" max="100" value="95" oninput="updateNeonHSB(true)" aria-label="Neon saturation" /></div>
+        <div class="hsb-group"><div class="hsb-label"><span>Brightness</span><span id="briVal">60%</span></div><input id="briRange" type="range" min="25" max="90" value="60" oninput="updateNeonHSB(true)" aria-label="Neon brightness" /></div>
       </div>
     </div>
 
-    <!-- Sub-Menu 4: Sound, Haptics & Background Stay-Alive -->
     <div id="subSound" class="submenu">
-      <button class="submenu-header" onclick="toggleSubmenu('subSound')">
-        <span class="submenu-title-left">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-          <span>Sound &amp; Power</span>
-        </span>
-        <span class="submenu-chevron">▼</span>
-      </button>
+      <button class="submenu-header" onclick="toggleSubmenu('subSound')"><span>Sound, Controls &amp; Power</span><span class="submenu-chevron">▼</span></button>
       <div class="submenu-body">
-        <div class="setting-row">
-          <span>Mechanical Click Sound</span>
-          <label class="switch">
-            <input id="soundToggle" type="checkbox" checked onchange="saveAudioPrefs(true)" />
-            <span class="slider-pill"></span>
-          </label>
-        </div>
-        <div style="display:flex; flex-direction:column; gap:4px;">
-          <div class="setting-row">
-            <span>Click Volume</span>
-            <span id="clickVolLabel" style="color:#94a3b8;">70%</span>
-          </div>
-          <input id="clickVolRange" type="range" min="10" max="100" value="70" oninput="saveAudioPrefs(true)" />
-        </div>
-        <div class="setting-row">
-          <span>Vibrate on Tap</span>
-          <label class="switch">
-            <input id="vibrateToggle" type="checkbox" checked onchange="saveAudioPrefs(false)" />
-            <span class="slider-pill"></span>
-          </label>
-        </div>
-        <div class="setting-row">
-          <span>Keep Screen Awake</span>
-          <label class="switch">
-            <input id="wakeLockToggle" type="checkbox" checked onchange="toggleWakeLockPref()" />
-            <span class="slider-pill"></span>
-          </label>
-        </div>
+        <div class="setting-row"><span>Mechanical Click Sound</span><label class="switch"><input id="soundToggle" type="checkbox" checked onchange="saveAudioPrefs(true)" aria-label="Mechanical click sound" /><span class="slider-pill"></span></label></div>
+        <div class="hsb-group"><div class="hsb-label"><span>Click Volume</span><span id="clickVolLabel">70%</span></div><input id="clickVolRange" type="range" min="10" max="100" value="70" oninput="saveAudioPrefs(true)" aria-label="Click volume" /></div>
+        <div class="setting-row"><span>Vibrate on Tap</span><label class="switch"><input id="vibrateToggle" type="checkbox" checked onchange="saveAudioPrefs(false)" aria-label="Vibrate on tap" /><span class="slider-pill"></span></label></div>
+        <div class="hsb-group"><div class="hsb-label"><span>Trackpad Sensitivity</span><span id="trackpadSensLabel">Medium</span></div><input id="trackpadSensRange" type="range" min="12" max="54" value="22" oninput="saveTrackpadSens(true)" aria-label="Trackpad sensitivity" /></div>
+        <div class="setting-row"><span>Keep Screen Awake</span><label class="switch"><input id="wakeLockToggle" type="checkbox" checked onchange="toggleWakeLockPref()" aria-label="Keep screen awake" /><span class="slider-pill"></span></label></div>
+        <div class="setting-row"><span>Show Setup Guide on Launch</span><label class="switch"><input id="showGuideToggle" type="checkbox" checked onchange="localStorage.setItem('kogan_show_guide', this.checked ? '1' : '0')" aria-label="Show setup guide on launch" /><span class="slider-pill"></span></label></div>
       </div>
     </div>
 
-    <!-- Sub-Menu 5: Diagnostics & Installed TV Apps -->
-    <div id="subDiag" class="submenu">
-      <button class="submenu-header" onclick="toggleSubmenu('subDiag')">
-        <span class="submenu-title-left">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-          <span>Diagnostic Log &amp; Apps</span>
-        </span>
-        <span class="submenu-chevron">▼</span>
-      </button>
+    <div id="subSupport" class="submenu">
+      <button class="submenu-header" onclick="toggleSubmenu('subSupport')"><span>Support &amp; Reset</span><span class="submenu-chevron">▼</span></button>
+      <div class="submenu-body">
+        <button class="sm-btn sidebar-btn" style="width:100%;" onclick="sendFeedbackEmail()">Send Feedback / Report Issue</button>
+        <button class="sm-btn danger-btn" style="width:100%;" onclick="resetEntireApp()">Forget All TVs &amp; Reset App</button>
+      </div>
+    </div>
+
+    <div id="subDiag" class="submenu dev-hidden">
+      <button class="submenu-header" onclick="toggleSubmenu('subDiag')"><span>Diagnostic Log &amp; Apps</span><span class="submenu-chevron">▼</span></button>
       <div class="submenu-body">
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="sm-btn" onclick="fetchInstalledApps()">List TV Apps</button>
-          <button class="sm-btn" onclick="copyLog()">Copy Log</button>
-          <button class="sm-btn" onclick="clearLog()">Clear</button>
+          <button class="sm-btn sidebar-btn" onclick="fetchInstalledApps()">List TV Apps</button>
+          <button class="sm-btn sidebar-btn" onclick="copyLog()">Copy Log</button>
+          <button class="sm-btn sidebar-btn" onclick="clearLog()">Clear</button>
         </div>
         <pre id="logBox"></pre>
       </div>
     </div>
 
-    <div style="margin-top:auto; font-size:11px; color:#94a3b8; text-align:center;">
-      Version: __BUILD_NUM__
-    </div>
+    <div class="version-tap" onclick="handleVersionTap()">Version: 1.0.0</div>
   </aside>
 
-  <!-- Clean Top TV Status Card with Burger Menu Button -->
+  <!-- Header -->
   <div class="top-card">
-    <button class="burger-btn" onclick="toggleSidebar(true)" title="Open Settings Menu">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <line x1="3" y1="6" x2="21" y2="6"/>
-        <line x1="3" y1="12" x2="21" y2="12"/>
-        <line x1="3" y1="18" x2="21" y2="18"/>
-      </svg>
+    <button class="burger-btn" onclick="toggleSidebar(true)" title="Settings" aria-label="Open remote settings menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
     </button>
+    <div class="tv-info"><div style="min-width:0;"><div id="tvNameTitle" class="tv-title">Kogan Tizen TV</div><div class="status-line"><span id="statusDot" class="dot init"></span><span id="status">Initializing...</span></div></div></div>
+    <button id="quickSoundBtn" class="quick-mute-sound-btn" onclick="quickToggleSound()" title="Mute Click Sound" aria-label="Toggle button click sound">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+    </button>
+  </div>
 
-    <div class="tv-info">
-      <div style="min-width:0;">
-        <div id="tvNameTitle" class="tv-title">Kogan Tizen TV</div>
-        <div class="status-line">
-          <span id="statusDot" class="dot"></span>
-          <span id="status">Initializing...</span>
+  <!-- Recovery Card -->
+  <div id="recoveryCard" class="recovery-card">
+    <strong id="recoveryTitle">Connection Issue</strong>
+    <p id="recoveryBody">Make sure your TV is on and your phone is on the same Wi-Fi network.</p>
+    <div class="recovery-actions">
+      <button class="sm-btn primary-btn" onclick="connectTV(true, true)">Retry</button>
+      <button class="sm-btn" onclick="dismissRecovery()">Dismiss</button>
+    </div>
+  </div>
+
+  <!-- Edit Banners -->
+  <div id="editLayoutBanner" class="edit-banner"><span>Hide/show or reorder sections</span><div style="display:flex; gap:6px;"><button class="sm-btn" style="padding:4px 8px;" onclick="resetLayout()">Reset</button><button class="done-edit-btn" onclick="closeLayoutEditor()">Done</button></div></div>
+  <div id="editShortcutsBanner" class="edit-banner"><span>Tap shortcuts below to show/hide</span><button class="done-edit-btn" onclick="closeShortcutEditor()">Done</button></div>
+
+  <!-- Reorderable Sections -->
+  <div id="remoteSectionsContainer">
+    <section class="remote-section" data-section-id="shortcuts">
+      <div class="section-controls"><span>Shortcuts Bar</span><div class="sec-btn-group"><button class="sec-ctrl-btn" onclick="moveSection('shortcuts', -1)" aria-label="Move shortcuts up">↑</button><button class="sec-ctrl-btn" onclick="moveSection('shortcuts', 1)" aria-label="Move shortcuts down">↓</button><button class="sec-ctrl-btn" data-toggle-for="shortcuts" onclick="toggleSectionVis('shortcuts')">Hide</button></div></div>
+      <div id="appsStrip" class="apps-strip"></div>
+    </section>
+
+    <section class="remote-section" data-section-id="powerRow">
+      <div class="section-controls"><span>Power / Source / Mute</span><div class="sec-btn-group"><button class="sec-ctrl-btn" onclick="moveSection('powerRow', -1)" aria-label="Move power row up">↑</button><button class="sec-ctrl-btn" onclick="moveSection('powerRow', 1)" aria-label="Move power row down">↓</button><button class="sec-ctrl-btn" data-toggle-for="powerRow" onclick="toggleSectionVis('powerRow')">Hide</button></div></div>
+      <div class="action-grid">
+        <div class="labeled-btn"><button class="remote-btn" onclick="sendKey('KEY_POWER')" aria-label="Power"><svg class="power-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg></button><span>Power</span></div>
+        <div class="labeled-btn"><button class="remote-btn" onclick="sendKey('KEY_SOURCE')" aria-label="Input source"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg></button><span>Source</span></div>
+        <div class="labeled-btn"><button class="remote-btn" onclick="sendKey('KEY_MUTE')" aria-label="Mute TV"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg></button><span>Mute</span></div>
+      </div>
+    </section>
+
+    <section class="remote-section" data-section-id="modeTabs">
+      <div class="section-controls"><span>Mode Switcher Tabs</span><div class="sec-btn-group"><button class="sec-ctrl-btn" onclick="moveSection('modeTabs', -1)" aria-label="Move mode tabs up">↑</button><button class="sec-ctrl-btn" onclick="moveSection('modeTabs', 1)" aria-label="Move mode tabs down">↓</button><button class="sec-ctrl-btn" data-toggle-for="modeTabs" onclick="toggleSectionVis('modeTabs')">Hide</button></div></div>
+      <div class="mode-tabs">
+        <button class="mode-tab active" onclick="switchMode('dpad', this)">D-Pad</button>
+        <button class="mode-tab" onclick="switchMode('trackpad', this)">Trackpad</button>
+        <button class="mode-tab" onclick="switchMode('numpad', this)">123</button>
+        <button class="mode-tab" onclick="switchMode('keyboard', this)">ABC</button>
+      </div>
+    </section>
+
+    <section class="remote-section" data-section-id="mainPad">
+      <div class="section-controls"><span>D-Pad / Trackpad Area</span><div class="sec-btn-group"><button class="sec-ctrl-btn" onclick="moveSection('mainPad', -1)" aria-label="Move pad area up">↑</button><button class="sec-ctrl-btn" onclick="moveSection('mainPad', 1)" aria-label="Move pad area down">↓</button><button class="sec-ctrl-btn" data-toggle-for="mainPad" onclick="toggleSectionVis('mainPad')">Hide</button></div></div>
+      <div id="view-dpad" class="mode-view active">
+        <div class="dpad-wrap">
+          <div class="dpad-halo"><div class="dpad-disk">
+            <button class="dir-btn dir-up" data-repeat-key="KEY_UP" aria-label="Up">▲</button>
+            <button class="dir-btn dir-left" data-repeat-key="KEY_LEFT" aria-label="Left">◀</button>
+            <button class="dir-btn dir-right" data-repeat-key="KEY_RIGHT" aria-label="Right">▶</button>
+            <button class="dir-btn dir-down" data-repeat-key="KEY_DOWN" aria-label="Down">▼</button>
+          </div></div>
+          <button class="ok-center" onclick="sendKey('KEY_ENTER')" aria-label="OK / Select">OK</button>
         </div>
       </div>
-    </div>
-
-    <!-- Quick Click-Sound Mute/Unmute Toggle -->
-    <button id="quickSoundBtn" class="quick-mute-sound-btn" onclick="quickToggleSound()" title="Mute/Unmute Button Click Sound">
-      <svg id="quickSoundIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-      </svg>
-    </button>
-  </div>
-
-  <!-- Banner shown when editing shortcuts on screen -->
-  <div id="editShortcutsBanner" class="edit-shortcuts-banner">
-    <span>Tap shortcuts below to show/hide</span>
-    <button class="done-edit-btn" onclick="closeShortcutEditor()">Done</button>
-  </div>
-
-  <!-- Dynamic App & Key Shortcut Pills -->
-  <div id="appsStrip" class="apps-strip"></div>
-
-  <!-- Power / Source / Mute Row -->
-  <div class="action-grid">
-    <div class="labeled-btn">
-      <button class="remote-btn" onclick="sendKey('KEY_POWER')">
-        <svg class="power-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>
-        </svg>
-      </button>
-      <span>Power</span>
-    </div>
-    <div class="labeled-btn">
-      <button class="remote-btn" onclick="sendKey('KEY_SOURCE')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-          <polyline points="10 17 15 12 10 7"/>
-          <line x1="15" y1="12" x2="3" y2="12"/>
-        </svg>
-      </button>
-      <span>Source</span>
-    </div>
-    <div class="labeled-btn">
-      <button class="remote-btn" onclick="sendKey('KEY_MUTE')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-          <line x1="23" y1="9" x2="17" y2="15"/>
-          <line x1="17" y1="9" x2="23" y2="15"/>
-        </svg>
-      </button>
-      <span>Mute</span>
-    </div>
-  </div>
-
-  <!-- Circular Segmented D-Pad with Dynamic Glow Halo -->
-  <div class="dpad-wrap">
-    <div class="dpad-halo">
-      <div class="dpad-disk">
-        <button class="dir-btn dir-up" onclick="sendKey('KEY_UP')">▲</button>
-        <button class="dir-btn dir-left" onclick="sendKey('KEY_LEFT')">◀</button>
-        <button class="dir-btn dir-right" onclick="sendKey('KEY_RIGHT')">▶</button>
-        <button class="dir-btn dir-down" onclick="sendKey('KEY_DOWN')">▼</button>
+      <div id="view-trackpad" class="mode-view"><div id="trackpadSurface" class="trackpad-surface" aria-label="Swipe trackpad"><span style="font-size:22px;">⌖</span><span>Swipe to navigate • Tap for OK</span></div></div>
+      <div id="view-numpad" class="mode-view">
+        <div class="numpad-grid">
+          <button class="remote-btn" onclick="sendKey('KEY_1')">1</button><button class="remote-btn" onclick="sendKey('KEY_2')">2</button><button class="remote-btn" onclick="sendKey('KEY_3')">3</button>
+          <button class="remote-btn" onclick="sendKey('KEY_4')">4</button><button class="remote-btn" onclick="sendKey('KEY_5')">5</button><button class="remote-btn" onclick="sendKey('KEY_6')">6</button>
+          <button class="remote-btn" onclick="sendKey('KEY_7')">7</button><button class="remote-btn" onclick="sendKey('KEY_8')">8</button><button class="remote-btn" onclick="sendKey('KEY_9')">9</button>
+          <button class="remote-btn" onclick="sendKey('KEY_CH_LIST')">LIST</button><button class="remote-btn" onclick="sendKey('KEY_0')">0</button><button class="remote-btn" onclick="sendKey('KEY_PRECH')">PREV</button>
+        </div>
       </div>
-    </div>
-    <button class="ok-center" onclick="sendKey('KEY_ENTER')">OK</button>
+      <div id="view-keyboard" class="mode-view">
+        <div class="kb-card"><input id="tvTextInput" class="kb-input" type="text" placeholder="Type search or password for TV..." aria-label="Text to send to TV" /><div style="display:flex; gap:8px;"><button class="remote-btn" style="flex:1; padding:11px; background:var(--glow-color); color:var(--glow-fg); border:none;" onclick="sendTextToTV()">Send to TV</button><button class="remote-btn" style="padding:11px 16px;" onclick="sendKey('KEY_ENTER')">Enter</button></div></div>
+      </div>
+    </section>
+
+    <section class="remote-section" data-section-id="rockers">
+      <div class="section-controls"><span>Volume / Media / Channel</span><div class="sec-btn-group"><button class="sec-ctrl-btn" onclick="moveSection('rockers', -1)" aria-label="Move rockers up">↑</button><button class="sec-ctrl-btn" onclick="moveSection('rockers', 1)" aria-label="Move rockers down">↓</button><button class="sec-ctrl-btn" data-toggle-for="rockers" onclick="toggleSectionVis('rockers')">Hide</button></div></div>
+      <div class="rockers-row">
+        <div class="pill-rocker vol-glow"><button data-repeat-key="KEY_VOLUP" aria-label="Volume up">+</button><div class="rocker-divider"></div><span class="rocker-caption">VOL</span><div class="rocker-divider"></div><button data-repeat-key="KEY_VOLDOWN" aria-label="Volume down">−</button></div>
+        <div class="media-col">
+          <button class="remote-btn media-btn" onclick="sendKey('KEY_REWIND')" title="Rewind" aria-label="Rewind"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="11 19 2 12 11 5 11 19"/><polygon points="22 19 13 12 22 5 22 19"/></svg></button>
+          <button class="remote-btn media-btn" onclick="sendKey('KEY_PLAY')" title="Play / Pause" aria-label="Play or pause"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="4 5 13 12 4 19 4 5"/><rect x="15" y="5" width="2.8" height="14" rx="0.8"/><rect x="19.2" y="5" width="2.8" height="14" rx="0.8"/></svg></button>
+          <button class="remote-btn media-btn" onclick="sendKey('KEY_FF')" title="Fast Forward" aria-label="Fast forward"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 19 22 12 13 5 13 19"/><polygon points="2 19 11 12 2 5 2 19"/></svg></button>
+        </div>
+        <div class="pill-rocker ch-glow"><button data-repeat-key="KEY_CHUP" aria-label="Channel up">+</button><div class="rocker-divider"></div><span class="rocker-caption">CH</span><div class="rocker-divider"></div><button data-repeat-key="KEY_CHDOWN" aria-label="Channel down">−</button></div>
+      </div>
+    </section>
+
+    <section class="remote-section" data-section-id="navRow">
+      <div class="section-controls"><span>Back / Home / Settings</span><div class="sec-btn-group"><button class="sec-ctrl-btn" onclick="moveSection('navRow', -1)" aria-label="Move navigation row up">↑</button><button class="sec-ctrl-btn" onclick="moveSection('navRow', 1)" aria-label="Move navigation row down">↓</button><button class="sec-ctrl-btn" data-toggle-for="navRow" onclick="toggleSectionVis('navRow')">Hide</button></div></div>
+      <div class="action-grid">
+        <div class="labeled-btn"><button class="remote-btn" onclick="sendKey('KEY_RETURN')" aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></svg></button><span>Back</span></div>
+        <div class="labeled-btn"><button class="remote-btn" onclick="sendKey('KEY_HOME')" aria-label="Home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></button><span>Home</span></div>
+        <div class="labeled-btn"><button class="remote-btn" onclick="openTvSettings()" aria-label="TV settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><span>Settings</span></div>
+      </div>
+    </section>
+
+    <section class="remote-section" data-section-id="guideInfo">
+      <div class="section-controls"><span>Guide &amp; Info Buttons</span><div class="sec-btn-group"><button class="sec-ctrl-btn" onclick="moveSection('guideInfo', -1)" aria-label="Move guide and info up">↑</button><button class="sec-ctrl-btn" onclick="moveSection('guideInfo', 1)" aria-label="Move guide and info down">↓</button><button class="sec-ctrl-btn" data-toggle-for="guideInfo" onclick="toggleSectionVis('guideInfo')">Hide</button></div></div>
+      <div class="bottom-pair"><button class="remote-btn" onclick="sendKey('KEY_GUIDE')">Guide</button><button class="remote-btn" onclick="sendKey('KEY_INFO')">Info</button></div>
+    </section>
   </div>
 
-  <!-- Side-Glowing Vertical Pill Rockers -->
-  <div class="rockers-row">
-    <div class="pill-rocker vol-glow">
-      <button onclick="sendKey('KEY_VOLUP')">+</button>
-      <div class="rocker-divider"></div>
-      <span class="rocker-caption">VOL</span>
-      <div class="rocker-divider"></div>
-      <button onclick="sendKey('KEY_VOLDOWN')">−</button>
-    </div>
-
-    <div class="pill-rocker ch-glow">
-      <button onclick="sendKey('KEY_CHUP')">+</button>
-      <div class="rocker-divider"></div>
-      <span class="rocker-caption">CH</span>
-      <div class="rocker-divider"></div>
-      <button onclick="sendKey('KEY_CHDOWN')">−</button>
-    </div>
-  </div>
-
-  <!-- Back / Home / Settings Row -->
-  <div class="action-grid">
-    <div class="labeled-btn">
-      <button class="remote-btn" onclick="sendKey('KEY_RETURN')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/>
-        </svg>
-      </button>
-      <span>Back</span>
-    </div>
-    <div class="labeled-btn">
-      <button class="remote-btn" onclick="sendKey('KEY_HOME')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-          <polyline points="9 22 9 12 15 12 15 22"/>
-        </svg>
-      </button>
-      <span>Home</span>
-    </div>
-    <div class="labeled-btn">
-      <button class="remote-btn" onclick="openTvSettings()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"/>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-        </svg>
-      </button>
-      <span>Settings</span>
-    </div>
-  </div>
-
-  <div class="footer">Version: __BUILD_NUM__</div>
+  <div class="footer">v1.0.0</div>
 
   <script>
-    let ws = null;
-    let scanning = false;
-    let isAuthorized = false;
-    let isAwaitingApproval = false;
-    let approvalTimer = null;
-    let heartbeatTimer = null;
-    let wakeLockSentinel = null;
-    let foundDevices = [];
-    let audioCtx = null;
-    let noiseBuffer = null;
-    let editingShortcuts = false;
-
+    const SUPPORT_EMAIL = "ilikesynth@gmail.com";
     const APP_NAME = btoa("KoganAndroidRemote");
-    const ipInput = document.getElementById("tvIp");
-    const statusEl = document.getElementById("status");
-    const statusDot = document.getElementById("statusDot");
-    const tvNameTitle = document.getElementById("tvNameTitle");
-    const logBox = document.getElementById("logBox");
-    const deviceListEl = document.getElementById("deviceList");
-    const deviceItemsEl = document.getElementById("deviceItems");
-    const sideToolbar = document.getElementById("sideToolbar");
-    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const DEFAULT_ORDER = ["shortcuts", "powerRow", "modeTabs", "mainPad", "rockers", "navRow", "guideInfo"];
+    const ALL_STYLE_CLASSES = ["style-retro", "style-large", "style-korigan", "style-samuel", "style-fire"];
+    const STYLE_BTNS = { modern: "btnStyleModern", retro: "btnStyleRetro", large: "btnStyleLarge", korigan: "btnStyleKorigan", samuel: "btnStyleSamuel", fire: "btnStyleFire" };
+    const COMMON_PREFIXES = ["192.168.1","192.168.0","192.168.20","192.168.50","192.168.8","192.168.4","192.168.68","192.168.86","192.168.178","10.0.0","10.1.1"];
 
-    const COMMON_PREFIXES = [
-      "192.168.1", "192.168.0", "192.168.20", "192.168.50",
-      "192.168.8", "192.168.4", "192.168.68", "192.168.86",
-      "192.168.178", "10.0.0", "10.1.1"
-    ];
+    const $ = (id) => document.getElementById(id);
+    const ipInput = $("tvIp"), statusEl = $("status"), statusDot = $("statusDot"), tvNameTitle = $("tvNameTitle"), logBox = $("logBox");
+    const instructionsOverlay = $("instructionsOverlay"), bgScanLabel = $("bgScanLabel"), splashOverlay = $("splashOverlay");
+    const splashRing = $("splashRing"), splashTitle = $("splashTitle"), splashSub = $("splashSub"), splashDevices = $("splashDevices");
 
-    /* --- Master Catalog of Available Shortcuts --- */
+    let ws = null, scanning = false, isAuthorized = false, isAwaitingApproval = false;
+    let approvalTimer = null, heartbeatTimer = null, wakeLockSentinel = null;
+    let foundDevices = [], audioCtx = null, noiseBuffer = null, editingShortcuts = false;
+    let versionTapCount = 0, versionTapTimer = null;
+
+    /* --- Multi-TV Profiles --- */
+    function getTVProfiles() {
+      try {
+        const list = JSON.parse(localStorage.getItem("kogan_tv_profiles"));
+        if (Array.isArray(list)) return list;
+      } catch (_) {}
+      return [];
+    }
+    const saveTVProfiles = (list) => localStorage.setItem("kogan_tv_profiles", JSON.stringify(list));
+
+    function upsertTVProfile(ip, name, token) {
+      const list = getTVProfiles(), idx = list.findIndex((p) => p.ip === ip);
+      if (idx >= 0) { if (name) list[idx].name = name; if (token !== undefined) list[idx].token = token; }
+      else list.push({ ip, name: name || "Kogan Tizen TV", token: token || "" });
+      saveTVProfiles(list);
+      localStorage.setItem("kogan_tv_ip", ip);
+      if (token !== undefined) localStorage.setItem("kogan_tv_token", token);
+      renderTVProfiles();
+    }
+
+    function renameTVProfile(ip) {
+      playClickSound();
+      const list = getTVProfiles(), item = list.find((p) => p.ip === ip);
+      if (!item) return;
+      const next = prompt("Rename TV profile (e.g. Living Room):", item.name);
+      if (next && next.trim()) {
+        item.name = next.trim(); saveTVProfiles(list);
+        if (localStorage.getItem("kogan_tv_ip") === ip) tvNameTitle.textContent = item.name;
+        renderTVProfiles();
+      }
+    }
+
+    function deleteTVProfile(ip) {
+      playClickSound();
+      const list = getTVProfiles().filter((p) => p.ip !== ip);
+      saveTVProfiles(list);
+      if (localStorage.getItem("kogan_tv_ip") === ip) {
+        const next = list[0];
+        if (next) {
+          ipInput.value = next.ip; tvNameTitle.textContent = next.name;
+          localStorage.setItem("kogan_tv_ip", next.ip);
+          localStorage.setItem("kogan_tv_token", next.token || "");
+        } else {
+          localStorage.removeItem("kogan_tv_ip"); localStorage.removeItem("kogan_tv_token");
+          ipInput.value = "";
+        }
+      }
+      renderTVProfiles();
+    }
+
+    function renderTVProfiles() {
+      const wrap = $("savedProfilesList"), frag = document.createDocumentFragment();
+      const activeIp = localStorage.getItem("kogan_tv_ip") || "";
+      getTVProfiles().forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "profile-card" + (p.ip === activeIp ? " active" : "");
+        const info = document.createElement("div"); info.className = "profile-info";
+        const t = document.createElement("strong"); t.textContent = p.name;
+        const s = document.createElement("span"); s.textContent = `${p.ip}${p.token ? " • Paired" : " • Tap to pair"}`;
+        info.append(t, s);
+        info.onclick = () => {
+          triggerFeedback(); ipInput.value = p.ip; tvNameTitle.textContent = p.name;
+          localStorage.setItem("kogan_tv_ip", p.ip); localStorage.setItem("kogan_tv_token", p.token || "");
+          renderTVProfiles(); connectTV(true, true);
+        };
+        const acts = document.createElement("div"); acts.className = "profile-actions";
+        const ren = document.createElement("button"); ren.className = "profile-mini-btn"; ren.textContent = "Edit"; ren.onclick = () => renameTVProfile(p.ip);
+        const del = document.createElement("button"); del.className = "profile-mini-btn del"; del.textContent = "✕"; del.setAttribute("aria-label", `Delete ${p.name}`); del.onclick = () => deleteTVProfile(p.ip);
+        acts.append(ren, del); card.append(info, acts); frag.appendChild(card);
+      });
+      wrap.replaceChildren(frag);
+    }
+
+    /* --- Recovery, Dev Unlock, Feedback & Reset --- */
+    function showRecovery(title, body) { $("recoveryTitle").textContent = title; $("recoveryBody").textContent = body; $("recoveryCard").classList.add("visible"); }
+    function dismissRecovery() { playClickSound(); $("recoveryCard").classList.remove("visible"); }
+
+    function handleVersionTap() {
+      playClickSound(); versionTapCount++;
+      clearTimeout(versionTapTimer); versionTapTimer = setTimeout(() => { versionTapCount = 0; }, 2000);
+      if (versionTapCount >= 5) {
+        versionTapCount = 0;
+        const diag = $("subDiag"); diag.classList.toggle("dev-hidden");
+        if (!diag.classList.contains("dev-hidden")) diag.classList.add("expanded");
+      }
+    }
+
+    function sendFeedbackEmail() {
+      playClickSound();
+      const ver = document.querySelector(".footer").textContent;
+      const body = encodeURIComponent(`Hi,\n\nFeedback/issue for Kogan Tizen Remote (${ver}).\n\nTV Model:\nIssue Description:\n\n--- Recent Log ---\n${logBox.textContent.slice(-800)}`);
+      window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Kogan Tizen Remote Feedback")}&body=${body}`;
+    }
+
+    function resetEntireApp() {
+      playClickSound();
+      if (!confirm("Forget all saved TVs, shortcuts, and custom themes?")) return;
+      localStorage.clear(); location.reload();
+    }
+
+    /* --- Hold-to-Repeat --- */
+    (function setupHoldToRepeat() {
+      let t = null, iv = null;
+      const stop = () => { clearTimeout(t); clearInterval(iv); t = iv = null; };
+      document.querySelectorAll("[data-repeat-key]").forEach((btn) => {
+        const key = btn.dataset.repeatKey;
+        btn.addEventListener("pointerdown", (e) => {
+          e.preventDefault(); stop(); sendKey(key);
+          t = setTimeout(() => { iv = setInterval(() => sendKey(key), 120); }, 380);
+        });
+        ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => btn.addEventListener(ev, stop));
+      });
+    })();
+
+    const getTrackpadThreshold = () => parseInt(localStorage.getItem("kogan_trackpad_sens") || "22", 10);
+    function saveTrackpadSens(persist = false) {
+      const val = parseInt($("trackpadSensRange").value, 10);
+      if (persist) localStorage.setItem("kogan_trackpad_sens", String(val));
+      $("trackpadSensLabel").textContent = val <= 16 ? "High" : val <= 30 ? "Medium" : "Low";
+    }
+
+    /* --- Layout Customizer --- */
+    function getLayoutPrefs() {
+      try { const s = JSON.parse(localStorage.getItem("kogan_layout_prefs")); if (Array.isArray(s?.order) && Array.isArray(s?.hidden)) return s; } catch (_) {}
+      return { order: [...DEFAULT_ORDER], hidden: [] };
+    }
+    const saveLayoutPrefs = (p) => localStorage.setItem("kogan_layout_prefs", JSON.stringify(p));
+    function applyLayout() {
+      const container = $("remoteSectionsContainer"), prefs = getLayoutPrefs();
+      prefs.order.forEach((id) => {
+        const el = container.querySelector(`[data-section-id="${id}"]`);
+        if (!el) return;
+        container.appendChild(el);
+        const hidden = prefs.hidden.includes(id);
+        el.classList.toggle("is-hidden", hidden);
+        const btn = el.querySelector(`[data-toggle-for="${id}"]`);
+        if (btn) { btn.textContent = hidden ? "Show" : "Hide"; btn.classList.toggle("hide-active", hidden); }
+      });
+    }
+    function openLayoutEditor() { playClickSound(); toggleSidebar(false); document.body.classList.add("editing-layout"); $("editLayoutBanner").classList.add("visible"); applyLayout(); }
+    function closeLayoutEditor() { playClickSound(); document.body.classList.remove("editing-layout"); $("editLayoutBanner").classList.remove("visible"); }
+    function toggleSectionVis(id) { playClickSound(); const p = getLayoutPrefs(); p.hidden = p.hidden.includes(id) ? p.hidden.filter((x) => x !== id) : [...p.hidden, id]; saveLayoutPrefs(p); applyLayout(); }
+    function moveSection(id, dir) {
+      playClickSound(); const p = getLayoutPrefs(), i = p.order.indexOf(id), t = i + dir;
+      if (i < 0 || t < 0 || t >= p.order.length) return;
+      [p.order[i], p.order[t]] = [p.order[t], p.order[i]]; saveLayoutPrefs(p); applyLayout();
+    }
+    function resetLayout() { playClickSound(); saveLayoutPrefs({ order: [...DEFAULT_ORDER], hidden: [] }); applyLayout(); }
+
+    /* --- Styles, Skins & Neon HSB (Auto-Contrast) --- */
+    function setRemoteStyle(style, sound = true, persist = true) {
+      if (!STYLE_BTNS[style]) style = "modern";
+      if (sound) playClickSound();
+      document.body.classList.remove(...ALL_STYLE_CLASSES);
+      if (style !== "modern") document.body.classList.add(`style-${style}`);
+      Object.entries(STYLE_BTNS).forEach(([k, id]) => $(id)?.classList.toggle("active", k === style));
+      if (["korigan", "samuel", "fire"].includes(style)) document.body.classList.remove("light-mode");
+      else setRemoteMode(localStorage.getItem("kogan_body_mode") || "black", false, false);
+      if (persist) localStorage.setItem("kogan_btn_style", style);
+    }
+    function setRemoteMode(mode, sound = true, persist = true) {
+      if (sound) playClickSound();
+      document.body.classList.toggle("light-mode", mode === "white");
+      $("btnBodyBlack").classList.toggle("active", mode === "black");
+      $("btnBodyWhite").classList.toggle("active", mode === "white");
+      if (persist) localStorage.setItem("kogan_body_mode", mode);
+    }
+    function hslToRgb(h, s, l) {
+      s /= 100; l /= 100;
+      const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+      const f = (n) => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)))));
+      return `${f(0)}, ${f(8)}, ${f(4)}`;
+    }
+    function updateNeonHSB(persist = false) {
+      const h = $("hueRange").value, s = $("satRange").value, l = $("briRange").value;
+      $("hueVal").textContent = `${h}°`; $("satVal").textContent = `${s}%`; $("briVal").textContent = `${l}%`;
+      const rgbStr = hslToRgb(h, s, l);
+      const [r, g, b] = rgbStr.split(",").map(Number);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      document.documentElement.style.setProperty("--glow-color", `hsl(${h}, ${s}%, ${l}%)`);
+      document.documentElement.style.setProperty("--glow-rgb", rgbStr);
+      document.documentElement.style.setProperty("--glow-fg", luminance > 0.55 ? "#090a0e" : "#ffffff");
+      if (persist) localStorage.setItem("kogan_hsb", JSON.stringify({ h, s, l }));
+    }
+    function loadSavedTheme() {
+      setRemoteStyle(localStorage.getItem("kogan_btn_style") || "modern", false, false);
+      try {
+        const s = JSON.parse(localStorage.getItem("kogan_hsb"));
+        if (s) { $("hueRange").value = s.h; $("satRange").value = s.s; $("briRange").value = s.l; }
+      } catch (_) {}
+      updateNeonHSB(false);
+    }
+
+    /* --- Overlays, Modes & Trackpad --- */
+    function goToConnectScreen() { playClickSound(); instructionsOverlay.classList.add("slide-out-left"); }
+    (function setupInstructionsSwipe() {
+      let sx = 0;
+      instructionsOverlay.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+      instructionsOverlay.addEventListener("touchend", (e) => { if (sx - e.changedTouches[0].clientX > 50) goToConnectScreen(); }, { passive: true });
+    })();
+    function updateSplash(title, sub, done = false) {
+      splashTitle.textContent = title; splashSub.textContent = sub;
+      splashRing.classList.toggle("done", done);
+      splashRing.textContent = done ? "✓" : "";
+    }
+    function hideSplash() { playClickSound(); instructionsOverlay.classList.add("slide-out-left"); splashOverlay.classList.add("hidden"); }
+
+    function switchMode(mode, tabEl) {
+      triggerFeedback();
+      document.querySelectorAll(".mode-tab, .mode-view").forEach((el) => el.classList.remove("active"));
+      tabEl.classList.add("active"); $(`view-${mode}`).classList.add("active");
+    }
+    (function setupTrackpad() {
+      const pad = $("trackpadSurface"); let sx = 0, sy = 0;
+      pad.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+      pad.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy, th = getTrackpadThreshold();
+        if (Math.abs(dx) < th && Math.abs(dy) < th) sendKey("KEY_ENTER");
+        else if (Math.abs(dx) > Math.abs(dy)) sendKey(dx > 0 ? "KEY_RIGHT" : "KEY_LEFT");
+        else sendKey(dy > 0 ? "KEY_DOWN" : "KEY_UP");
+      }, { passive: true });
+    })();
+
+    function sendTextToTV() {
+      triggerFeedback(); const input = $("tvTextInput");
+      if (!input.value || ws?.readyState !== WebSocket.OPEN || !isAuthorized) return;
+      ws.send(JSON.stringify({ method: "ms.remote.control", params: { Cmd: btoa(input.value), DataOfCmd: "base64", TypeOfRemote: "SendInputString" } }));
+      input.value = "";
+    }
+
+    /* --- Shortcuts --- */
     const ALL_SHORTCUTS = [
-      {
-        id: "netflix", label: "Netflix", defaultOn: true,
-        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="#E50914"><path d="M5 2h3.8l6.4 13.5V2H19v20h-3.7L8.8 8.3V22H5V2z"/></svg>`,
-        action: () => launchApp("Netflix", ["3201907018807", "11101200001", "3201504001965"], "KEY_NETFLIX")
-      },
-      {
-        id: "iview", label: "ABC iview", defaultOn: true,
-        icon: `<svg width="18" height="12" viewBox="0 0 36 18" fill="none" stroke="var(--abc-stroke)" stroke-width="2.4" stroke-linecap="round"><path d="M2 9c0-4 4-6 7-2s5 6 8 2 5-6 8-2 5 6 9 2"/><path d="M2 9c0 4 4 6 7 2s5-6 8-2 5 6 8 2 5-6 9-2" opacity="0.7"/></svg>`,
-        action: () => launchApp("ABC iview", ["3201812017479", "3201607010032", "111299001912"])
-      },
-      {
-        id: "9now", label: "9Now", defaultOn: true,
-        icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="#0284c7"><circle cx="5" cy="6" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="5" cy="12" r="1.8"/><circle cx="10" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="15" cy="18" r="1.8"/><circle cx="10" cy="18" r="1.8"/><path d="M19 5h2v14h-2z"/></svg>`,
-        action: () => launchApp("9Now", ["3201607010031", "3201806016390"])
-      },
-      {
-        id: "ch9", label: "CH 9", defaultOn: true,
-        icon: `<span style="background:#0284c7; color:#fff; font-size:10px; font-weight:800; padding:1px 5px; border-radius:4px;">9</span>`,
-        action: () => sendKey("KEY_9")
-      },
-      {
-        id: "youtube", label: "YouTube", defaultOn: false,
-        icon: `<svg width="15" height="15" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>`,
-        action: () => launchApp("YouTube", ["111299001912", "9Ur5IzDKqV.TizenYouTube", "3201611010983"])
-      },
-      {
-        id: "prime", label: "Prime Video", defaultOn: false,
-        icon: `<span style="color:#00A8E1; font-weight:800; font-size:11px;">prime</span>`,
-        action: () => launchApp("Prime Video", ["3201910019365", "3201512006785"], "KEY_AMAZON")
-      },
-      {
-        id: "disney", label: "Disney+", defaultOn: false,
-        icon: `<span style="color:#38bdf8; font-weight:800; font-size:11px;">D+</span>`,
-        action: () => launchApp("Disney+", ["3201901017640"])
-      },
-      {
-        id: "kayo", label: "Kayo", defaultOn: false,
-        icon: `<span style="color:#22c55e; font-weight:800; font-size:11px;">K</span>`,
-        action: () => launchApp("Kayo Sports", ["3201907018784", "3202004020674"])
-      },
-      {
-        id: "stan", label: "Stan", defaultOn: false,
-        icon: `<span style="color:#3b82f6; font-weight:800; font-size:11px;">Stan</span>`,
-        action: () => launchApp("Stan", ["3201606009911", "111477001080"])
-      },
-      {
-        id: "sbs", label: "SBS On Demand", defaultOn: false,
-        icon: `<span style="color:#f59e0b; font-weight:800; font-size:10px;">SBS</span>`,
-        action: () => launchApp("SBS On Demand", ["3201607010030", "111299000769"])
-      },
-      {
-        id: "7plus", label: "7plus", defaultOn: false,
-        icon: `<span style="color:#ef4444; font-weight:800; font-size:11px;">7+</span>`,
-        action: () => launchApp("7plus", ["3201803015934"])
-      },
-      {
-        id: "10play", label: "10 Play", defaultOn: false,
-        icon: `<span style="color:#38bdf8; font-weight:800; font-size:11px;">10</span>`,
-        action: () => launchApp("10 Play", ["3201704012212"])
-      },
-      {
-        id: "guide", label: "TV Guide", defaultOn: false,
-        icon: `<span>📺</span>`,
-        action: () => sendKey("KEY_GUIDE")
-      },
-      {
-        id: "info", label: "Info", defaultOn: false,
-        icon: `<span>ℹ️</span>`,
-        action: () => sendKey("KEY_INFO")
-      },
-      {
-        id: "playpause", label: "Play / Pause", defaultOn: false,
-        icon: `<span>⏯️</span>`,
-        action: () => sendKey("KEY_PLAY")
-      }
+      { id: "netflix", label: "Netflix", defaultOn: true, icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="#E50914"><path d="M5 2h3.8l6.4 13.5V2H19v20h-3.7L8.8 8.3V22H5V2z"/></svg>`, action: () => launchApp("Netflix", ["3201907018807","11101200001","3201504001965"], "KEY_NETFLIX") },
+      { id: "iview", label: "ABC iview", defaultOn: true, icon: `<svg width="18" height="12" viewBox="0 0 36 18" fill="none" stroke="var(--abc-stroke)" stroke-width="2.4" stroke-linecap="round"><path d="M2 9c0-4 4-6 7-2s5 6 8 2 5-6 8-2 5 6 9 2"/><path d="M2 9c0 4 4 6 7 2s5-6 8-2 5 6 8 2 5-6 9-2" opacity="0.7"/></svg>`, action: () => launchApp("ABC iview", ["3201812017479","3201607010032","111299001912"]) },
+      { id: "9now", label: "9Now", defaultOn: true, icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="#0284c7"><circle cx="5" cy="6" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="5" cy="12" r="1.8"/><circle cx="10" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="15" cy="18" r="1.8"/><circle cx="10" cy="18" r="1.8"/><path d="M19 5h2v14h-2z"/></svg>`, action: () => launchApp("9Now", ["3201607010031","3201806016390"]) },
+      { id: "ch9", label: "CH 9", defaultOn: true, icon: `<span style="background:#0284c7;color:#fff;font-size:10px;font-weight:800;padding:1px 5px;border-radius:4px;">9</span>`, action: () => sendKey("KEY_9") },
+      { id: "youtube", label: "YouTube", defaultOn: false, icon: `<svg width="14" height="14" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>`, action: () => launchApp("YouTube", ["111299001912","9Ur5IzDKqV.TizenYouTube","3201611010983"]) },
+      { id: "prime", label: "Prime Video", defaultOn: false, icon: `<span style="color:#00A8E1;font-weight:800;font-size:11px;">prime</span>`, action: () => launchApp("Prime Video", ["3201910019365","3201512006785"], "KEY_AMAZON") },
+      { id: "disney", label: "Disney+", defaultOn: false, icon: `<span style="color:#38bdf8;font-weight:800;font-size:11px;">D+</span>`, action: () => launchApp("Disney+", ["3201901017640"]) },
+      { id: "kayo", label: "Kayo", defaultOn: false, icon: `<span style="color:#22c55e;font-weight:800;font-size:11px;">K</span>`, action: () => launchApp("Kayo Sports", ["3201907018784","3202004020674"]) },
+      { id: "stan", label: "Stan", defaultOn: false, icon: `<span style="color:#3b82f6;font-weight:800;font-size:11px;">Stan</span>`, action: () => launchApp("Stan", ["3201606009911","111477001080"]) },
+      { id: "sbs", label: "SBS On Demand", defaultOn: false, icon: `<span style="color:#f59e0b;font-weight:800;font-size:10px;">SBS</span>`, action: () => launchApp("SBS", ["3201607010030","111299000769"]) },
+      { id: "7plus", label: "7plus", defaultOn: false, icon: `<span style="color:#ef4444;font-weight:800;font-size:11px;">7+</span>`, action: () => launchApp("7plus", ["3201803015934"]) },
+      { id: "10play", label: "10 Play", defaultOn: false, icon: `<span style="color:#38bdf8;font-weight:800;font-size:11px;">10</span>`, action: () => launchApp("10 Play", ["3201704012212"]) }
     ];
-
     function getEnabledShortcutIds() {
-      const saved = localStorage.getItem("kogan_enabled_shortcuts");
-      if (saved) {
-        try { return JSON.parse(saved); } catch (_) {}
-      }
+      try { const s = localStorage.getItem("kogan_enabled_shortcuts"); if (s) return JSON.parse(s); } catch (_) {}
       return ALL_SHORTCUTS.filter((s) => s.defaultOn).map((s) => s.id);
     }
-
-    function saveEnabledShortcutIds(ids) {
-      localStorage.setItem("kogan_enabled_shortcuts", JSON.stringify(ids));
-    }
-
     function renderShortcuts() {
-      const strip = document.getElementById("appsStrip");
-      const enabledIds = getEnabledShortcutIds();
-      strip.innerHTML = "";
-
-      const listToShow = editingShortcuts
-        ? ALL_SHORTCUTS
-        : ALL_SHORTCUTS.filter((s) => enabledIds.includes(s.id));
-
-      listToShow.forEach((sc) => {
-        const isSelected = enabledIds.includes(sc.id);
-        const btn = document.createElement("button");
-        btn.className = "remote-btn app-pill" + (editingShortcuts ? (" editing" + (isSelected ? " selected" : "")) : "");
-        btn.innerHTML = `${sc.icon}<span>${sc.label}</span>${editingShortcuts && isSelected ? '<span class="check-badge">✓</span>' : ''}`;
+      const strip = $("appsStrip"), enabled = getEnabledShortcutIds(), frag = document.createDocumentFragment();
+      strip.classList.toggle("editing-wrap", editingShortcuts);
+      (editingShortcuts ? ALL_SHORTCUTS : ALL_SHORTCUTS.filter((s) => enabled.includes(s.id))).forEach((sc) => {
+        const sel = enabled.includes(sc.id), btn = document.createElement("button");
+        btn.className = "remote-btn app-pill" + (editingShortcuts ? ` editing${sel ? " selected" : ""}` : "");
+        btn.innerHTML = `${sc.icon}<span>${sc.label}</span>${editingShortcuts && sel ? '<span class="check-badge">✓</span>' : ''}`;
         btn.onclick = () => {
           if (editingShortcuts) {
             triggerFeedback();
-            let current = getEnabledShortcutIds();
-            if (current.includes(sc.id)) {
-              current = current.filter((id) => id !== sc.id);
-            } else {
-              current.push(sc.id);
-            }
-            saveEnabledShortcutIds(current);
+            let c = getEnabledShortcutIds();
+            c = c.includes(sc.id) ? c.filter((i) => i !== sc.id) : [...c, sc.id];
+            localStorage.setItem("kogan_enabled_shortcuts", JSON.stringify(c));
             renderShortcuts();
-          } else {
-            sc.action();
-          }
+          } else sc.action();
         };
-        strip.appendChild(btn);
+        frag.appendChild(btn);
       });
+      strip.replaceChildren(frag);
     }
+    function openShortcutEditor() { editingShortcuts = true; toggleSidebar(false); $("editShortcutsBanner").classList.add("visible"); renderShortcuts(); }
+    function closeShortcutEditor() { triggerFeedback(); editingShortcuts = false; $("editShortcutsBanner").classList.remove("visible"); renderShortcuts(); }
 
-    function openShortcutEditor() {
-      editingShortcuts = true;
-      toggleSidebar(false);
-      document.getElementById("editShortcutsBanner").classList.add("visible");
-      renderShortcuts();
+    /* --- Sidebar & Audio --- */
+    function toggleSidebar(force) {
+      playClickSound(); const s = $("sideToolbar");
+      const open = typeof force === "boolean" ? s.classList.toggle("open", force) : s.classList.toggle("open");
+      $("drawerBackdrop").classList.toggle("open", open);
     }
+    function toggleSubmenu(id) { playClickSound(); $(id).classList.toggle("expanded"); }
 
-    function closeShortcutEditor() {
-      triggerFeedback();
-      editingShortcuts = false;
-      document.getElementById("editShortcutsBanner").classList.remove("visible");
-      renderShortcuts();
-    }
-
-    /* --- Side Toolbar & Submenu Controls --- */
-    function toggleSidebar(forceState) {
-      playClickSound();
-      const open = typeof forceState === "boolean"
-        ? sideToolbar.classList.toggle("open", forceState)
-        : sideToolbar.classList.toggle("open");
-      drawerBackdrop.classList.toggle("open", open);
-    }
-
-    function toggleSubmenu(id) {
-      playClickSound();
-      document.getElementById(id).classList.toggle("expanded");
-    }
-
-    /* --- Crisp Tactile Mechanical Click Sound (Filtered White-Noise Impulse, Zero Blip) --- */
     function playClickSound() {
-      const enabled = document.getElementById("soundToggle").checked;
-      if (!enabled) return;
-
+      if (!$("soundToggle").checked) return;
       try {
-        if (!audioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AudioContextClass();
-        }
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (audioCtx.state === "suspended") audioCtx.resume();
-
-        // Create a 6ms white-noise buffer once for a true physical micro-switch click
         if (!noiseBuffer) {
-          const sampleRate = audioCtx.sampleRate;
-          const length = Math.floor(sampleRate * 0.006);
-          noiseBuffer = audioCtx.createBuffer(1, length, sampleRate);
-          const data = noiseBuffer.getChannelData(0);
-          for (let i = 0; i < length; i++) {
-            const env = Math.pow(1 - i / length, 2.5);
-            data[i] = (Math.random() * 2 - 1) * env;
-          }
+          const len = Math.floor(audioCtx.sampleRate * 0.006);
+          noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          const d = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.5);
         }
-
-        const vol = (parseInt(document.getElementById("clickVolRange").value, 10) || 70) / 100;
-        const src = audioCtx.createBufferSource();
-        src.buffer = noiseBuffer;
-
-        // Bandpass filter around 2400Hz mimics a crisp plastic tactile dome click
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = "bandpass";
-        filter.frequency.value = 2400;
-        filter.Q.value = 1.4;
-
-        const gain = audioCtx.createGain();
-        gain.gain.value = vol * 0.95;
-
-        src.connect(filter);
-        filter.connect(gain);
-        gain.connect(audioCtx.destination);
-        src.start();
+        const src = audioCtx.createBufferSource(); src.buffer = noiseBuffer;
+        const filter = audioCtx.createBiquadFilter(); filter.type = "bandpass"; filter.frequency.value = 2400; filter.Q.value = 1.4;
+        const gain = audioCtx.createGain(); gain.gain.value = ((parseInt($("clickVolRange").value, 10) || 70) / 100) * 0.95;
+        src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); src.start();
       } catch (_) {}
     }
-
-    function triggerFeedback() {
-      playClickSound();
-      if (document.getElementById("vibrateToggle").checked && navigator.vibrate) {
-        navigator.vibrate(20);
-      }
-    }
-
-    function updateSoundIcon() {
-      const enabled = document.getElementById("soundToggle").checked;
-      const btn = document.getElementById("quickSoundBtn");
-      const icon = document.getElementById("quickSoundIcon");
-      btn.classList.toggle("muted", !enabled);
-      icon.innerHTML = enabled
-        ? `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>`
-        : `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>`;
-    }
-
-    function quickToggleSound() {
-      const toggle = document.getElementById("soundToggle");
-      toggle.checked = !toggle.checked;
-      saveAudioPrefs(toggle.checked);
-    }
-
-    function saveAudioPrefs(preview = false) {
-      const soundOn = document.getElementById("soundToggle").checked;
-      const vol = document.getElementById("clickVolRange").value;
-      const vibOn = document.getElementById("vibrateToggle").checked;
-
-      document.getElementById("clickVolLabel").textContent = `${vol}%`;
-      localStorage.setItem("kogan_sound_on", soundOn ? "1" : "0");
+    function triggerFeedback() { playClickSound(); if ($("vibrateToggle").checked && navigator.vibrate) navigator.vibrate(20); }
+    function quickToggleSound() { const t = $("soundToggle"); t.checked = !t.checked; saveAudioPrefs(t.checked); }
+    function saveAudioPrefs(preview) {
+      const on = $("soundToggle").checked, vol = $("clickVolRange").value;
+      $("clickVolLabel").textContent = `${vol}%`;
+      localStorage.setItem("kogan_sound_on", on ? "1" : "0");
       localStorage.setItem("kogan_sound_vol", vol);
-      localStorage.setItem("kogan_vibrate_on", vibOn ? "1" : "0");
-      updateSoundIcon();
-      if (preview && soundOn) playClickSound();
+      localStorage.setItem("kogan_vibrate_on", $("vibrateToggle").checked ? "1" : "0");
+      $("quickSoundBtn").classList.toggle("muted", !on);
+      if (preview && on) playClickSound();
     }
-
     function loadAudioPrefs() {
-      const soundOn = localStorage.getItem("kogan_sound_on");
-      const vol = localStorage.getItem("kogan_sound_vol") || "70";
-      const vibOn = localStorage.getItem("kogan_vibrate_on");
-
-      if (soundOn !== null) document.getElementById("soundToggle").checked = soundOn === "1";
-      document.getElementById("clickVolRange").value = vol;
-      document.getElementById("clickVolLabel").textContent = `${vol}%`;
-      if (vibOn !== null) document.getElementById("vibrateToggle").checked = vibOn === "1";
-      updateSoundIcon();
+      const on = localStorage.getItem("kogan_sound_on"), vol = localStorage.getItem("kogan_sound_vol") || "70";
+      if (on !== null) $("soundToggle").checked = on === "1";
+      $("clickVolRange").value = vol; $("clickVolLabel").textContent = `${vol}%`;
+      $("quickSoundBtn").classList.toggle("muted", !$("soundToggle").checked);
+      $("trackpadSensRange").value = localStorage.getItem("kogan_trackpad_sens") || "22";
+      saveTrackpadSens(false);
+      $("showGuideToggle").checked = localStorage.getItem("kogan_show_guide") !== "0";
     }
 
-    /* --- Keep Screen Awake & Background Reconnect --- */
-    async function requestWakeLock() {
-      if (!document.getElementById("wakeLockToggle").checked) return;
-      try {
-        if ("wakeLock" in navigator) {
-          wakeLockSentinel = await navigator.wakeLock.request("screen");
-        }
-      } catch (_) {}
-    }
-
+    /* --- Wake Lock & Lifecycle --- */
+    async function requestWakeLock() { if (!$("wakeLockToggle").checked) return; try { if ("wakeLock" in navigator) wakeLockSentinel = await navigator.wakeLock.request("screen"); } catch (_) {} }
     function toggleWakeLockPref() {
-      const on = document.getElementById("wakeLockToggle").checked;
-      localStorage.setItem("kogan_wakelock", on ? "1" : "0");
-      if (on) {
-        requestWakeLock();
-      } else if (wakeLockSentinel) {
-        wakeLockSentinel.release().catch(() => {});
-        wakeLockSentinel = null;
-      }
+      const on = $("wakeLockToggle").checked; localStorage.setItem("kogan_wakelock", on ? "1" : "0");
+      if (on) requestWakeLock(); else if (wakeLockSentinel) { wakeLockSentinel.release().catch(() => {}); wakeLockSentinel = null; }
     }
-
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {
         requestWakeLock();
-        const savedIp = localStorage.getItem("kogan_tv_ip");
-        const savedToken = localStorage.getItem("kogan_tv_token");
-        if (savedIp && savedToken && (!ws || ws.readyState !== WebSocket.OPEN)) {
-          log("App returned to foreground — auto-reconnecting...");
-          connectTV(true, false);
-        }
+        if (localStorage.getItem("kogan_tv_ip") && localStorage.getItem("kogan_tv_token") && ws?.readyState !== WebSocket.OPEN) connectTV(true, false);
       }
     });
 
-    /* --- Theme, Luminance Contrast & Color Wheel Engine --- */
-    function parseHex(hex) {
-      const clean = hex.replace("#", "");
-      const num = parseInt(clean, 16);
-      return {
-        r: (num >> 16) & 255,
-        g: (num >> 8) & 255,
-        b: num & 255
-      };
-    }
+    /* --- Logging & Status --- */
+    const log = (msg) => { logBox.textContent += `[${new Date().toTimeString().split(" ")[0]}] ${msg}\n`; logBox.scrollTop = logBox.scrollHeight; };
+    const copyLog = () => { playClickSound(); navigator.clipboard?.writeText(logBox.textContent); };
+    const clearLog = () => { playClickSound(); logBox.textContent = ""; };
+    const setStatus = (msg, state = "") => { statusEl.textContent = msg; statusDot.className = "dot" + (state ? ` ${state}` : ""); };
 
-    function updateThemeColors() {
-      const bodyHex = document.getElementById("bodyColorWheel").value;
-      const glowHex = document.getElementById("glowColorWheel").value;
-      const strength = document.getElementById("glowStrengthRange").value;
-      const root = document.documentElement;
-
-      const { r, g, b } = parseHex(bodyHex);
-      const glowRgb = parseHex(glowHex);
-
-      // Calculate perceived brightness (0 = black, 255 = pure white)
-      const luminance = (0.299 * r + 0.587 * g + 0.114 * b);
-      const isLight = luminance > 145;
-      document.body.classList.toggle("light-mode", isLight);
-
-      // Derive a clean background shade (soft cool gray for light mode, deep obsidian for dark mode)
-      const bgHex = isLight
-        ? `color-mix(in srgb, ${bodyHex} 88%, #cbd5e1 12%)`
-        : `color-mix(in srgb, ${bodyHex} 60%, #000000 40%)`;
-
-      root.style.setProperty("--card-bg", bodyHex);
-      root.style.setProperty("--bg-base", bgHex);
-      root.style.setProperty("--glow-color", glowHex);
-      root.style.setProperty("--glow-rgb", `${glowRgb.r}, ${glowRgb.g}, ${glowRgb.b}`);
-      root.style.setProperty("--glow-strength", (strength / 100).toFixed(2));
-      document.getElementById("glowStrengthLabel").textContent = `${strength}%`;
-
-      localStorage.setItem("kogan_theme_body", bodyHex);
-      localStorage.setItem("kogan_theme_glow", glowHex);
-      localStorage.setItem("kogan_theme_strength", strength);
-    }
-
-    function applyPreset(bodyHex, glowHex) {
-      playClickSound();
-      document.getElementById("bodyColorWheel").value = bodyHex;
-      document.getElementById("glowColorWheel").value = glowHex;
-      updateThemeColors();
-    }
-
-    function loadSavedTheme() {
-      const savedBody = localStorage.getItem("kogan_theme_body") || "#161a23";
-      const savedGlow = localStorage.getItem("kogan_theme_glow") || "#38bdf8";
-      const savedStrength = localStorage.getItem("kogan_theme_strength") || "100";
-      document.getElementById("bodyColorWheel").value = savedBody;
-      document.getElementById("glowColorWheel").value = savedGlow;
-      document.getElementById("glowStrengthRange").value = savedStrength;
-      updateThemeColors();
-    }
-
-    function log(msg) {
-      const ts = new Date().toTimeString().split(" ")[0];
-      logBox.textContent += `[${ts}] ${msg}\n`;
-      logBox.scrollTop = logBox.scrollHeight;
-    }
-
-    function copyLog() {
-      playClickSound();
-      navigator.clipboard?.writeText(logBox.textContent);
-      setStatus("Diagnostic log copied", "ok");
-    }
-
-    function clearLog() {
-      playClickSound();
-      logBox.textContent = "";
-    }
-
-    function setStatus(msg, state = "") {
-      statusEl.textContent = msg;
-      statusDot.className = "dot" + (state ? " " + state : "");
-    }
-
+    /* --- Discovery & Connection --- */
     function renderDevices() {
-      if (foundDevices.length === 0) {
-        deviceListEl.classList.remove("visible");
-        return;
-      }
-      deviceListEl.classList.add("visible");
-      deviceItemsEl.innerHTML = "";
-      foundDevices.forEach((dev) => {
-        const btn = document.createElement("button");
-        btn.className = "device-item";
-        const isFire = dev.type === "fire";
-        btn.innerHTML = `
-          <div>
-            <strong>${dev.name}</strong>
-            <span>${dev.ip} • ${dev.detail}</span>
-          </div>
-          <span class="device-badge ${isFire ? "fire" : ""}">${isFire ? "Fire TV" : "Tizen TV"}</span>
-        `;
-        btn.onclick = () => {
-          triggerFeedback();
-          ipInput.value = dev.ip;
-          localStorage.setItem("kogan_tv_ip", dev.ip);
-          log(`User selected device: ${dev.name} (${dev.ip})`);
-          if (isFire) {
-            setStatus("Fire Stick uses Amazon protocol", "err");
-          } else {
-            tvNameTitle.textContent = dev.name;
-            connectTV(true, false);
-          }
-        };
-        deviceItemsEl.appendChild(btn);
-      });
+      const has = foundDevices.length > 0;
+      $("deviceList").classList.toggle("visible", has);
+      splashDevices.classList.toggle("visible", has);
+      const makeFrag = () => {
+        const frag = document.createDocumentFragment();
+        foundDevices.forEach((dev) => {
+          const btn = document.createElement("button"); btn.className = "device-item";
+          const isFire = dev.type === "fire";
+          const info = document.createElement("div");
+          const s = document.createElement("strong"); s.textContent = dev.name;
+          const sp = document.createElement("span"); sp.textContent = dev.ip;
+          info.append(s, sp);
+          const badge = document.createElement("span");
+          badge.className = `device-badge${isFire ? " fire" : ""}`;
+          badge.textContent = isFire ? "Fire TV" : "Tizen TV";
+          btn.append(info, badge);
+          btn.onclick = () => {
+            triggerFeedback(); ipInput.value = dev.ip;
+            if (!isFire) { tvNameTitle.textContent = dev.name; upsertTVProfile(dev.ip, dev.name); connectTV(true, false); }
+          };
+          frag.appendChild(btn);
+        });
+        return frag;
+      };
+      $("deviceItems").replaceChildren(makeFrag());
+      splashDevices.replaceChildren(makeFrag());
     }
 
     function getPhoneLocalIP() {
       return new Promise((resolve) => {
         try {
           const pc = new RTCPeerConnection({ iceServers: [] });
-          pc.createDataChannel("");
-          pc.createOffer().then((offer) => pc.setLocalDescription(offer));
+          pc.createDataChannel(""); pc.createOffer().then((o) => pc.setLocalDescription(o));
           pc.onicecandidate = (e) => {
-            if (!e || !e.candidate || !e.candidate.candidate) return;
-            const match = e.candidate.candidate.match(/(\d+\.\d+\.\d+\.\d+)/);
-            if (match && !match[1].startsWith("127.") && !match[1].startsWith("0.")) {
-              pc.close();
-              resolve(match[1]);
-            }
+            const m = e?.candidate?.candidate?.match(/(\d+\.\d+\.\d+\.\d+)/);
+            if (m && !m[1].startsWith("127.")) { pc.close(); resolve(m[1]); }
           };
-          setTimeout(() => { try { pc.close(); } catch (_) {} resolve(null); }, 1000);
-        } catch (_) {
-          resolve(null);
-        }
+          setTimeout(() => { try { pc.close(); } catch (_) {} resolve(null); }, 900);
+        } catch (_) { resolve(null); }
       });
     }
 
     function probeHost(ip) {
       return new Promise((resolve) => {
-        const found = [];
-        let pending = 2;
-        const done = () => {
-          pending--;
-          if (pending <= 0) resolve(found);
+        const found = []; let pending = 2;
+        const done = () => { if (--pending <= 0) resolve(found); };
+        const req = (url, cb) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open("GET", url, true); xhr.timeout = 1100;
+          xhr.onload = () => { if (xhr.status >= 200 && xhr.status < 300) cb(xhr.responseText); done(); };
+          xhr.onerror = xhr.ontimeout = done;
+          try { xhr.send(); } catch (_) { done(); }
         };
-
-        const xhr = new XMLHttpRequest();
-        xhr.open("GET", `http://${ip}:8001/api/v2/`, true);
-        xhr.timeout = 1500;
-        xhr.onload = () => {
-          if (xhr.status >= 200 && xhr.status < 300) {
-            try {
-              const data = JSON.parse(xhr.responseText);
-              const name = (data.device && data.device.name) || data.name || "Kogan Tizen TV";
-              const os = (data.device && data.device.OS) || "Tizen";
-              const tokenSupport = (data.device && data.device.TokenAuthSupport) || "unknown";
-              log(`HIT [8001] ${ip}: ${name} (OS=${os}, TokenAuth=${tokenSupport})`);
-              found.push({ ip, name, type: "tizen", detail: `${os} (8001/8002)` });
-            } catch (e) {}
-          }
-          done();
-        };
-        xhr.onerror = done;
-        xhr.ontimeout = done;
-        try { xhr.send(); } catch (_) { done(); }
-
-        const xhr2 = new XMLHttpRequest();
-        xhr2.open("GET", `http://${ip}:8008/ssdp/device-desc.xml`, true);
-        xhr2.timeout = 1500;
-        xhr2.onload = () => {
-          if (xhr2.status >= 200 && xhr2.status < 300) {
-            const txt = xhr2.responseText || "";
-            const match = txt.match(/<friendlyName>(.*?)<\/friendlyName>/i);
-            const name = match ? match[1] : "Fire TV / Streaming Stick";
-            log(`HIT [8008] ${ip}: ${name}`);
-            found.push({ ip, name, type: "fire", detail: "DIAL / Streaming" });
-          }
-          done();
-        };
-        xhr2.onerror = done;
-        xhr2.ontimeout = done;
-        try { xhr2.send(); } catch (_) { done(); }
+        req(`http://${ip}:8001/api/v2/`, (txt) => {
+          try { const d = JSON.parse(txt); found.push({ ip, name: d.device?.name || d.name || "Kogan Tizen TV", type: "tizen" }); } catch (_) {}
+        });
+        req(`http://${ip}:8008/ssdp/device-desc.xml`, (txt) => {
+          const m = txt.match(/<friendlyName>(.*?)<\/friendlyName>/i);
+          found.push({ ip, name: m ? m[1] : "Fire TV", type: "fire" });
+        });
       });
     }
 
-    async function scanPrefix(prefix) {
-      const ips = [];
-      for (let i = 1; i <= 254; i++) ips.push(`${prefix}.${i}`);
-
-      let hitOnThisSubnet = false;
-      for (let i = 0; i < ips.length; i += 15) {
-        const batch = ips.slice(i, i + 15).map((ip) => probeHost(ip));
-        const results = await Promise.all(batch);
-        results.flat().forEach((dev) => {
-          if (!foundDevices.some((d) => d.ip === dev.ip && d.type === dev.type)) {
-            foundDevices.push(dev);
-            renderDevices();
-            hitOnThisSubnet = true;
-          }
-        });
-      }
-      return hitOnThisSubnet;
-    }
-
     async function autoDiscoverDevices() {
-      playClickSound();
-      if (scanning) return;
-      scanning = true;
-      foundDevices = [];
-      renderDevices();
-
+      if (scanning) return; scanning = true; foundDevices = []; renderDevices();
+      bgScanLabel.textContent = "Scanning Wi-Fi for your TV...";
+      updateSplash("Scanning Wi-Fi...", "Looking for your Kogan TV on the local network.");
       try {
         const phoneIP = await getPhoneLocalIP();
-        log(`Phone local IP via WebRTC: ${phoneIP || "masked by Android"}`);
-
-        let prefixesToScan = [...COMMON_PREFIXES];
+        let prefixes = [...COMMON_PREFIXES];
         if (phoneIP) {
-          const phonePrefix = phoneIP.split(".").slice(0, 3).join(".");
-          prefixesToScan = [phonePrefix, ...COMMON_PREFIXES.filter((p) => p !== phonePrefix)];
+          const p = phoneIP.split(".").slice(0, 3).join(".");
+          prefixes = [p, ...COMMON_PREFIXES.filter((x) => x !== p)];
         }
-
-        for (const prefix of prefixesToScan) {
-          setStatus(`Scanning ${prefix}.1–254...`);
-          log(`Scanning subnet ${prefix}.0/24...`);
-          const foundAny = await scanPrefix(prefix);
-          if (foundAny) {
-            setStatus(`Found ${foundDevices.length} device(s) in menu`, "ok");
-            return;
+        for (const prefix of prefixes) {
+          updateSplash(`Scanning ${prefix}.1–254`, "Select your TV below once it appears.");
+          for (let i = 1; i <= 254; i += 20) {
+            const batch = [];
+            for (let j = i; j < Math.min(i + 20, 255); j++) batch.push(probeHost(`${prefix}.${j}`));
+            (await Promise.all(batch)).flat().forEach((dev) => {
+              if (!foundDevices.some((d) => d.ip === dev.ip && d.type === dev.type)) { foundDevices.push(dev); renderDevices(); }
+            });
+            if (foundDevices.some((d) => d.type === "tizen")) {
+              bgScanLabel.textContent = "TV found! Tap Next to connect.";
+              updateSplash("TV Found!", "Tap your Tizen TV below to connect.");
+              return;
+            }
           }
         }
-
-        log("Scan finished across all subnets with 0 devices found.");
-        setStatus("No devices found — check Wi-Fi", "err");
-      } finally {
-        scanning = false;
-      }
-    }
-
-    function startHeartbeat() {
-      if (heartbeatTimer) clearInterval(heartbeatTimer);
-      heartbeatTimer = setInterval(() => {
-        if (ws && ws.readyState === WebSocket.OPEN && isAuthorized) {
-          try {
-            ws.send(JSON.stringify({ method: "ms.channel.emit", params: { event: "ed.ping", to: "host" } }));
-          } catch (_) {}
-        }
-      }, 15000);
+        bgScanLabel.textContent = "Scan finished — tap Next to continue.";
+        updateSplash("No TV Found", "Make sure TV is on and phone is on the same Wi-Fi.");
+      } finally { scanning = false; }
     }
 
     function connectTV(useSecure = true, forceRestart = false) {
-      if (forceRestart) playClickSound();
-      const ip = ipInput.value.trim();
-      if (!ip) return autoDiscoverDevices();
-      localStorage.setItem("kogan_tv_ip", ip);
+      const ip = ipInput.value.trim(); if (!ip) return autoDiscoverDevices();
+      const existing = getTVProfiles().find((p) => p.ip === ip);
+      const token = existing?.token || localStorage.getItem("kogan_tv_token") || "";
+      upsertTVProfile(ip, existing?.name || tvNameTitle.textContent, token);
 
-      if (!forceRestart && (isAwaitingApproval || (ws && ws.readyState === WebSocket.CONNECTING))) {
-        return;
-      }
+      if (!forceRestart && (isAwaitingApproval || ws?.readyState === WebSocket.CONNECTING)) return;
+      clearTimeout(approvalTimer); isAuthorized = false; isAwaitingApproval = true;
+      if (ws) { try { ws.onclose = null; ws.close(); } catch (_) {} }
 
-      if (approvalTimer) clearTimeout(approvalTimer);
-      isAuthorized = false;
-      isAwaitingApproval = true;
-
-      if (ws) {
-        try { ws.onclose = null; ws.close(); } catch (_) {}
-      }
-
-      const token = localStorage.getItem("kogan_tv_token") || "";
-      const protocol = useSecure ? "wss" : "ws";
       const port = useSecure ? 8002 : 8001;
-      const tokenParam = (useSecure && token) ? `&token=${token}` : "";
-      const url = `${protocol}://${ip}:${port}/api/v2/channels/samsung.remote.control?name=${APP_NAME}${tokenParam}`;
-
-      log(`Opening WebSocket -> ${protocol}://${ip}:${port} (token=${token ? token : "none"})`);
-      setStatus("Approve on TV screen...", "warn");
-
-      approvalTimer = setTimeout(() => {
-        if (isAwaitingApproval && !isAuthorized) {
-          isAwaitingApproval = false;
-          setStatus("Timed out — open ☰ to Pair", "err");
-        }
-      }, 30000);
+      const url = `${useSecure ? "wss" : "ws"}://${ip}:${port}/api/v2/channels/samsung.remote.control?name=${APP_NAME}${useSecure && token ? `&token=${token}` : ""}`;
+      updateSplash("Connecting to TV...", "Click 'Allow' on your TV screen if prompted.");
+      setStatus("Approve on TV...", "warn"); dismissRecovery();
 
       ws = new WebSocket(url);
-
-      ws.onopen = () => {
-        log(`Socket opened on port ${port}, awaiting handshake...`);
-      };
-
-      ws.onmessage = (event) => {
-        log(`TV MSG [${port}]: ${event.data}`);
+      ws.onmessage = (e) => {
+        log(`TV [${port}]: ${e.data}`);
         try {
-          const msg = JSON.parse(event.data);
+          const msg = JSON.parse(e.data);
           if (msg.event === "ms.channel.connect") {
-            isAwaitingApproval = false;
-            isAuthorized = true;
-            if (approvalTimer) clearTimeout(approvalTimer);
-            if (msg.data && msg.data.token) {
-              localStorage.setItem("kogan_tv_token", msg.data.token);
-              log(`Saved permanent TV token: ${msg.data.token}`);
-            }
-            setStatus(`Connected • ${ip}`, "ok");
-            toggleSidebar(false);
-            startHeartbeat();
+            isAwaitingApproval = false; isAuthorized = true;
+            if (msg.data?.token) upsertTVProfile(ip, tvNameTitle.textContent, msg.data.token);
+            setStatus(`Connected • ${ip}`, "ok"); bgScanLabel.textContent = "Connected to TV!";
+            updateSplash("Connected!", "Pausing briefly before opening remote...", true);
+            dismissRecovery(); clearInterval(heartbeatTimer);
+            heartbeatTimer = setInterval(() => {
+              if (ws?.readyState === WebSocket.OPEN && isAuthorized) ws.send(JSON.stringify({ method: "ms.channel.emit", params: { event: "ed.ping", to: "host" } }));
+            }, 15000);
+            setTimeout(() => { hideSplash(); toggleSidebar(false); }, 1100);
           } else if (msg.event === "ms.channel.unauthorized") {
-            isAwaitingApproval = false;
-            isAuthorized = false;
-            if (approvalTimer) clearTimeout(approvalTimer);
-            localStorage.removeItem("kogan_tv_token");
-            setStatus("Access denied on TV", "err");
-          } else if (msg.event === "ms.channel.timeOut") {
-            isAwaitingApproval = false;
-            isAuthorized = false;
-            if (approvalTimer) clearTimeout(approvalTimer);
-            setStatus("TV popup timed out", "err");
+            isAwaitingApproval = false; isAuthorized = false;
+            upsertTVProfile(ip, tvNameTitle.textContent, "");
+            setStatus("Access Denied on TV", "err");
+            showRecovery("TV Denied Access", "On your TV go to Settings → General → External Device Manager → Device Connection Manager → Device List, delete blocked entries, and tap Retry.");
           }
-        } catch (e) {}
+        } catch (_) {}
       };
-
       ws.onerror = () => {
         isAwaitingApproval = false;
-        if (approvalTimer) clearTimeout(approvalTimer);
-        if (useSecure) {
-          connectTV(false, true);
-        } else {
-          setStatus("Connection failed", "err");
+        if (useSecure) connectTV(false, true);
+        else {
+          setStatus("TV Unreachable", "err");
+          showRecovery("Cannot Reach TV", "Check that your TV is powered on, your phone is on the same Wi-Fi (not Guest Wi-Fi), and any VPN is turned off.");
         }
       };
-
-      ws.onclose = (ev) => {
-        isAwaitingApproval = false;
-        isAuthorized = false;
-        if (approvalTimer) clearTimeout(approvalTimer);
-        log(`Socket CLOSED on port ${port} (code=${ev.code})`);
-        setStatus("Disconnected — tap any button or ☰");
-      };
+      ws.onclose = () => { isAwaitingApproval = false; isAuthorized = false; setStatus("Disconnected"); };
     }
 
     function sendKey(key) {
       triggerFeedback();
-      if (isAwaitingApproval) {
-        setStatus("Click 'Allow' on TV first", "warn");
-        return;
-      }
-      if (!ws || ws.readyState !== WebSocket.OPEN || !isAuthorized) {
-        log(`Reconnecting before sending ${key}...`);
-        connectTV(true, false);
-        setTimeout(() => {
-          if (ws && ws.readyState === WebSocket.OPEN && isAuthorized) {
-            ws.send(JSON.stringify({
-              method: "ms.remote.control",
-              params: { Cmd: "Click", DataOfCmd: key, Option: "false", TypeOfRemote: "SendRemoteKey" }
-            }));
-          }
-        }, 650);
-        return;
-      }
+      if (ws?.readyState !== WebSocket.OPEN || !isAuthorized) { connectTV(true, false); return; }
       log(`SEND KEY: ${key}`);
-      ws.send(JSON.stringify({
-        method: "ms.remote.control",
-        params: {
-          Cmd: "Click",
-          DataOfCmd: key,
-          Option: "false",
-          TypeOfRemote: "SendRemoteKey"
-        }
-      }));
+      ws.send(JSON.stringify({ method: "ms.remote.control", params: { Cmd: "Click", DataOfCmd: key, Option: "false", TypeOfRemote: "SendRemoteKey" } }));
     }
-
-    /* TV Settings Button: tries KEY_MENU first, then KEY_MORE / KEY_TOOLS fallback */
     function openTvSettings() {
       sendKey("KEY_MENU");
-      setTimeout(() => {
-        if (ws && ws.readyState === WebSocket.OPEN && isAuthorized) {
-          ws.send(JSON.stringify({
-            method: "ms.remote.control",
-            params: { Cmd: "Click", DataOfCmd: "KEY_MORE", Option: "false", TypeOfRemote: "SendRemoteKey" }
-          }));
-        }
-      }, 180);
+      setTimeout(() => { if (ws?.readyState === WebSocket.OPEN && isAuthorized) ws.send(JSON.stringify({ method: "ms.remote.control", params: { Cmd: "Click", DataOfCmd: "KEY_MORE", Option: "false", TypeOfRemote: "SendRemoteKey" } })); }, 180);
     }
-
     function fetchInstalledApps() {
       playClickSound();
-      if (!ws || ws.readyState !== WebSocket.OPEN || !isAuthorized) {
-        log("Connect to TV first before listing TV apps.");
-        return;
-      }
-      log("Requesting installed app list from TV...");
-      ws.send(JSON.stringify({
-        method: "ms.channel.emit",
-        params: { event: "ed.installedApp.get", to: "host" }
-      }));
+      if (ws?.readyState === WebSocket.OPEN && isAuthorized) ws.send(JSON.stringify({ method: "ms.channel.emit", params: { event: "ed.installedApp.get", to: "host" } }));
     }
-
     async function launchApp(label, appIds, fallbackKey = null) {
-      triggerFeedback();
-      const ip = ipInput.value.trim();
-      if (!ip) return;
-
-      if (isAwaitingApproval) {
-        setStatus("Click 'Allow' on TV first", "warn");
-        return;
-      }
-      if (!ws || ws.readyState !== WebSocket.OPEN || !isAuthorized) {
-        connectTV(true, false);
-      }
-
-      setStatus(`Launching ${label}...`, "ok");
-
-      if (fallbackKey && ws && ws.readyState === WebSocket.OPEN && isAuthorized) {
-        log(`SEND DEDICATED KEY: ${fallbackKey}`);
-        ws.send(JSON.stringify({
-          method: "ms.remote.control",
-          params: { Cmd: "Click", DataOfCmd: fallbackKey, Option: "false", TypeOfRemote: "SendRemoteKey" }
-        }));
-      }
-
+      triggerFeedback(); const ip = ipInput.value.trim(); if (!ip) return;
+      if (fallbackKey && ws?.readyState === WebSocket.OPEN && isAuthorized) ws.send(JSON.stringify({ method: "ms.remote.control", params: { Cmd: "Click", DataOfCmd: fallbackKey, Option: "false", TypeOfRemote: "SendRemoteKey" } }));
       for (const appId of appIds) {
-        try {
-          const res = await fetch(`http://${ip}:8001/api/v2/applications/${appId}`, { method: "POST" });
-          log(`REST LAUNCH [${label}] id=${appId} -> HTTP ${res.status}`);
-          if (res.ok) return;
-        } catch (err) {
-          log(`REST LAUNCH [${label}] id=${appId} -> err: ${err.message}`);
-        }
-
-        if (ws && ws.readyState === WebSocket.OPEN) {
-          log(`WS LAUNCH [${label}] id=${appId}`);
-          ws.send(JSON.stringify({
-            method: "ms.channel.emit",
-            params: {
-              event: "ed.apps.launch",
-              to: "host",
-              data: { appId: appId, action_type: "NATIVE_LAUNCH" }
-            }
-          }));
-        }
+        try { const r = await fetch(`http://${ip}:8001/api/v2/applications/${appId}`, { method: "POST" }); log(`REST [${label}] ${appId} -> ${r.status}`); if (r.ok) return; } catch (_) {}
+        if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ method: "ms.channel.emit", params: { event: "ed.apps.launch", to: "host", data: { appId, action_type: "NATIVE_LAUNCH" } } }));
       }
     }
 
     (async function init() {
-      loadSavedTheme();
-      loadAudioPrefs();
-      renderShortcuts();
-      if (localStorage.getItem("kogan_wakelock") !== "0") requestWakeLock();
-
-      log(`App initialized (${document.querySelector(".footer").textContent})`);
-      const savedIp = localStorage.getItem("kogan_tv_ip");
-      const savedToken = localStorage.getItem("kogan_tv_token");
-
+      loadSavedTheme(); loadAudioPrefs(); renderShortcuts(); applyLayout(); renderTVProfiles(); requestWakeLock();
+      if (localStorage.getItem("kogan_show_guide") === "0") instructionsOverlay.classList.add("slide-out-left");
+      const savedIp = localStorage.getItem("kogan_tv_ip"), savedToken = localStorage.getItem("kogan_tv_token");
       if (savedIp) {
         ipInput.value = savedIp;
-        setStatus(`Checking saved TV (${savedIp})...`);
-        const hits = await probeHost(savedIp);
-        const tvHit = hits.find((h) => h.type === "tizen");
+        const prof = getTVProfiles().find((p) => p.ip === savedIp);
+        if (prof) tvNameTitle.textContent = prof.name;
+        const tvHit = (await probeHost(savedIp)).find((h) => h.type === "tizen");
         if (tvHit) {
-          tvNameTitle.textContent = tvHit.name;
-          foundDevices = hits;
-          renderDevices();
-          if (savedToken) {
-            connectTV(true, false);
-          } else {
-            sideToolbar.classList.add("open");
-            drawerBackdrop.classList.add("open");
-            setStatus("TV found — tap device in menu to pair", "ok");
-          }
-          return;
+          foundDevices = [tvHit]; renderDevices();
+          bgScanLabel.textContent = `Found ${tvHit.name} — tap Next`;
+          if (savedToken) { connectTV(true, false); return; }
+          updateSplash("TV Ready to Pair", "Tap your Tizen TV below to approve on screen."); return;
         }
       }
-
-      sideToolbar.classList.add("open");
-      drawerBackdrop.classList.add("open");
       autoDiscoverDevices();
     })();
   </script>
