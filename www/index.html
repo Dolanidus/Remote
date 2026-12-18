@@ -442,7 +442,7 @@
       </div>
     </div>
 
-    <div id="subDiag" class="submenu dev-hidden">
+    <div id="subDiag" class="submenu expanded">
       <button class="submenu-header" onclick="toggleSubmenu('subDiag')"><span>Diagnostic Log &amp; Apps</span><span class="submenu-chevron">▼</span></button>
       <div class="submenu-body">
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -968,20 +968,35 @@
       return new Promise((resolve) => {
         const found = []; let pending = 2;
         const done = () => { if (--pending <= 0) resolve(found); };
-        const req = (url, cb) => {
+        const req = (url, cb, label) => {
           const xhr = new XMLHttpRequest();
           xhr.open("GET", url, true); xhr.timeout = 1100;
-          xhr.onload = () => { if (xhr.status >= 200 && xhr.status < 300) cb(xhr.responseText); done(); };
-          xhr.onerror = xhr.ontimeout = done;
-          try { xhr.send(); } catch (_) { done(); }
+          xhr.onload = () => {
+            if (xhr.status >= 200 && xhr.status < 300) {
+              log(`HIT ${label} ${ip} (HTTP ${xhr.status})`);
+              cb(xhr.responseText);
+            } else {
+              log(`HTTP ${xhr.status} at ${url}`);
+            }
+            done();
+          };
+          xhr.onerror = () => { done(); };
+          xhr.ontimeout = () => { done(); };
+          try {
+            xhr.send();
+          } catch (err) {
+            log(`XHR ERR ${url}: ${err.message}`);
+            done();
+          }
         };
         req(`http://${ip}:8001/api/v2/`, (txt) => {
-          try { const d = JSON.parse(txt); found.push({ ip, name: d.device?.name || d.name || "Kogan Tizen TV", type: "tizen" }); } catch (_) {}
-        });
+          try { const d = JSON.parse(txt); found.push({ ip, name: d.device?.name || d.name || "Kogan Tizen TV", type: "tizen" }); }
+          catch (err) { log(`JSON ERR ${ip}: ${err.message}`); }
+        }, "TIZEN");
         req(`http://${ip}:8008/ssdp/device-desc.xml`, (txt) => {
           const m = txt.match(/<friendlyName>(.*?)<\/friendlyName>/i);
           found.push({ ip, name: m ? m[1] : "Fire TV", type: "fire" });
-        });
+        }, "FIRE");
       });
     }
 
@@ -989,31 +1004,43 @@
       if (scanning) return; scanning = true; foundDevices = []; renderDevices();
       bgScanLabel.textContent = "Scanning Wi-Fi for your TV...";
       updateSplash("Scanning Wi-Fi...", "Looking for your Kogan TV on the local network.");
+      log("SCAN: Starting autoDiscoverDevices()");
       try {
         const phoneIP = await getPhoneLocalIP();
+        log(`SCAN: WebRTC local IP = ${phoneIP || "none"}`);
         let prefixes = [...COMMON_PREFIXES];
         // Only prioritize detected IP if it looks like a standard home Wi-Fi subnet (ignores VPNs like 10.5.x.x)
         if (phoneIP && (phoneIP.startsWith("192.168.") || phoneIP.startsWith("10.0.") || phoneIP.startsWith("10.1."))) {
           const p = phoneIP.split(".").slice(0, 3).join(".");
           prefixes = [p, ...COMMON_PREFIXES.filter((x) => x !== p)];
         }
+        log(`SCAN: Prefix order = ${prefixes.join(", ")}`);
         for (const prefix of prefixes) {
+          log(`SCAN: Probing ${prefix}.1-254...`);
           updateSplash(`Scanning ${prefix}.1–254`, "Select your TV below once it appears.");
           for (let i = 1; i <= 254; i += 20) {
             const batch = [];
             for (let j = i; j < Math.min(i + 20, 255); j++) batch.push(probeHost(`${prefix}.${j}`));
             (await Promise.all(batch)).flat().forEach((dev) => {
-              if (!foundDevices.some((d) => d.ip === dev.ip && d.type === dev.type)) { foundDevices.push(dev); renderDevices(); }
+              if (!foundDevices.some((d) => d.ip === dev.ip && d.type === dev.type)) {
+                log(`SCAN: Added ${dev.type} "${dev.name}" @ ${dev.ip}`);
+                foundDevices.push(dev);
+                renderDevices();
+              }
             });
             if (foundDevices.some((d) => d.type === "tizen")) {
               bgScanLabel.textContent = "TV found! Tap Next to connect.";
               updateSplash("TV Found!", "Tap your Tizen TV below to connect.");
+              log("SCAN: Stopped early (Tizen TV found).");
               return;
             }
           }
         }
+        log("SCAN: Finished all prefixes — 0 Tizen TVs found.");
         bgScanLabel.textContent = "Scan finished — tap Next to continue.";
         updateSplash("No TV Found", "Make sure TV is on and phone is on the same Wi-Fi.");
+      } catch (err) {
+        log(`SCAN FATAL: ${err.message}`);
       } finally { scanning = false; }
     }
 
