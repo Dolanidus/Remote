@@ -37,8 +37,10 @@ jobs:
       - name: Allow local HTTP discovery scan
         run: |
           if ! grep -q 'android:usesCleartextTraffic="true"' android/app/src/main/AndroidManifest.xml; then
-            sed -i 's/<application /<application android:usesCleartextTraffic="true" /' android/app/src/main/AndroidManifest.xml
+            sed -i 's/<application/<application android:usesCleartextTraffic="true"/' android/app/src/main/AndroidManifest.xml
           fi
+          echo "=== Verified AndroidManifest.xml ==="
+          grep -n -C 2 "application" android/app/src/main/AndroidManifest.xml
 
       - name: Build Debug APK
         working-directory: android
