@@ -1,6 +1,6 @@
 {
   "appId": "com.custom.koganremote",
-  "appName": "Kogan Remote",
+  "appName": "Kogan Tizen Remote",
   "webDir": "www",
   "server": {
     "androidScheme": "http"
