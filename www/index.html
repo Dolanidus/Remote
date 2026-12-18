@@ -986,13 +986,15 @@
     }
 
     async function autoDiscoverDevices() {
+    async function autoDiscoverDevices() {
       if (scanning) return; scanning = true; foundDevices = []; renderDevices();
       bgScanLabel.textContent = "Scanning Wi-Fi for your TV...";
       updateSplash("Scanning Wi-Fi...", "Looking for your Kogan TV on the local network.");
       try {
         const phoneIP = await getPhoneLocalIP();
         let prefixes = [...COMMON_PREFIXES];
-        if (phoneIP) {
+        // Only prioritize detected IP if it looks like a standard home Wi-Fi subnet (ignores VPNs like 10.5.x.x)
+        if (phoneIP && (phoneIP.startsWith("192.168.") || phoneIP.startsWith("10.0.") || phoneIP.startsWith("10.1."))) {
           const p = phoneIP.split(".").slice(0, 3).join(".");
           prefixes = [p, ...COMMON_PREFIXES.filter((x) => x !== p)];
         }
